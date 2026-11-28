@@ -147,23 +147,44 @@
   }
 })();
 
-/* V7.81.70 R2 — correção isolada dos metadados de metrônomo H321–340, somente no teste. */
-(function(){'use strict';
-if(!/(?:^|\/)teste-multimidia\.html$/.test(location.pathname))return;
-const revisao={"321":{"tonalidade":"Lá♭ maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"322":{"tonalidade":"Dó maior","compasso":"6/4","unidade":"semínima","unidadeSimbolo":"♩"},"323":{"tonalidade":"Si♭ maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"324":{"tonalidade":"Dó maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"325":{"tonalidade":"Sol maior","compasso":"6/8","unidade":"colcheia","unidadeSimbolo":"♪"},"326":{"tonalidade":"Fá maior","compasso":"6/8","unidade":"colcheia","unidadeSimbolo":"♪"},"327":{"tonalidade":"Sol maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"328":{"tonalidade":"Si♭ maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"329":{"tonalidade":"Sol maior","compasso":"6/8","unidade":"colcheia","unidadeSimbolo":"♪"},"330":{"tonalidade":"Lá♭ maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"331":{"tonalidade":"Lá♭ maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"332":{"tonalidade":"Si♭ maior","compasso":"6/8","unidade":"colcheia","unidadeSimbolo":"♪"},"333":{"tonalidade":"Dó maior","compasso":"3/4","unidade":"semínima","unidadeSimbolo":"♩"},"334":{"tonalidade":"Sol maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"335":{"tonalidade":"Mi♭ maior","compasso":"2/4","unidade":"semínima","unidadeSimbolo":"♩"},"336":{"tonalidade":"Ré maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"337":{"tonalidade":"Si♭ maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"338":{"tonalidade":"Si♭ maior","compasso":"4/4","unidade":"semínima","unidadeSimbolo":"♩"},"339":{"tonalidade":"Lá♭ maior","compasso":"6/4","unidade":"semínima","unidadeSimbolo":"♩"},"340":{"tonalidade":"Ré♭ maior","compasso":"6/4","unidade":"semínima","unidadeSimbolo":"♩"}};
-function aplicarRevisao(){
- if(typeof MULTIMIDIA==='undefined')return false;
- const aplicados=[],pendentes=[];
- for(const [n,campos] of Object.entries(revisao)){
-  const cfg=MULTIMIDIA[n]?.metronomo;
-  if(!cfg){pendentes.push(n);continue;}
-  Object.assign(cfg,campos);
-  aplicados.push(n);
+/* V7.81.71 TESTE — dados auditados nas 20 partituras H321–340; somente página de teste. */
+(function(){
+ 'use strict';
+ if(!/(?:^|\/)teste-multimidia\.html$/.test(location.pathname))return;
+ const revisao={"321":{"tonalidade":"Lá♭ maior","compasso":"4/4","min":58,"max":69,"bpm":66,"unidade":"semínima","unidadeSimbolo":"♩"},"322":{"tonalidade":"Dó maior","compasso":"6/4","min":104,"max":132,"bpm":125,"unidade":"semínima","unidadeSimbolo":"♩"},"323":{"tonalidade":"Si♭ maior","compasso":"4/4","min":63,"max":80,"bpm":76,"unidade":"semínima","unidadeSimbolo":"♩"},"324":{"tonalidade":"Dó maior","compasso":"4/4","min":63,"max":76,"bpm":73,"unidade":"semínima","unidadeSimbolo":"♩"},"325":{"tonalidade":"Sol maior","compasso":"6/8","min":112,"max":138,"bpm":132,"unidade":"colcheia","unidadeSimbolo":"♪"},"326":{"tonalidade":"Fá maior","compasso":"6/8","min":100,"max":120,"bpm":115,"unidade":"colcheia","unidadeSimbolo":"♪"},"327":{"tonalidade":"Sol maior","compasso":"4/4","min":76,"max":92,"bpm":88,"unidade":"semínima","unidadeSimbolo":"♩"},"328":{"tonalidade":"Si♭ maior","compasso":"4/4","min":63,"max":80,"bpm":76,"unidade":"semínima","unidadeSimbolo":"♩"},"329":{"tonalidade":"Sol maior","compasso":"6/8","min":96,"max":138,"bpm":128,"unidade":"colcheia","unidadeSimbolo":"♪"},"330":{"tonalidade":"Lá♭ maior","compasso":"4/4","min":66,"max":88,"bpm":82,"unidade":"semínima","unidadeSimbolo":"♩"},"331":{"tonalidade":"Lá♭ maior","compasso":"4/4","min":66,"max":84,"bpm":80,"unidade":"semínima","unidadeSimbolo":"♩"},"332":{"tonalidade":"Si♭ maior","compasso":"6/8","min":116,"max":132,"bpm":128,"unidade":"colcheia","unidadeSimbolo":"♪"},"333":{"tonalidade":"Dó maior","compasso":"3/4","min":60,"max":80,"bpm":75,"unidade":"semínima","unidadeSimbolo":"♩"},"334":{"tonalidade":"Sol maior","compasso":"4/4","min":69,"max":80,"bpm":77,"unidade":"semínima","unidadeSimbolo":"♩"},"335":{"tonalidade":"Mi♭ maior","compasso":"2/4","min":60,"max":80,"bpm":75,"unidade":"semínima","unidadeSimbolo":"♩"},"336":{"tonalidade":"Ré maior","compasso":"4/4","min":66,"max":88,"bpm":82,"unidade":"semínima","unidadeSimbolo":"♩"},"337":{"tonalidade":"Si♭ maior","compasso":"4/4","min":69,"max":84,"bpm":80,"unidade":"semínima","unidadeSimbolo":"♩"},"338":{"tonalidade":"Si♭ maior","compasso":"4/4","min":66,"max":88,"bpm":82,"unidade":"semínima","unidadeSimbolo":"♩"},"339":{"tonalidade":"Lá♭ maior","compasso":"6/4","min":112,"max":132,"bpm":127,"unidade":"semínima","unidadeSimbolo":"♩"},"340":{"tonalidade":"Ré♭ maior","compasso":"6/4","min":108,"max":132,"bpm":126,"unidade":"semínima","unidadeSimbolo":"♩"}};
+ function numero(cfg){
+   const match=String(cfg?.partituraTitulo||'').match(/^Hino\s+(\d+)\b/i)
+     ||String(cfg?.partituraImagem||'').match(/hino-(\d+)-p1\./i);
+   return match?String(Number(match[1])):'';
  }
- window.GuiaMetroRevisaoV78170R2={hinos:aplicados,pendentes,status:()=>aplicados.map(n=>({hino:n,tonalidade:MULTIMIDIA[n].metronomo.tonalidade,compasso:MULTIMIDIA[n].metronomo.compasso,unidade:MULTIMIDIA[n].metronomo.unidade,bpm:MULTIMIDIA[n].metronomo.bpm,min:MULTIMIDIA[n].metronomo.min,max:MULTIMIDIA[n].metronomo.max}))};
- if(pendentes.length){console.error('Guia V7.81.70 R2: metrônomos pendentes',pendentes);return false;}
- document.title=document.title.replace(/^V7\.81\.(?:68|70 R1) Teste/,'V7.81.70 R2 Teste');
- return true;
-}
-if(!aplicarRevisao()&&document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicarRevisao,{once:true});
+ function corrigir(cfg){
+   const n=numero(cfg);
+   if(cfg&&Object.hasOwn(revisao,n))Object.assign(cfg,revisao[n]);
+   return cfg;
+ }
+ function instalar(){
+   if(typeof MULTIMIDIA==='undefined')return false;
+   const pendentes=[];
+   for(const [n,campos] of Object.entries(revisao)){
+     const cfg=MULTIMIDIA[n]?.metronomo;
+     if(!cfg){pendentes.push(n);continue;}
+     Object.assign(cfg,campos);
+   }
+   if(pendentes.length){console.error('Guia V7.81.71: metrônomos pendentes',pendentes);return false;}
+   for(const nome of ['buildHymnMetronomeHtml','initHymnMetronomeUI']){
+     const original=window[nome];
+     if(typeof original==='function'&&!original.guiaV78171){
+       const wrapped=function(cfg,...args){return original.call(this,corrigir(cfg),...args);};
+       wrapped.guiaV78171=true;
+       window[nome]=wrapped;
+     }
+   }
+   window.GuiaMetroRevisaoV78171={status:()=>Object.keys(revisao).map(n=>{
+     const cfg=MULTIMIDIA[n]?.metronomo;
+     return {hino:n,ok:!!cfg&&Object.entries(revisao[n]).every(([k,v])=>cfg[k]===v),...Object.fromEntries(Object.keys(revisao[n]).map(k=>[k,cfg?.[k]]))};
+   })};
+   document.title=document.title.replace(/^V7\.81\.(?:68|70 R[12]) Teste/,'V7.81.71 Teste');
+   return true;
+ }
+ if(!instalar()&&document.readyState==='loading')document.addEventListener('DOMContentLoaded',instalar,{once:true});
 })();
