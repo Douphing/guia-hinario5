@@ -71,6 +71,24 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // V7.81.70 R2 — teste não usa JavaScript auxiliar antigo e não grava
+  // a página de teste na chave offline do index de produção.
+  const isTestPage = /(?:^|\/)teste-multimidia\.html$/.test(url.pathname);
+  const isTestReferrer = (() => {
+    try {
+      const ref = new URL(request.referrer);
+      return ref.origin === url.origin && /(?:^|\/)teste-multimidia\.html$/.test(ref.pathname);
+    } catch (_) { return false; }
+  })();
+  if (request.mode === 'navigate' && isTestPage) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
+    return;
+  }
+  if (isTestReferrer && /\/assets\/guia-chamados-v7\.81\.66\.js$/.test(url.pathname)) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
+    return;
+  }
+
   /*
     Navegação:
     tenta primeiro buscar a versão mais nova na internet.
