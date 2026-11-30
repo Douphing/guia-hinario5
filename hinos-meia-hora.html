@@ -45,6 +45,8 @@ main{width:min(1120px,94%);margin:28px auto 54px}.intro{background:var(--cream);
 .more{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.more h2{margin:0 0 12px;color:var(--navy)}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--navy);font:bold .88rem Arial,sans-serif;border:1px solid var(--line);background:var(--cream);padding:10px 13px;border-radius:999px}.note{margin-top:18px;border-left:4px solid var(--gold);padding:10px 14px;color:var(--muted);font:.9rem/1.5 Arial,sans-serif;background:rgba(255,255,255,.5)}footer{text-align:center;background:var(--navy);color:#dfe1df;border-top:4px solid var(--gold);padding:24px 14px;font:.86rem Arial,sans-serif}
 @media(max-width:760px){header{padding:32px 16px 28px}main{width:92%;margin-top:20px}.intro{padding:20px}.hymns{grid-template-columns:1fr}.hymn{grid-template-columns:54px minmax(0,1fr);min-height:92px;padding:12px}.hnum{font-size:1.3rem}.hcopy{padding-left:12px}.hcopy h3{font-size:1.05rem}.bpm{grid-column:2;margin:8px 0 0 12px;justify-self:start}.actions .btn{width:100%}.tools{top:0}}
 </style>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 </head>
 <body>
 <header>
@@ -70,7 +72,7 @@ main{width:min(1120px,94%);margin:28px auto 54px}.intro{background:var(--cream);
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       <input id="filter" type="search" inputmode="search" autocomplete="off" placeholder="Pesquisar número, título ou BPM" aria-label="Pesquisar número, título ou andamento">
     </label>
-    <div class="resultcount" id="resultcount">160 hinos exibidos</div>
+    <div class="resultcount" id="resultcount" role="status" aria-live="polite">160 hinos exibidos</div>
   </section>
 
   <div class="listhead"><h2>Lista de hinos</h2><span>160 sugestões</span></div>
@@ -1378,13 +1380,17 @@ main{width:min(1120px,94%);margin:28px auto 54px}.intro{background:var(--cream);
   const input=document.getElementById('filter');
   const cards=[...document.querySelectorAll('.hymn')];
   const result=document.getElementById('resultcount');
+  document.querySelector('.statline .big').textContent=cards.length;
+  document.querySelector('.listhead span').textContent=cards.length+' sugestões';
+  result.textContent=cards.length+' hinos exibidos';
   function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
   function run(){
-    const q=norm(input.value); let shown=0;
-    cards.forEach(c=>{const ok=!q||norm(c.dataset.search).includes(q);c.style.display=ok?'grid':'none';if(ok)shown++});
+    const q=norm(input.value).replace(/[–—-]/g,' ').replace(/\s+/g,' '); let shown=0;
+    cards.forEach(c=>{const ok=!q||norm(c.dataset.search).replace(/[–—-]/g,' ').replace(/\s+/g,' ').includes(q);c.style.display=ok?'grid':'none';if(ok)shown++});
     result.textContent=shown+' '+(shown===1?'hino exibido':'hinos exibidos');
   }
   input.addEventListener('input',run);
+  run();
 })();
 </script>
 </body>
