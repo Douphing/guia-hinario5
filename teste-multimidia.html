@@ -1,3 +1,4 @@
+<!-- V7.81.69 TESTE: piloto 74/76 arquivado; motor universal R2, BPM-base provisório cadastrado, calibração musical pendente; index intacto. -->
 <!-- V7.81.51 TESTE: lote 261–270 integrado; atualização somente de testes. -->
 <!-- V7.81.49 TESTE: adiciona 241–250, CSV individual e contatos do Guia. -->
 <!-- V7.81.48 TESTE: correção da presença e cadastro das mídias externas 221–240. -->
@@ -120,7 +121,7 @@ Partituras externas em assets/partituras para manter o HTML leve.
 Hino 125 preserva integralmente o modelo já aprovado.
 -->
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b353e"><title>V7.81.68 Teste — Guia Hinário 5 CCB – Hinos por Ocasião, Número e Título</title><meta name="description"
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b353e"><title>V7.81.69 Teste — Guia Hinário 5 CCB – Hinos por Ocasião, Número e Título</title><meta name="description"
       content="Consulte os hinos do Hinário nº 5 por ocasião, número ou título, incluindo a relação sugestiva de Hinos para Meia-Hora com andamento. Guia independente e não oficial."><meta name="robots" content="index,follow"><meta name="googlebot" content="index,follow"><link rel="canonical"
       href="https://douphing.github.io/guia-hinario5/"><meta name="application-name" content="Guia Hinário 5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Guia Hinário 5"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Guia Hinário 5"><meta property="og:title"
       content="Guia Hinário 5 CCB – Hinos por Ocasião"><meta property="og:description"
@@ -17701,7 +17702,7 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
   // O Hino 74 tem MP3 gerado a 83 BPM e andamento inicial aprovado de 84 BPM.
   // Os demais utilizam seu BPM cadastrado como andamento-base, salvo
   // metadado mp3BaseBpm explícito quando disponível.
-  const SPECIAL_BASE={'74':83};
+  const SPECIAL_BASE={}; // V7.81.69: gravação atual ainda não calibrada
   const SPECIAL_DEFAULT={'74':84};
   const KEY='guia-hinario5-velocidade-mp3-v1';
   let state={num:'',bpm:0,baseBpm:0,linked:false,audio:null,manualRate:1};
@@ -18318,7 +18319,7 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
   function ensureRunning(){if(!running())engineClick()}
   function ensureStopped(){if(running())engineClick()}
   function baseFor(cfg,num){
-    const n=Number(cfg?.mp3BaseBpm || (num==='74'?83:cfg?.bpm));
+    const n=Number(cfg?.mp3BaseBpm || cfg?.bpm);
     return Number.isFinite(n)&&n>0?n:80;
   }
   const oldInit=window.initHymnMetronomeUI;
@@ -18737,7 +18738,7 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
  }
  function nominalVerseSeconds(num){
    const cfg=configFor(num),bars=SCORE_QUARTERS[num];
-   const base=Number(cfg?.mp3BaseBpm||(num==='74'?83:cfg?.bpm));
+   const base=Number(cfg?.mp3BaseBpm||cfg?.bpm);
    return bars>0&&base>0? bars*60/(base*unitQuarter(cfg)):0;
  }
  function calcEnvelope(buffer){
@@ -18860,7 +18861,7 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
  }
  async function analyzeAudio(audio,num,info){
    if(info.loading||info.ready)return;
-   const known=KNOWN[num];
+   const known=null; // V7.81.69: mapas antigos arquivados; não validar somente pela duração
    if(known&&Number.isFinite(audio.duration)&&Math.abs(audio.duration-known.duration)<.85){
      info.anchors=known.starts;info.ready=true;info.verifiedMidi=true;
      if(num==='76')SYNC.calibrateBase?.(num,audio,120);
@@ -18882,7 +18883,7 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
      const envelope=calcEnvelope(decoded);
      // Só os dois pilotos possuem mapas musicais validados; os demais
      // recebem uma estimativa que pode ser rejeitada por baixa confiança.
-     if(num!=='74'&&num!=='76'){
+     if(num){
        const beatGrid=estimateBeatGrid(envelope,num);
        if(beatGrid){
          // V7.81.45: somente diagnóstico. Uma estimativa do primeiro trecho
@@ -18934,7 +18935,7 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
    anchorAt(num,audio){
      // V7.81.45: não reancorar hinos não calibrados em divisões de
      // estrofes inferidas, pois falsos positivos deslocam as batidas.
-     if(String(num)!=='74'&&String(num)!=='76')return 0;
+     if(!byAudio.get(audio)?.verifiedMidi)return 0; // V7.81.69: nenhuma âncora antiga está validada para o R2
      const data=byAudio.get(audio);
      if(!data||data.num!==num||!data.anchors.length)return 0;
      const t=Number(audio.currentTime)||0;
@@ -19150,7 +19151,7 @@ const currentHymn=()=>String(window.__gaCurrentHymn?.num||'');
 const panel=()=>document.getElementById('hdMetronomePanel');
 const button=()=>document.getElementById('hdMetroStart');
 const checkbox=()=>document.getElementById('hdSyncMp3Bpm');
-const isPilot=()=>!!(AudioCtx&&MAPS[currentHymn()]&&panel()&&!panel().hidden&&checkbox()?.checked);
+const isPilot=()=>false; // V7.81.69: motor piloto arquivado, reprodução pelo motor universal
 let ctx=null,buffer=null,bufferHymn='',source=null,bus=null,master=null,mixLimiter=null,clockTimer=null;
 let playing=false,paused=false,loading=false,baseAt=0,offset=0,rate=1,beatIndex=0,token=0;
 let pilotError='',lastTick=0;
@@ -19160,7 +19161,7 @@ const decodedCache=new Map(), pendingLoads=new Map();
 const ownStatus=()=>({hino:bufferHymn,playing,paused,loading,bufferSeconds:buffer?.duration||0,offset,
   currentTime:playing&&ctx?Math.max(0,offset+(ctx.currentTime-baseAt)*rate):offset,
   playbackRate:rate,beatIndex,beatCount:PULSE_GRIDS[bufferHymn]?.length||0,error:pilotError});
-window.GuiaRelogioUnicoPiloto={status:ownStatus,supportedHymns:['74','76'],mapInfo:(h)=>{
+window.GuiaRelogioUnicoPiloto={status:ownStatus,supportedHymns:[],mapInfo:(h)=>{
   const m=MAPS[String(h)];return m?{beats:m.beats.length,verseStarts:m.verseStarts,baseBpm:m.baseBpm}:null;
 }};
 function getCtx(){
@@ -19400,7 +19401,7 @@ window.initHymnMetronomeUI=function(){
  const h=currentHymn();
  // Inicia download/verificação/decodificação ANTES do clique em Iniciar.
  // Metrônomo sem MP3 continua iniciando imediatamente com o motor original.
- if(MAPS[h]&&checkbox()?.checked)primeHymn(h);
+ // V7.81.69: não baixar nem validar os MP3 do pacote antigo.
  return result;
 };
 // Captura ANTES dos listeners antigos, para não disparar HTMLAudioElement nem
@@ -20656,7 +20657,7 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
       const n=hymn();
       // 74 e 76 continuam exclusivamente com a fonte e os mapas musicais
       // calibrados, no relógio Web Audio da V7.81.27.
-      if(n==='74'||n==='76')return original.scheduleBeat(args);
+      // V7.81.69: 74 e 76 usam o mesmo relógio universal.
       const audio=currentAudio();
       if(!audio?.isConnected||!linked.isLinked(n)){
         clock=null;return original.scheduleBeat(args);
@@ -20711,7 +20712,7 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
     const a=currentAudio(),n=hymn(),c=a?window.GuiaMetroVerseSync?.statusFor(a):null;
     return {hymn:n,associated:linked.isLinked(n),playing:!!a&&!a.paused,
       phaseLock:!!a&&linked.isLinked(n),audioBpmEstimated:c?.bpm||null,
-      confidence:c?.confidence||null,verified:n==='74'||n==='76',
+      confidence:c?.confidence||null,verified:false,
       note:c?.recognized?'Estimativa automática, requer validação auditiva':'Andamento-base cadastrado; sem mapa musical validado'};
   }};
 })();
@@ -20764,7 +20765,7 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
  const KEY='guia-h5-bpm-original-gravacao-v1:';
  const current=()=>String(window.__gaCurrentHymn?.num||'');
  const cfgFor=n=>{try{return MULTIMIDIA[String(n)]?.metronomo||null}catch(e){return null}};
- const pilot=n=>n==='74'||n==='76';
+ const pilot=n=>false; // V7.81.69: permitir ajuste manual da base também em 74/76
  const bounded=(x,defaultBpm)=>{
   const value=Number(x),base=Number(defaultBpm);
   if(!Number.isFinite(value)||!Number.isFinite(base)||base<=0)return null;
@@ -20877,7 +20878,7 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
 'use strict';
 window.GuiaProtecaoTempoV78145={status(){
  const h=String(window.__gaCurrentHymn?.num||'');
- const approved=(h==='74'||h==='76');
+ const approved=false;
  return {hino:h,pilotoPreservado:approved,estimativaAlteraMP3:false,
    ancoraDeEstrofeEstimadaAtiva:false,
    bpmGravacao:window.GuiaBpmGravacaoV78144?.status?.()||null,
