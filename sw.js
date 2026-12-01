@@ -1,4 +1,4 @@
-const CACHE = 'guia-hinario5-v5';
+const CACHE = 'guia-hinario5-v6';
 
 const ASSETS = [
   './',
