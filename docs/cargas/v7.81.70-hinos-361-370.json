@@ -1,0 +1,367 @@
+{
+  "versao": "V7.81.70",
+  "estado": "preparacao_nao_publicada",
+  "base": "V7.81.69",
+  "data": "2026-12-03",
+  "origens": [
+    "docs/PRE_AUDITORIA_HINOS_361_370_V78170.md",
+    "backup local teste-multimidia(20261128-154651).html"
+  ],
+  "restricoes": {
+    "destino": "teste-multimidia.html",
+    "preservar": [
+      "index.html",
+      "indexUV.html",
+      "sw.js",
+      "hinos 1–360",
+      "coros",
+      "dados dos usuários"
+    ],
+    "ativarSomenteApos": [
+      "conferência das letras recuperadas e autorização de reprodução",
+      "JPG individuais existentes e validados",
+      "verificação do áudio R2 e BPM-base real",
+      "curadoria de mídias externas",
+      "testes de regressão"
+    ]
+  },
+  "hinos": [
+    {
+      "n": 361,
+      "titulo": "Tudo entende o Salvador",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Ré bemol maior",
+        "compasso": "6/4",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "min": 108,
+        "max": 126,
+        "bpmAnterior": 122,
+        "bpmProposto": 124,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-361-p1.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-361.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {}
+      }
+    },
+    {
+      "n": 362,
+      "titulo": "Que bela herança!",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Lá bemol maior",
+        "compasso": "9/8",
+        "unidade": "colcheia",
+        "unidadeSimbolo": "♪",
+        "min": 112,
+        "max": 152,
+        "bpmAnterior": 142,
+        "bpmProposto": 147,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-362-p1.jpg",
+          "assets/partituras/hino-362-p2.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-362.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {}
+      }
+    },
+    {
+      "n": 363,
+      "titulo": "Aos Teus pés estou, Senhor",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Sol maior",
+        "compasso": "3/4",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "min": 54,
+        "max": 72,
+        "bpmAnterior": 68,
+        "bpmProposto": 70,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-363-p1.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-363.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {}
+      }
+    },
+    {
+      "n": 364,
+      "titulo": "Os tempos já chegados são...",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Dó maior",
+        "compasso": "4/4",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "min": 63,
+        "max": 80,
+        "bpmAnterior": 76,
+        "bpmProposto": 78,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-364-p1.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-364.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {}
+      }
+    },
+    {
+      "n": 365,
+      "titulo": "Contrito, venho a Ti",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Lá bemol maior",
+        "compasso": "3/4",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "min": 56,
+        "max": 76,
+        "bpmAnterior": 71,
+        "bpmProposto": 74,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-365-p1.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-365.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {
+          "spotify": "5p8DAFAohYHp4kX8lNK39k",
+          "youtube": "M-a0Kz8Ek6w"
+        }
+      }
+    },
+    {
+      "n": 366,
+      "titulo": "Pela fé tereis vitória",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Fá maior",
+        "compasso": "4/4",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "min": 69,
+        "max": 88,
+        "bpmAnterior": 83,
+        "bpmProposto": 86,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-366-p1.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-366.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {}
+      }
+    },
+    {
+      "n": 367,
+      "titulo": "Ao que vive para sempre...",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Ré maior",
+        "compasso": "3/4",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "min": 60,
+        "max": 80,
+        "bpmAnterior": 75,
+        "bpmProposto": 78,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-367-p1.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-367.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {
+          "youtube": "ToFMpKnDWVg"
+        }
+      }
+    },
+    {
+      "n": 368,
+      "titulo": "Deus nos elegeu para Si",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Sol maior",
+        "compasso": "4/4 e 3/4",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "min": 66,
+        "max": 84,
+        "bpmAnterior": 80,
+        "bpmProposto": 82,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-368-p1.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-368.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {}
+      }
+    },
+    {
+      "n": 369,
+      "titulo": "Sentes bater em teu coração?",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Mi bemol maior",
+        "compasso": "6/8",
+        "unidade": "colcheia",
+        "unidadeSimbolo": "♪",
+        "min": 120,
+        "max": 138,
+        "bpmAnterior": 134,
+        "bpmProposto": 136,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-369-p1.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-369.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {}
+      }
+    },
+    {
+      "n": 370,
+      "titulo": "Têm os santos do Senhor",
+      "letra": {
+        "estado": "recuperada_no_backup_a_conferir"
+      },
+      "metronomo": {
+        "tonalidade": "Mi bemol maior",
+        "compasso": "4/4",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "min": 69,
+        "max": 88,
+        "bpmAnterior": 83,
+        "bpmProposto": 86,
+        "bpmBaseAudio": null
+      },
+      "partitura": {
+        "estado": "p1_ausente_no_git_404",
+        "paginasEsperadas": [
+          "assets/partituras/hino-370-p1.jpg",
+          "assets/partituras/hino-370-p2.jpg"
+        ],
+        "contagemPaginasAConferir": true
+      },
+      "audio": {
+        "urlCandidata": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-370.mp3",
+        "estado": "nao_verificado"
+      },
+      "midiasExternas": {
+        "estado": "pendente_validacao",
+        "candidatos": {}
+      }
+    }
+  ]
+}
