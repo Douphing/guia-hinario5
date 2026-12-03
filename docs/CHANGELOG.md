@@ -1,3 +1,15 @@
+## Atualização de continuidade — 03/12/2026 — V7.81.69 / próxima V7.81.70 (TESTE)
+
+- Base técnica: `teste-multimidia.html` V7.81.69; produção `index.html`, backup `indexUV.html`, SW e dados já existentes protegidos. Não promover produção sem autorização e validação.
+- Acervo de partituras no GitHub conferido até 360 (459 arquivos); a presença de arquivos não implica aprovação musical integral. Próxima carga 361–370, aditiva, sem editar os hinos 1–120, nem regredir os demais, coros, favoritos, registros, relatórios, PWA, SEO e Analytics.
+- O usuário confirmou em 03/12/2026 que os MP3 das próximas cargas já estão construídos e hospedados em Cloudflare R2. **Não gerar novamente MP3**; verificar disponibilidade individual, BPM-base real de gravação e vínculo com metrônomo. Padrão encontrado no código: `https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-N.mp3`. Revisão pontual do Hino 360 permanece pendente.
+- Fonte original recuperada: https://github.com/eneiasramos/ccb-hinario-5-do, `do/musescore/xml/hino-N.mscx`. Os 10 MSCX 361–370 foram lidos. Usar fonte original para letra, estrofes/coro/final, páginas JPG e dados musicais. Conferir direitos/permissões e não inventar valores. BPM inicial conforme padrão musical aprovado, acima da média quando adequado, dentro da faixa; figura de pulso e BPM-base de áudio não são intercambiáveis. Preservar controles +/−, volume/mute, play/pausa/parar, sincronismo e layout atual.
+- YouTube instrumental: Orquestra Sacra prioritária, Orquestra Paulista, Orquestra Hymns, Antony Andrey quando autorizado e instrumental; Spotify: Orquestra Sacra prioritária e alternativas já autorizadas; YouTube Music: Vozes do Campo — Hinos CCB. Somente gravação individual verificada ou recorte definido autorizado; sem busca genérica, sem nome de canal no botão, indisponível quando não confirmado.
+- Auditorias reportadas pelo usuário: 74/76 corrigidos e aprovados; 142 e amostras 321/326/332/340/351 aprovadas; 360 com ressalva auditiva. Não equivale a aprovação dos 360 individualmente.
+- Estado desta atualização: documentação e inventário, não implementação da V7.81.70. Nenhum HTML/MP3/partitura publicado ou modificado por esta atualização. Os registros históricos abaixo permanecem como referência datada.
+
+---
+
 ## REV11.7 — 14/11/2026 — V7.81.16 TESTE: cabeçalho musical organizado
 - Aplicado o layout aprovado: **Tonalidade** ao lado de **Andamento** no cabeçalho do metrônomo, com indicação clara do BPM já cadastrado para cada hino e unidade de pulsação preservada (♩, ♪, ♩., 𝅗𝅥).
 - Hino 74 inicia em **84 BPM**, slider 72–88, reset/Padrão 84; MP3 de referência V3 em 83 BPM continua com ajuste de velocidade opcional `playbackRate=BPM/83`.
