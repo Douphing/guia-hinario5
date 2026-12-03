@@ -1,4 +1,4 @@
-const CACHE = 'guia-hinario5-v6';
+const CACHE = 'guia-hinario5-v7';
 
 const ASSETS = [
   './',
@@ -21,7 +21,7 @@ const ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(ASSETS))
+    caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(asset => new Request(asset, { cache: 'reload' }))))
   );
 });
 
@@ -36,7 +36,7 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(key => key !== CACHE)
+          .filter(key => key.startsWith('guia-hinario5-') && key !== CACHE)
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -73,7 +73,9 @@ self.addEventListener('fetch', event => {
 
   // V7.81.70 R2 — teste não usa JavaScript auxiliar antigo e não grava
   // a página de teste na chave offline do index de produção.
-  const isTestPage = /(?:^|\/)teste-multimidia\.html$/.test(url.pathname);
+  const isTestPage = /(?:^|\/)(?:teste-multimidia|indexUV)\.html$/i.test(url.pathname);
+  const scopePath = new URL('./', self.location.href).pathname;
+  const isMainPage = url.pathname === scopePath || url.pathname === scopePath + 'index.html';
   const isTestReferrer = (() => {
     try {
       const ref = new URL(request.referrer);
@@ -95,21 +97,23 @@ self.addEventListener('fetch', event => {
     Se estiver offline, usa o index.html salvo no cache.
   */
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-
-            caches
-              .open(CACHE)
-              .then(cache => cache.put('./index.html', copy));
-          }
-
-          return response;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
+    // Somente a página principal pode atualizar a chave offline do Guia.
+    const cacheKey = isMainPage ? './index.html' : request;
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: 'no-cache' });
+        if (response.ok) {
+          try {
+            const cache = await caches.open(CACHE);
+            await cache.put(cacheKey, response.clone());
+          } catch (_) { /* O acesso online continua mesmo sem cache. */ }
+        }
+        return response;
+      } catch (_) {
+        return (await caches.match(cacheKey)) || (await caches.match('./index.html')) ||
+          new Response('Guia indisponível offline.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
+    })());
 
     return;
   }
