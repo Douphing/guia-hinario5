@@ -1,0 +1,315 @@
+{
+  "versao": "V7.81.70",
+  "ambiente": "teste",
+  "estado": "preparacao-nao-integrada",
+  "fonte": "docs/PRE_AUDITORIA_HINOS_361_370_V78170.md",
+  "base": {
+    "teste": "2826bda1a2231b605447f7ee05b22926db95453f",
+    "producao": "77d4cb420589e423d4c1d6fe345e2b295818a1bc"
+  },
+  "regras": {
+    "preservarHinos": [
+      1,
+      360
+    ],
+    "alterarProducao": false,
+    "ativarAntesDeValidar": false,
+    "naoRegenerarMP3": true
+  },
+  "hinos": {
+    "361": {
+      "titulo": "Tudo entende o Salvador",
+      "metronomoProposto": {
+        "bpm": 124,
+        "min": 108,
+        "max": 126,
+        "compasso": "6/4",
+        "tonalidade": "Ré♭ maior",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-361.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {},
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "362": {
+      "titulo": "Que bela herança!",
+      "metronomoProposto": {
+        "bpm": 147,
+        "min": 112,
+        "max": 152,
+        "compasso": "9/8",
+        "tonalidade": "Lá♭ maior",
+        "unidade": "colcheia",
+        "unidadeSimbolo": "♪",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-362.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {},
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "363": {
+      "titulo": "Aos Teus pés estou, Senhor",
+      "metronomoProposto": {
+        "bpm": 70,
+        "min": 54,
+        "max": 72,
+        "compasso": "3/4",
+        "tonalidade": "Sol maior",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-363.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {},
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "364": {
+      "titulo": "Os tempos já chegados são...",
+      "metronomoProposto": {
+        "bpm": 78,
+        "min": 63,
+        "max": 80,
+        "compasso": "4/4",
+        "tonalidade": "Dó maior",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-364.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {},
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "365": {
+      "titulo": "Contrito, venho a Ti",
+      "metronomoProposto": {
+        "bpm": 74,
+        "min": 56,
+        "max": 76,
+        "compasso": "3/4",
+        "tonalidade": "Lá♭ maior",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-365.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {
+        "spotify": "https://open.spotify.com/track/5p8DAFAohYHp4kX8lNK39k"
+      },
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "366": {
+      "titulo": "Pela fé tereis vitória",
+      "metronomoProposto": {
+        "bpm": 86,
+        "min": 69,
+        "max": 88,
+        "compasso": "4/4",
+        "tonalidade": "Fá maior",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-366.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {},
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "367": {
+      "titulo": "Ao que vive para sempre...",
+      "metronomoProposto": {
+        "bpm": 78,
+        "min": 60,
+        "max": 80,
+        "compasso": "3/4",
+        "tonalidade": "Ré maior",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-367.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {
+        "youtube": "https://www.youtube.com/watch?v=ToFMpKnDWVg"
+      },
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "368": {
+      "titulo": "Deus nos elegeu para Si",
+      "metronomoProposto": {
+        "bpm": 82,
+        "min": 66,
+        "max": 84,
+        "compasso": "4/4 e 3/4",
+        "tonalidade": "Sol maior",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-368.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {},
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "369": {
+      "titulo": "Sentes bater em teu coração?",
+      "metronomoProposto": {
+        "bpm": 136,
+        "min": 120,
+        "max": 138,
+        "compasso": "6/8",
+        "tonalidade": "Mi♭ maior",
+        "unidade": "colcheia",
+        "unidadeSimbolo": "♪",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-369.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {},
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    },
+    "370": {
+      "titulo": "Têm os santos do Senhor",
+      "metronomoProposto": {
+        "bpm": 86,
+        "min": 69,
+        "max": 88,
+        "compasso": "4/4",
+        "tonalidade": "Mi♭ maior",
+        "unidade": "semínima",
+        "unidadeSimbolo": "♩",
+        "volume": 50
+      },
+      "audioCandidato": "https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-370.mp3",
+      "bpmBaseAudio": null,
+      "partituraPaginas": [],
+      "letra": null,
+      "midiasConfirmadas": {
+        "spotify": null,
+        "youtube": null,
+        "youtubeMusic": null
+      },
+      "midiasCandidatas": {},
+      "pendencias": [
+        "letra autorizada",
+        "partituras JPG individuais",
+        "reproducao e BPM-base MP3",
+        "validacao musical e midias externas"
+      ]
+    }
+  }
+}
