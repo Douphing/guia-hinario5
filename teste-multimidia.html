@@ -1,3 +1,4 @@
+<!-- V7.81.71 TESTE: calibração assistida do BPM e da fase do MP3 (H200–340 e H360); valores estimados só por opção explícita, sem certificar fermatas; produção intacta. -->
 <!-- V7.81.70 TESTE: carga 361–370; andamento cadastrado provisório; mídias externas sem confirmação pendentes; produção intacta. -->
 <!-- V7.81.51 TESTE: lote 261–270 integrado; atualização somente de testes. -->
 <!-- V7.81.49 TESTE: adiciona 241–250, CSV individual e contatos do Guia. -->
@@ -121,7 +122,7 @@ Partituras externas em assets/partituras para manter o HTML leve.
 Hino 125 preserva integralmente o modelo já aprovado.
 -->
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b353e"><title>V7.81.70 Teste — Guia Hinário 5 CCB – Hinos por Ocasião, Número e Título</title><meta name="description"
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b353e"><title>V7.81.71 Teste — Guia Hinário 5 CCB – Hinos por Ocasião, Número e Título</title><meta name="description"
       content="Consulte os hinos do Hinário nº 5 por ocasião, número ou título, incluindo a relação sugestiva de Hinos para Meia-Hora com andamento. Guia independente e não oficial."><meta name="robots" content="noindex,follow"><meta name="googlebot" content="noindex,follow"><link rel="canonical"
       href="https://douphing.github.io/guia-hinario5/"><meta name="application-name" content="Guia Hinário 5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Guia Hinário 5"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Guia Hinário 5"><meta property="og:title"
       content="Guia Hinário 5 CCB – Hinos por Ocasião"><meta property="og:description"
@@ -20791,6 +20792,49 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
   return Object.assign({},data||{}, {bpm:chosen,verified:false,manualBpm:true});
  };
  const tempoLabel=()=>document.getElementById('gaV78144TempoValue');
+ // V7.81.71: diagnóstico e aplicação deliberada, sem alterar gravações ou mapas.
+ const eligible71=n=>(Number(n)>=200&&Number(n)<=340)||n==='360';
+ function candidate71(n){
+  const a=audio();
+  if(!eligible71(n)||!a?.isConnected||current()!==n)return {note:'Abra o MP3 junto com o metrônomo e reproduza um trecho.'};
+  const status=VERSE.statusFor(a),grid=formerCalibration.call(VERSE,a);
+  if(!status?.ready)return {note:'Análise pendente: inicie o MP3, depois consulte novamente.'};
+  if(!grid||!status.recognized)return {note:'Análise inconclusiva ou MP3 indisponível para decodificação. Use os ajustes manuais.'};
+  const bpm=bounded(grid.bpm,nominal(n)),phase=Number(grid.phase);
+  if(bpm===null||!Number.isFinite(phase)||phase<0||phase>2||!Number.isFinite(grid.confidence)||grid.confidence<1.9)return {note:'Estimativa fora dos limites de segurança. Use os ajustes manuais.'};
+  const offset=phase-(Number(cfgFor(n)?.mp3BeatOffsetSeconds)||0);
+  if(Math.abs(offset)>2)return {note:'Fase fora do limite de ajuste.'};
+  return {bpm,offset,phase,confidence:grid.confidence,a,n};
+ }
+ function addPilot71(row,n){
+  if(!eligible71(n))return;
+  const controls=document.createElement('div');
+  controls.style.cssText='width:100%;display:flex;flex-wrap:wrap;gap:5px;align-items:center';
+  const check=document.createElement('button'),apply=document.createElement('button'),status=document.createElement('div');
+  check.type=apply.type='button';check.textContent='Consultar estimativa';apply.textContent='Aplicar estimativa';
+  for(const b of [check,apply])b.style.cssText='width:auto!important;height:auto!important;min-height:28px;padding:3px 7px!important;font-size:11px!important;border:1px solid #d9c6a2;border-radius:6px;background:#fffdf8;color:#223b53';
+  apply.disabled=true;status.style.cssText='width:100%;font-size:10px;line-height:1.4';
+  status.setAttribute('aria-live','polite');status.textContent='V7.81.71: estimativa experimental; não confirma anacruse, fermatas ou retomadas.';
+  let preview=null;
+  check.addEventListener('click',()=>{
+   if(current()!==n)return;
+   const c=candidate71(n);preview=c.note?null:c;
+   apply.disabled=!preview;
+   status.textContent=c.note||('Estimativa: '+c.bpm+' BPM; fase '+Math.round(c.phase*1000)+' ms; confiança '+c.confidence+'. Pause para aplicar e confira musicalmente.');
+  });
+  apply.addEventListener('click',()=>{
+   if(current()!==n||!preview)return;
+   const c=candidate71(n);
+   if(c.note||c.a!==preview.a||c.bpm!==preview.bpm||c.phase!==preview.phase){preview=null;apply.disabled=true;status.textContent='A gravação mudou. Consulte novamente.';return;}
+   if(!c.a.paused){status.textContent='Pause a reprodução antes de aplicar a estimativa.';return;}
+   const fine=window.GuiaMetroFineOffset;
+   if(!fine||stored(n)!==null||Math.abs(Number(fine.get(n))||0)>.001){status.textContent='Há ajuste anterior ou controle indisponível. Preserve-o ou restaure BPM e ms antes de aplicar a estimativa.';return;}
+   update(n,c.bpm);fine.set(n,c.offset);
+   preview=null;apply.disabled=true;
+   status.textContent='Estimativa aplicada neste navegador. Confira entrada, continuidade e retomadas. Use os dois botões de restaurar para desfazer.';
+  });
+  controls.append(check,apply,status);row.appendChild(controls);
+ }
  function readLive(n){
   const manual=stored(n);
   if(manual!==null)return manual;
@@ -20846,6 +20890,7 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
         '<button type="button" class="ga-v78144-reset" data-ga-original="reset" aria-label="Restaurar detecção automática do BPM original">↺</button>'+ 
       '</div><div class="ga-v78144-help">Ajuste manual para gravações de andamento constante. A detecção automática não altera mais a velocidade. Para acertar só a entrada, use os ms. Fermatas exigem mapa musical.</div>';
    details.appendChild(row);
+   addPilot71(row,n);
    row.addEventListener('click',function(e){
     const button=e.target.closest('[data-ga-original]');if(!button||current()!==n)return;
     e.preventDefault();e.stopPropagation();
