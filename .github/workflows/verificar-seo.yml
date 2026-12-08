@@ -1,0 +1,46 @@
+name: Verificar SEO do Guia
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar produção e teste
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Head(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.meta = {}
+                  self.title = ''
+                  self.in_title = False
+                  self.canonical = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'meta':
+                      self.meta.setdefault(a.get('name','').lower(), []).append(a.get('content','').lower().replace(' ',''))
+                  if tag == 'title': self.in_title = True
+                  if tag == 'link' and a.get('rel') == 'canonical': self.canonical.append(a.get('href'))
+              def handle_endtag(self, tag):
+                  if tag == 'title': self.in_title = False
+              def handle_data(self, data):
+                  if self.in_title: self.title += data
+          for name, expected in [('index.html','index,follow'), ('teste-multimidia.html','noindex,follow')]:
+              p = Head()
+              p.feed(Path(name).read_text(encoding='utf-8').split('</head>',1)[0])
+              for key in ('robots','googlebot'):
+                  assert p.meta.get(key) == [expected], f'{name}: {key} incorreto'
+              assert p.canonical == ['https://douphing.github.io/guia-hinario5/'], f'{name}: canonical incorreto'
+              if name == 'index.html':
+                  assert p.title.strip() and 'teste' not in p.title.lower(), 'Titulo de producao invalido'
+              print(name, 'SEO OK')
+          PY
