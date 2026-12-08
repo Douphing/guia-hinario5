@@ -1,3 +1,6 @@
+## 08/12/2026 — Continuidade do index
+Atualizado STATUS e avisos de retomada. Publicação relatada pelo usuário; verificação independente pendente. Nenhum HTML alterado.
+
 ## Atualização de continuidade — 03/12/2026 — V7.81.69 / próxima V7.81.70 (TESTE)
 
 - Base técnica: `teste-multimidia.html` V7.81.69; produção `index.html`, backup `indexUV.html`, SW e dados já existentes protegidos. Não promover produção sem autorização e validação.
