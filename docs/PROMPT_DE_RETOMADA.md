@@ -1,3 +1,8 @@
+# Retomada vigente — 08/12/2026
+**Leia [STATUS.md](STATUS.md) primeiro e [AGENTS.md](../AGENTS.md).** Todo conteúdo abaixo é histórico, não define a versão atual. A continuidade do index publicado, a comparação com o teste e as validações pendentes estão no STATUS. Nunca restaurar versões antigas ou promover teste automaticamente. Atualizar STATUS e changelog a cada alteração.
+
+---
+
 ## Atualização de continuidade — 03/12/2026 — V7.81.69 / próxima V7.81.70 (TESTE)
 
 - Base técnica: `teste-multimidia.html` V7.81.69; produção `index.html`, backup `indexUV.html`, SW e dados já existentes protegidos. Não promover produção sem autorização e validação.
