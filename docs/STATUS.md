@@ -12,3 +12,10 @@
 - Inventário remoto conferido nesta retomada: index.html (6.839.100 bytes, SHA 582274416ce635484f9b1afb9b60753267036e7f), teste-multimidia.html (6.892.319 bytes, SHA 616f9c65dbaae887043a8c2f6afec088cff8b024). Versões internas ainda não verificadas integralmente.
 - Próximo passo exato: conferir a versão e SEO do index publicado, comparar com o teste sem substituir produção, verificar integridade de todos os hinos existentes e funcionalidades; depois validar compartilhamento, relatórios e sincronismo MP3. Registrar resultados e solicitar aprovação antes de promover o teste.
 - Em qualquer novo chat, ler AGENTS.md e este STATUS primeiro. Documentos históricos não definem a versão vigente. Atualizar este arquivo a cada alteração, com SHA, versão, escopo, validações reais, pendências e próximo passo. Não depender da memória do chat.
+
+
+## 10/12/2026 — Otimização da publicação (proposta PR #1)
+- Base main: 5ea1b72d736bcaa25b1e301c2e49df3f8284877d; index.html SHA 4e23f207043d296c937f580b1ea39a9335c4f905; teste-multimidia.html SHA 45af1c012abca092b310a394ebe16f469eec0350. HTML e mídias originais não alterados.
+- Inventário: 1.346.595.589 bytes em arquivos; audio/ 1.177.819.443 bytes. Proposta: 238 duplicatas fora do pacote somente se R2 confirmado; estimativa 184.729.423 bytes. Preservar 74/76 e variantes locais, partituras, backup e documentação. Nenhuma exclusão do Git.
+- CI da PR verifica R2 por requisição parcial, referências locais e integridade dos HTML/JS; trava publicação acima de 850 MB. Resultados ainda não confirmados; teste musical e de navegador pendente.
+- Após CI aprovado, revisar PR e configurar Settings > Pages > Source > GitHub Actions; publicação não ativada nesta etapa. Não promover teste para produção.
