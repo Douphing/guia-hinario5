@@ -1,4 +1,4 @@
-<!-- V7.81.88 R2 TESTE — 2026-12-10: identificação visual de versão e data; conteúdo e funções da R1 preservados. -->
+<!-- V7.81.88 R3 TESTE — 2026-12-10: restaura GA4 original; revisa associação MP3/BPM e diagnóstico nos H364–399 e H443–480. Sem novos BPM não verificados, letras ou gravações alteradas. -->
 <!-- V7.81.85 R1: rótulos originais, reprodução integrada por ID confirmado, sem redirecionamentos de pesquisa. -->
 <!-- V7.81.79 TESTE: ordenação dos faltantes, busca numérica exata e rótulo Link do relatório. -->
 <!-- V7.81.78 TESTE: URL explicita no compartilhamento nativo; preserva mensagem, periodo e relatorios. -->
@@ -1745,6 +1745,21 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
 <style id="guia-v78174-share-install">#grReceived>.install-popup{position:fixed;inset:0;z-index:4000;padding:12px;box-sizing:border-box;overflow:auto}#grReceived>.install-popup .install-box{max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}#grReceived>.install-popup small{color:inherit}</style>
 
 <style id="guia-v78177-periodo">#personalModal #officialStickyReportControls .gr77-range{display:block;color:#53636e;font:500 .69rem/1.25 Arial,sans-serif;overflow-wrap:anywhere}#grReceived #grMeta{line-height:1.35;overflow-wrap:anywhere}</style>
+<!-- V7.81.88 R3 — Google Analytics 4: propriedade original recuperada do backup. -->
+<script id="guia-v78188-r3-ga4">
+(function(){
+ 'use strict';
+ if(!/^https?:$/.test(location.protocol))return;
+ const id='G-2ZQBRNW3HL';
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+ window.gtag('js',new Date());
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.0',versao_build:'V7.81.88 R3'});
+ const tag=document.createElement('script');tag.async=true;
+ tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+ tag.id='guia-google-tag';document.head.appendChild(tag);
+})();
+</script>
 </head><body id="top" class="index-mode welcome-mode"><div id="installPopup" class="install-popup" aria-hidden="true"><div class="install-box"><div class="install-icon">H5</div><h2>Instalar Guia Hinário 5</h2><p>
       Instale este guia no seu celular para ter acesso rápido
       diretamente pela tela inicial.
@@ -1769,7 +1784,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
         </p><p><strong>Não é um aplicativo, publicação ou material oficial da
           Congregação Cristã no Brasil e não possui vínculo institucional com a CCB.</strong></p></div><div class="about-version"><strong>Versão 2.0</strong><br>
         Guia Visual de Hinos por Ocasião — Hinário nº 5<br>
-        <strong>Teste: V7.81.88 R2</strong><br>
+        <strong>Teste: V7.81.88 R3</strong><br>
         Atualizado em 10/12/2026.
       </div><p class="about-author"><strong>Desenvolvimento:</strong> Douglas Campos Andrade
       </p><p class="guia-contato-sobre"><strong>Contato oficial do Guia:</strong>
@@ -1777,7 +1792,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  </div></div></div><main class="wrap"><nav class="index" id="indice" tabindex="-1" aria-label="Índice"></nav><div class="section-divider" aria-hidden="true"><span>RELAÇÃO DE HINOS</span></div><div id="content"></div><section class="seo-links" aria-label="Consultar hinos por ocasião"><h2>Consultar hinos por ocasião</h2><nav><a href="hinos-palavra.html">Palavra</a><a href="hinos-oracao.html">Oração</a><a href="hinos-testemunho.html">Testemunho</a><a href="hinos-batismo.html">Batismo</a><a href="hinos-santa-ceia.html">Santa Ceia</a><a href="hinos-funeral.html">Funeral</a><a href="hinos-abertura.html">Abertura</a><a href="hinos-encerramento.html">Encerramento</a><a href="hinos-meia-hora.html">Meia-Hora</a></nav></section><section class="guia-contato" aria-labelledby="guia-contato-title">
  <div class="guia-contato-copy"><h2 id="guia-contato-title">Fale com o Guia</h2><p>Sugestões, elogios, dúvidas ou correções.</p></div>
  <a class="guia-contato-email" href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205" aria-label="Enviar e-mail ao Guia do Hinário">✉ Enviar e-mail</a>
-</section></main><footer>480 hinos + 6 coros • Guia visual baseado na relação fornecida do Hinário nº 5<br><small>Teste: V7.81.88 R2 • Atualizado em 10/12/2026</small></footer>
+</section></main><footer>480 hinos + 6 coros • Guia visual baseado na relação fornecida do Hinário nº 5<br><small>Teste: V7.81.88 R3 • Atualizado em 10/12/2026</small></footer>
 <script>
 
 // Eventos personalizados do Google Analytics — Guia v2.0
@@ -1789,7 +1804,8 @@ function registrarEventoGA(nome, parametros = {}) {
   if (typeof window.gtag === 'function') {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
-      versao_guia: GA_GUIA_VERSAO
+      versao_guia: GA_GUIA_VERSAO,
+      versao_build: 'V7.81.88 R3'
     }, parametros));
   }
 }
@@ -17711,6 +17727,9 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
   const getMedia=num=>{
     try{return typeof MULTIMIDIA!=='undefined'?MULTIMIDIA[String(num)]:null;}catch(e){return null;}
   };
+  const r3Scope=n=>{const x=Number(n);return (x>=364&&x<=399)||(x>=443&&x<=480)};
+  const r3Bound=new WeakSet();
+  let r3PanelObserver=null;
   const savedRate=()=>{
     let rate=Number(window.__guiaMp3Speed)||1;
     try{const v=Number(localStorage.getItem(KEY));if(Number.isFinite(v)&&v>=.5&&v<=3)rate=v;}catch(e){}
@@ -17738,6 +17757,11 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
       state.audio=element;
       // O player já carregou a preferência de velocidade manual do usuário.
       state.manualRate=savedRate();
+      if(r3Scope(num)&&element&&!r3Bound.has(element)){
+        r3Bound.add(element);
+        const refreshRate=()=>{if(state.audio===element&&state.num===String(num))apply()};
+        for(const event of ['loadedmetadata','play','playing','seeked'])element.addEventListener(event,refreshRate);
+      }
       apply();
     },
     // V7.81.71: reconcilia o BPM efetivo do motor e da gravação.
@@ -17791,6 +17815,14 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
     const field=document.getElementById('hdMetroBpmInput');
     field?.addEventListener('change',syncFromControl);
     field?.addEventListener('keydown',e=>{if(e.key==='Enter')requestAnimationFrame(syncFromControl);});
+    if(r3PanelObserver){r3PanelObserver.disconnect();r3PanelObserver=null;}
+    if(r3Scope(num)){
+      const panel=document.getElementById('hdMetronomePanel');
+      if(panel){
+        r3PanelObserver=new MutationObserver(()=>{if(hymn()===num&&state.num===num)syncFromControl()});
+        r3PanelObserver.observe(panel,{attributes:true,attributeFilter:['hidden']});
+      }
+    }
     syncFromControl();
   };
 })();
@@ -20819,7 +20851,7 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
  };
  const tempoLabel=()=>document.getElementById('gaV78144TempoValue');
  // V7.81.71: diagnóstico e aplicação deliberada, sem alterar gravações ou mapas.
- const eligible71=n=>(Number(n)>=200&&Number(n)<=340)||n==='360';
+ const eligible71=n=>(Number(n)>=200&&Number(n)<=340)||n==='360'||(Number(n)>=364&&Number(n)<=399)||(Number(n)>=443&&Number(n)<=480);
  function candidate71(n){
   const a=audio();
   if(!eligible71(n)||!a?.isConnected||current()!==n)return {note:'Abra o MP3 junto com o metrônomo e reproduza um trecho.'};
@@ -25808,7 +25840,10 @@ window.GuiaProtecaoTempoV78145={status(){
     const expected=(bpm/base).toFixed(3).replace('.',',');
     const text=`${bpm} BPM · ${actual}×`;
     if(label&&label.textContent!==text)label.textContent=text;
-    if(label)label.title=`V7.81.88 R1 — base ${base} BPM; velocidade esperada ${expected}×; efetiva ${actual}×`;
+    if(label){
+      const origem=cal?.manualBpm?'ajuste manual':c?.mp3BaseBpm?'estimativa anterior, não validada':'BPM da partitura usado como referência, gravação não calibrada';
+      label.title=`V7.81.88 R3 — base ${base} BPM (${origem}); velocidade esperada ${expected}×; efetiva ${actual}×`;
+    }
    }
    if(!(rate>0&&Number.isFinite(rate)&&Number.isFinite(t)))return true;
    const fine=Number(window.GuiaMetroFineOffset?.get(n))||0;
@@ -25839,7 +25874,7 @@ window.GuiaProtecaoTempoV78145={status(){
     clock.step++;
    }
    lastStatus={hino:n,bpmPainel:bpm,bpmBase:base,bpmEfetivo:base*rate,velocidade:rate,
-    pulsoEfetivo:base*factor*rate,entradas:marks.slice(),origemBpm:cal?.manualBpm?'manual':'cadastro provisório',
+    pulsoEfetivo:base*factor*rate,entradas:marks.slice(),origemBpm:cal?.manualBpm?'manual':c?.mp3BaseBpm?'estimativa anterior não validada':'referência da partitura; gravação não calibrada',
     mapaConfirmado:marks.length>0,certificado:false};
    return true;
   }
