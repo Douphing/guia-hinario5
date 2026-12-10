@@ -25751,7 +25751,7 @@ window.GuiaProtecaoTempoV78145={status(){
  if(!prior||!sync)return;
  const key='guia-h5-entradas-v78171:', memory=new Map(), bound=new WeakSet();
  const hymn=()=>String(window.__gaCurrentHymn?.num||'');
- const scope=n=>/^\d+$/.test(n)&&((Number(n)>=200&&Number(n)<=340)||n==='360');
+ const scope=n=>/^\d+$/.test(n)&&((Number(n)>=200&&Number(n)<=340)||n==='360'||(Number(n)>=364&&Number(n)<=480&&n!=='440'));
  const audio=()=>document.querySelector('#hdAudio audio');
  const cfg=n=>{try{return MULTIMIDIA[n]?.metronomo||null}catch(e){return null}};
  const source=a=>a?.currentSrc||a?.src||'';
@@ -25768,7 +25768,7 @@ window.GuiaProtecaoTempoV78145={status(){
   }catch(e){return []}
  }
  function write(n,a,values){
-  if(!scope(n)||!a||!source(a))throw Error('Abra o MP3 de um hino 200–340 ou 360.');
+  if(!scope(n)||!a||!source(a))throw Error('Abra o MP3 de um hino abrangido pelo ajuste de entradas.');
   if(!Array.isArray(values)||values.some(t=>!Number.isFinite(t)||t<0||
      (Number.isFinite(a.duration)&&t>=a.duration)))throw Error('Use segundos válidos dentro do áudio.');
   const arr=[...new Set(values)].sort((a,b)=>a-b);
@@ -25800,6 +25800,14 @@ window.GuiaProtecaoTempoV78145={status(){
        Number.isFinite(bpm)&&bpm>0&&Number.isFinite(beats)&&beats>0))return true;
    sync.syncEngineTempo?.(n,a,bpm,base);
    const rate=Number(a.playbackRate),t=Number(a.currentTime),period=60/(base*factor);
+   if(Number(n)>=364&&Number(n)<=480&&n!=='440'){
+    const label=document.getElementById('hdMp3BpmRate');
+    const actual=Number.isFinite(rate)?rate.toFixed(3).replace('.',','):'—';
+    const expected=(bpm/base).toFixed(3).replace('.',',');
+    const text=`${bpm} BPM · ${actual}×`;
+    if(label&&label.textContent!==text)label.textContent=text;
+    if(label)label.title=`V7.81.88 R1 — base ${base} BPM; velocidade esperada ${expected}×; efetiva ${actual}×`;
+   }
    if(!(rate>0&&Number.isFinite(rate)&&Number.isFinite(t)))return true;
    const fine=Number(window.GuiaMetroFineOffset?.get(n))||0;
    const offset=Number(c?.mp3BeatOffsetSeconds)||0;
@@ -26151,7 +26159,7 @@ for(const [n,items] of Object.entries(complementos)){const m=MULTIMIDIA[n];if(!m
  'use strict';
  // V7.81.88 TESTE — dados da auditoria R2; sem alterações em letras ou arquivos MP3.
  const unidades={"265":{"unidade":"colcheia","unidadeSimbolo":"♪"},"268":{"unidade":"colcheia","unidadeSimbolo":"♪"},"269":{"unidade":"colcheia","unidadeSimbolo":"♪"},"277":{"unidade":"colcheia","unidadeSimbolo":"♪"},"278":{"unidade":"colcheia","unidadeSimbolo":"♪"},"280":{"unidade":"colcheia","unidadeSimbolo":"♪"},"287":{"unidade":"colcheia","unidadeSimbolo":"♪"},"297":{"unidade":"colcheia","unidadeSimbolo":"♪"},"308":{"unidade":"colcheia","unidadeSimbolo":"♪"},"313":{"unidade":"colcheia","unidadeSimbolo":"♪"},"317":{"unidade":"colcheia","unidadeSimbolo":"♪"}};
- const piloto={"14":135.89,"16":115.06,"432":87.52,"433":66.09,"436":72.05,"439":70.09,"440":67.47,"474":77.95,"480":130.37};
+ const piloto={"16":115.06,"432":87.52,"433":66.09,"436":72.05,"439":70.09,"440":67.47,"474":77.95,"480":130.37};
  for(const [n,info] of Object.entries(unidades)){
    const cfg=MULTIMIDIA[n]?.metronomo;if(cfg)Object.assign(cfg,info);
  }
@@ -26160,6 +26168,17 @@ for(const [n,items] of Object.entries(complementos)){const m=MULTIMIDIA[n];if(!m
  }
  // Os BPM estimados são experimentais. Não representam mapas de fermatas ou anacruses.
  window.GuiaAuditoriaV78188=Object.freeze({versao:'7.81.88',unidades:Object.freeze([162,177,...Object.keys(unidades).map(Number)]),piloto:Object.freeze({...piloto}),status(){return {hino:String(window.__gaCurrentHymn?.num||''),calibracao:window.GuiaBpmGravacaoV78144?.status?.()||null,origem:'CSV R2 — piloto, requer audição'}}});
+})();
+</script>
+<script id="guia-v78188-r1-calibracao">
+(function(){
+ 'use strict';
+ const base={"366": 83.79, "396": 73.1, "424": 74.09, "431": 66.68, "432": 87.52, "433": 66.09, "434": 68.64, "435": 65.22, "436": 72.05, "437": 63.43, "438": 105.95, "439": 70.09, "441": 63.37, "442": 77.18, "443": 78.98, "444": 74.59, "445": 85.5, "446": 78.32, "447": 79.15, "448": 115.12, "449": 83.69, "450": 77.16, "451": 124.82, "452": 75.7, "453": 108.87, "454": 120.6, "455": 78.74, "456": 74.92, "457": 133.86, "458": 70.9, "459": 135.84, "460": 83.13, "461": 80.19, "462": 80.23, "463": 82.36, "464": 68.95, "465": 75.78, "466": 75.8, "468": 75.66, "469": 82.01, "470": 86.24, "471": 71.36, "472": 75.59, "473": 79.54, "474": 77.95, "475": 77.93, "476": 75.61, "477": 78.61, "478": 75.74, "479": 75.76, "480": 130.37};
+ for(const [n,bpm] of Object.entries(base)){
+   const cfg=MULTIMIDIA[n]?.metronomo;
+   if(cfg)cfg.mp3BaseBpm=bpm;
+ }
+ window.GuiaAuditoriaV78188R1=Object.freeze({versao:'7.81.88 R1',calibracoes:Object.freeze({...base}),relatados:Object.freeze([364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 443, 444, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480]),pendentes:Object.freeze([364, 365, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 425, 426, 427, 428, 429, 430, 467]),status(){return window.GuiaSyncV78171?.status?.()||null}});
 })();
 </script>
 </body></html>
