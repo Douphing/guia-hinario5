@@ -19368,7 +19368,7 @@ async function prepareDecoded(h){
  if(pendingLoads.has(h))return pendingLoads.get(h);
  // A revisão do áudio faz parte do endereço para não utilizar um MP3 antigo do cache.
  const task=(async()=>{
-  const c=getCtx(),url=new URL('audio/hino-'+h+'.mp3',document.baseURI);
+  const c=getCtx(),url=new URL('https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-'+h+'.mp3');
   url.searchParams.set('versao',m.sha256.slice(0,12));
   const response=await fetch(url.href,{cache:'default'});
   if(!response.ok)throw Error('MP3 não encontrado: '+url.pathname);

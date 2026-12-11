@@ -1731,6 +1731,23 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
 .guia-contato-sobre a{color:#263b52;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:440px){.guia-contato{padding:13px;gap:9px}.guia-contato h2{font-size:.97rem}.guia-contato p{font-size:.77rem}.guia-contato-email{padding:10px 9px;font-size:.76rem}}
 </style>
+<!-- Restauracao pontual GA4: mesma propriedade da R3, sem promover a versao de teste. -->
+<script id="guia-ga4-producao-restaurado">
+(function(){
+  'use strict';
+  if(!/^https?:$/.test(location.protocol))return;
+  const id='G-2ZQBRNW3HL';
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());
+  window.gtag('config',id,{ambiente:'producao',versao_guia:'2.0'});
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  tag.id='guia-google-tag';
+  document.head.appendChild(tag);
+})();
+</script>
 </head><body id="top" class="index-mode welcome-mode"><div id="installPopup" class="install-popup" aria-hidden="true"><div class="install-box"><div class="install-icon">H5</div><h2>Instalar Guia Hinário 5</h2><p>
       Instale este guia no seu celular para ter acesso rápido
       diretamente pela tela inicial.
@@ -19322,7 +19339,7 @@ async function prepareDecoded(h){
  if(pendingLoads.has(h))return pendingLoads.get(h);
  // A revisão do áudio faz parte do endereço para não utilizar um MP3 antigo do cache.
  const task=(async()=>{
-  const c=getCtx(),url=new URL('audio/hino-'+h+'.mp3',document.baseURI);
+  const c=getCtx(),url=new URL('https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-'+h+'.mp3');
   url.searchParams.set('versao',m.sha256.slice(0,12));
   const response=await fetch(url.href,{cache:'default'});
   if(!response.ok)throw Error('MP3 não encontrado: '+url.pathname);
