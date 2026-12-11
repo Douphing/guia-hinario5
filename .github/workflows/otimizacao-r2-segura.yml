@@ -1,0 +1,98 @@
+name: Validar e retirar MP3 redundantes (somente branch de teste)
+on:
+  push:
+    branches: [otimizacao-r2-segura]
+    paths: ['.github/workflows/otimizacao-r2-segura.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: otimizacao-r2-segura
+  cancel-in-progress: false
+jobs:
+  validar:
+    if: github.ref == 'refs/heads/otimizacao-r2-segura'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /index.html
+            /teste-multimidia.html
+            /indexUV.html
+            /sw.js
+            /assets/guia-chamados-v7.81.66.js
+            /.github/workflows/otimizacao-r2-segura.yml
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Conferir 480 objetos R2 e retirar apenas copias identicas
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, os, pathlib, re, subprocess, time, urllib.request
+          def git(*args):
+              return subprocess.check_output(['git',*args], text=True).strip()
+          assert git('branch','--show-current') == 'otimizacao-r2-segura'
+          assert not git('status','--porcelain')
+          protected = {
+              'index.html':'16b050aee3077d0b751086bd819e233ae2e28d3e',
+              'teste-multimidia.html':'7fa23d40af8a0de75245239a3f676fd80e08d6bc',
+              'indexUV.html':'77d4cb420589e423d4c1d6fe345e2b295818a1bc',
+              'sw.js':'a71be889ca5c161e92c0133f95d482396c23089a',
+              'assets/guia-chamados-v7.81.66.js':'17fec105d4fe8fba994a181b9f9fcca9608dd4d2'
+          }
+          for name,sha in protected.items():
+              assert git('rev-parse','HEAD:'+name)==sha, 'Arquivo mudou: '+name
+          rows = {}
+          expected = {f'audio/hino-{i}.mp3' for i in range(1,481)}
+          for line in git('ls-tree','-r','HEAD','--','audio/').splitlines():
+              meta,path = line.split('\t',1)
+              if path in expected:
+                  mode,kind,sha = meta.split()
+                  assert kind=='blob'
+                  rows[path]=sha
+          assert set(rows)==expected, f'Esperados 480 MP3, encontrados {len(rows)}. Nenhuma exclusao.'
+          base='https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/'
+          def verify(item):
+              path,sha=item
+              for attempt in range(3):
+                  try:
+                      req=urllib.request.Request(base+path,headers={'Accept-Encoding':'identity','Origin':'https://douphing.github.io','User-Agent':'Guia-R2-integrity-check/1.0'})
+                      with urllib.request.urlopen(req,timeout=45) as resp:
+                          if resp.status != 200: raise ValueError(f'HTTP {resp.status}')
+                          data=resp.read(100_000_001)
+                          if not 0 < len(data) <= 100_000_000: raise ValueError('tamanho invalido')
+                          header=resp.headers.get('Access-Control-Allow-Origin','')
+                          if header not in ('*','https://douphing.github.io'): raise ValueError('CORS nao confirmado')
+                      blob=hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
+                      return path,blob==sha,len(data),'identico' if blob==sha else 'SHA Git diferente'
+                  except Exception as exc:
+                      if attempt==2: return path,False,0,str(exc)
+                      time.sleep(2**attempt)
+          results=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for i,result in enumerate(pool.map(verify, sorted(rows.items())),1):
+                  results.append(result)
+                  if not result[1] or i%30==0: print(f'{i}/480: {result}',flush=True)
+          good=sum(r[1] for r in results)
+          size=sum(r[2] for r in results)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+              print(f'## Auditoria MP3 R2\n- Identicos: {good}/480\n- Bytes lidos: {size}\n- Branch: otimizacao-r2-segura\n- Producao intacta.',file=report)
+              for path,ok,n,detail in results:
+                  if not ok: print(f'- {path}: {detail}',file=report)
+          if good!=480: raise SystemExit('Auditoria incompleta ou divergente. Nenhum MP3 removido.')
+          paths=sorted(expected)
+          subprocess.check_call(['git','rm','--cached','--sparse','--',*paths])
+          staged=git('diff','--cached','--name-status').splitlines()
+          assert set(staged)=={'D\t'+p for p in expected}, 'Alteracao inesperada. Nenhum commit.'
+          for name,sha in protected.items():
+              assert git('rev-parse',':'+name)==sha, 'Arquivo protegido mudou'
+          subprocess.check_call(['git','config','user.name','github-actions[bot]'])
+          subprocess.check_call(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'])
+          subprocess.check_call(['git','commit','-m','Remove 480 MP3 redundantes apos igualdade integral R2 (teste)'])
+          subprocess.check_call(['git','push','origin','HEAD:refs/heads/otimizacao-r2-segura'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+              print('\n480 MP3 retirados apenas da branch de teste. Nenhuma alteracao no main, no R2 ou no historico.',file=report)
+          PY
