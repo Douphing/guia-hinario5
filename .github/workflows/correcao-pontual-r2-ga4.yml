@@ -1,0 +1,78 @@
+name: Correção pontual R2 e GA4
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/correcao-pontual-r2-ga4.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: correcao-pontual-r2-ga4
+  cancel-in-progress: false
+jobs:
+  corrigir:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /index.html
+            /teste-multimidia.html
+          sparse-checkout-cone-mode: false
+      - name: Aplicar alteração mínima, com proteção de versões
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          old = b"new URL('audio/hino-'+h+'.mp3',document.baseURI)"
+          new = b"new URL('https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-'+h+'.mp3')"
+          expected = {'index.html':'4e23f207043d296c937f580b1ea39a9335c4f905','teste-multimidia.html':'45af1c012abca092b310a394ebe16f469eec0350'}
+          ga = b"""<!-- Restauracao pontual GA4: mesma propriedade da R3, sem promover a versao de teste. -->
+          <script id="guia-ga4-producao-restaurado">
+          (function(){
+            'use strict';
+            if(!/^https?:$/.test(location.protocol))return;
+            const id='G-2ZQBRNW3HL';
+            window.dataLayer=window.dataLayer||[];
+            window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+            window.gtag('js',new Date());
+            window.gtag('config',id,{ambiente:'producao',versao_guia:'2.0'});
+            const tag=document.createElement('script');
+            tag.async=true;
+            tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+            tag.id='guia-google-tag';
+            document.head.appendChild(tag);
+          })();
+          </script>
+          """
+          result={}
+          for name, sha in expected.items():
+              p=Path(name)
+              data=p.read_bytes()
+              current=subprocess.check_output(['git','hash-object',name],text=True).strip()
+              if current != sha:
+                  raise SystemExit(f'{name}: versao diferente da revisada; nenhuma alteracao aplicada.')
+              if data.count(old)!=1 or b'const isPilot=()=>false;' not in data:
+                  raise SystemExit(f'{name}: precondicao da referencia de audio nao atendida.')
+              updated=data.replace(old,new)
+              assert updated.replace(new,old)==data
+              if name=='index.html':
+                  if b'googletagmanager.com/gtag/js' in data or data.count(b'</head>')!=1:
+                      raise SystemExit('GA4 ou estrutura do head mudou; abortando.')
+                  updated=updated.replace(b'</head>',ga+b'</head>',1)
+                  assert updated.replace(ga,b'').replace(new,old)==data
+              else:
+                  assert b"const id='G-2ZQBRNW3HL';" in data
+              result[p]=updated
+          for p, data in result.items():
+              p.write_bytes(data)
+          PY
+          git diff --check
+          git diff --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html teste-multimidia.html
+          git commit -m "Corrige referencia residual R2 e restaura GA4 de producao sem promover R3"
+          git push origin HEAD:main
