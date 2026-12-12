@@ -1,3 +1,4 @@
+<!-- V7.81.88 R4 TESTE — 2026-12-12: relógio de mídia unificado; mapas temporais opcionais; 13 unidades da auditoria consolidadas. Sem novos MP3 medidos. -->
 <!-- V7.81.88 R3 TESTE — 2026-12-10: restaura GA4 original; revisa associação MP3/BPM e diagnóstico nos H364–399 e H443–480. Sem novos BPM não verificados, letras ou gravações alteradas. -->
 <!-- V7.81.85 R1: rótulos originais, reprodução integrada por ID confirmado, sem redirecionamentos de pesquisa. -->
 <!-- V7.81.79 TESTE: ordenação dos faltantes, busca numérica exata e rótulo Link do relatório. -->
@@ -1754,7 +1755,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.0',versao_build:'V7.81.88 R3'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.0',versao_build:'V7.81.88 R4'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1784,15 +1785,15 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
         </p><p><strong>Não é um aplicativo, publicação ou material oficial da
           Congregação Cristã no Brasil e não possui vínculo institucional com a CCB.</strong></p></div><div class="about-version"><strong>Versão 2.0</strong><br>
         Guia Visual de Hinos por Ocasião — Hinário nº 5<br>
-        <strong>Teste: V7.81.88 R3</strong><br>
-        Atualizado em 10/12/2026.
+        <strong>Teste: V7.81.88 R4</strong><br>
+        Atualizado em 12/12/2026.
       </div><p class="about-author"><strong>Desenvolvimento:</strong> Douglas Campos Andrade
       </p><p class="guia-contato-sobre"><strong>Contato oficial do Guia:</strong>
  <a href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205">guiahinario5ccb@gmail.com</a><br><small>Sugestões, elogios, dúvidas e correções</small></p>
  </div></div></div><main class="wrap"><nav class="index" id="indice" tabindex="-1" aria-label="Índice"></nav><div class="section-divider" aria-hidden="true"><span>RELAÇÃO DE HINOS</span></div><div id="content"></div><section class="seo-links" aria-label="Consultar hinos por ocasião"><h2>Consultar hinos por ocasião</h2><nav><a href="hinos-palavra.html">Palavra</a><a href="hinos-oracao.html">Oração</a><a href="hinos-testemunho.html">Testemunho</a><a href="hinos-batismo.html">Batismo</a><a href="hinos-santa-ceia.html">Santa Ceia</a><a href="hinos-funeral.html">Funeral</a><a href="hinos-abertura.html">Abertura</a><a href="hinos-encerramento.html">Encerramento</a><a href="hinos-meia-hora.html">Meia-Hora</a></nav></section><section class="guia-contato" aria-labelledby="guia-contato-title">
  <div class="guia-contato-copy"><h2 id="guia-contato-title">Fale com o Guia</h2><p>Sugestões, elogios, dúvidas ou correções.</p></div>
  <a class="guia-contato-email" href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205" aria-label="Enviar e-mail ao Guia do Hinário">✉ Enviar e-mail</a>
-</section></main><footer>480 hinos + 6 coros • Guia visual baseado na relação fornecida do Hinário nº 5<br><small>Teste: V7.81.88 R3 • Atualizado em 10/12/2026</small></footer>
+</section></main><footer>480 hinos + 6 coros • Guia visual baseado na relação fornecida do Hinário nº 5<br><small>Teste: V7.81.88 R4 • Atualizado em 12/12/2026</small></footer>
 <script>
 
 // Eventos personalizados do Google Analytics — Guia v2.0
@@ -1805,7 +1806,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V7.81.88 R3'
+      versao_build: 'V7.81.88 R4'
     }, parametros));
   }
 }
@@ -15171,8 +15172,7 @@ body:not(.index-mode):not(.welcome-mode){
   function clickAt(time,accent){
     // V7.81.40 — mesmo timbre reforçado do piloto 74/76, respeitando BPM e compasso.
     if(window.GuiaCliqueReforcadoV78140){
-      window.GuiaCliqueReforcadoV78140(getCtx(),time,accent,Number(st.volumeUI));
-      return;
+      return window.GuiaCliqueReforcadoV78140(getCtx(),time,accent,Number(st.volumeUI));
     }
     const ctx=getCtx();
     const comp=ctx.createDynamicsCompressor();
@@ -17727,7 +17727,7 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
   const getMedia=num=>{
     try{return typeof MULTIMIDIA!=='undefined'?MULTIMIDIA[String(num)]:null;}catch(e){return null;}
   };
-  const r3Scope=n=>{const x=Number(n);return (x>=364&&x<=399)||(x>=443&&x<=480)};
+  const r3Scope=n=>{const x=Number(n);return Number.isInteger(x)&&x>=1&&x<=480};
   const r3Bound=new WeakSet();
   let r3PanelObserver=null;
   const savedRate=()=>{
@@ -19368,7 +19368,7 @@ async function prepareDecoded(h){
  if(pendingLoads.has(h))return pendingLoads.get(h);
  // A revisão do áudio faz parte do endereço para não utilizar um MP3 antigo do cache.
  const task=(async()=>{
-  const c=getCtx(),url=new URL('https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/hino-'+h+'.mp3');
+  const c=getCtx(),url=new URL('audio/hino-'+h+'.mp3',document.baseURI);
   url.searchParams.set('versao',m.sha256.slice(0,12));
   const response=await fetch(url.href,{cache:'default'});
   if(!response.ok)throw Error('MP3 não encontrado: '+url.pathname);
@@ -19547,12 +19547,12 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
   const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
   function stableConfig(cfg){
     if(!cfg)return cfg;
-    const id=current(),saved=defaults.get(id);
-    const lo=Number.isFinite(saved?.min)?saved.min:Number(cfg.min);
-    const hi=Number.isFinite(saved?.max)?saved.max:Number(cfg.max);
+    const id=current(),saved=M[id]?.metronomo||defaults.get(id);
+    const lo=Number.isFinite(Number(saved?.min))?Number(saved.min):Number(cfg.min);
+    const hi=Number.isFinite(Number(saved?.max))?Number(saved.max):Number(cfg.max);
     const min=Number.isFinite(lo)?lo:40;
     const max=Number.isFinite(hi)&&hi>=min?hi:180;
-    const original=id==='74'?84:(Number.isFinite(saved?.bpm)?saved.bpm:Number(cfg.bpm));
+    const original=id==='74'?84:(Number.isFinite(Number(saved?.bpm))?Number(saved.bpm):Number(cfg.bpm));
     const bpm=clamp(Math.round(Number.isFinite(original)?original:min),min,max);
     // Não modificar MULTIMIDIA nem o objeto original de cada hino.
     return {...cfg,bpm,min,max};
@@ -20463,6 +20463,7 @@ window.addEventListener('pagehide',()=>{stop(true)},true);
   body.start(at);body.stop(at+.143);
   square.onended=()=>{try{square.disconnect();squareGain.disconnect();}catch(e){}};
   body.onended=()=>{try{body.disconnect();bodyGain.disconnect();}catch(e){}};
+  return ()=>{try{squareGain.disconnect();bodyGain.disconnect();}catch(e){}try{square.stop();}catch(e){}try{body.stop();}catch(e){}};
  };
  const clamp=v=>Math.max(0,Math.min(100,Math.round(Number(v)||0)));
  const root=()=>document.getElementById('hymnDetail');
@@ -25785,7 +25786,7 @@ window.GuiaProtecaoTempoV78145={status(){
  if(!prior||!sync)return;
  const key='guia-h5-entradas-v78171:', memory=new Map(), bound=new WeakSet();
  const hymn=()=>String(window.__gaCurrentHymn?.num||'');
- const scope=n=>/^\d+$/.test(n)&&((Number(n)>=200&&Number(n)<=340)||n==='360'||(Number(n)>=364&&Number(n)<=480&&n!=='440'));
+ const scope=n=>/^\d+$/.test(n)&&Number(n)>=1&&Number(n)<=480;
  const audio=()=>document.querySelector('#hdAudio audio');
  const cfg=n=>{try{return MULTIMIDIA[n]?.metronomo||null}catch(e){return null}};
  const source=a=>a?.currentSrc||a?.src||'';
@@ -26217,5 +26218,109 @@ for(const [n,items] of Object.entries(complementos)){const m=MULTIMIDIA[n];if(!m
  }
  window.GuiaAuditoriaV78188R1=Object.freeze({versao:'7.81.88 R1',calibracoes:Object.freeze({...base}),relatados:Object.freeze([364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 443, 444, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480]),pendentes:Object.freeze([364, 365, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 425, 426, 427, 428, 429, 430, 467]),status(){return window.GuiaSyncV78171?.status?.()||null}});
 })();
+</script>
+
+<script>
+(function(){
+'use strict';
+// R4: relógio único do elemento MP3, com mapa temporal absoluto quando disponível.
+const sync=window.GuiaMetronomeMp3Sync, previous=window.GuiaMetroPhaseSync;
+if(!sync||!previous||typeof MULTIMIDIA==='undefined')return;
+const R2='https://pub-7199add30ab64a9dbb3534ca0f86ae57.r2.dev/audio/';
+const units=[265,268,269,277,278,280,287,297,308,313,317];
+for(const n of units){const c=MULTIMIDIA[n]?.metronomo;if(c)Object.assign(c,{unidade:'colcheia',unidadeSimbolo:'♪'});}
+for(const [n,min,max,bpm] of [[162,40,48,44],[177,40,50,45]]){const c=MULTIMIDIA[n]?.metronomo;if(c){if(c.unidade==='colcheia'&&Number(c.mp3BaseBpm)>0)c.mp3BaseBpm/=3;Object.assign(c,{min,max,bpm,unidade:'semínima pontuada',unidadeSimbolo:'♩.'});}}
+for(let n=1;n<=480;n++){if(MULTIMIDIA[n])MULTIMIDIA[n].audio=R2+'hino-'+n+'.mp3';}
+const $=id=>document.getElementById(id), hymn=()=>String(window.__gaCurrentHymn?.num||''), audio=()=>document.querySelector('#hdAudio audio');
+const cfg=n=>MULTIMIDIA[n]?.metronomo, src=a=>a?.currentSrc||a?.src||'', finite=Number.isFinite;
+const KEY='guia-h5-mapas-r4:', maps=new Map(), bound=new WeakSet();
+// Não se embutem mapas presumidos. Um mapa é uma sequência de tempos absolutos do MP3, por modo de pulsação.
+const shipped={};
+function factorKey(x){return String(Math.round(Number(x)*1e6)/1e6);}
+function validate(n,m){
+ if(!/^\d+$/.test(n)||Number(n)<1||Number(n)>480||!cfg(n))throw Error('Hino inválido.');
+ if(!m||m.source!==R2+'hino-'+n+'.mp3'||!finite(m.duration)||m.duration<=0||!finite(m.baseBpm)||m.baseBpm<15||m.baseBpm>300||!m.tracks||typeof m.tracks!=='object')throw Error('Informe origem R2, duração, BPM original e pistas de pulsação.');
+ if(m.unit!==cfg(n).unidade)throw Error('Unidade do mapa diferente da partitura.');
+ const tracks={};
+ for(const [key,arr] of Object.entries(m.tracks)){
+  const f=Number(key);if(![1,3,1/3].some(x=>Math.abs(f-x)<.000002)||!Array.isArray(arr)||!arr.length||arr.length>20000)throw Error('Pista inválida.');
+  let last=-1;
+  tracks[factorKey(f)]=arr.map((p)=>{if(!Array.isArray(p)||!finite(p[0])||p[0]<0||p[0]>m.duration+.02||p[0]-last<.045||![0,1,2].includes(p[1]))throw Error('Tempos devem ser crescentes, com acentos 0, 1 ou 2.');last=p[0];return [p[0],p[1]];});
+ }
+ if(!Object.keys(tracks).length)throw Error('Mapa vazio.');
+ return {source:m.source,duration:m.duration,baseBpm:m.baseBpm,unit:m.unit,tracks,reviewed:m.reviewed===true};
+}
+function read(n){if(maps.has(n))return maps.get(n);let m=null;try{const raw=localStorage.getItem(KEY+n);if(raw)m=validate(n,JSON.parse(raw));}catch(e){}if(!m&&shipped[n])try{m=validate(n,shipped[n]);}catch(e){}maps.set(n,m);return m;}
+function store(n,m){const v=validate(n,m);maps.set(n,v);let persisted=false;try{localStorage.setItem(KEY+n,JSON.stringify(v));persisted=true;}catch(e){}reset();return persisted;}
+function activeMap(n,a){const m=read(n);return m&&src(a)===m.source&&finite(a.duration)&&Math.abs(a.duration-m.duration)<=.15?m:null;}
+let clock=null,status=null;
+function cancelFuture(c){if(!c)return;for(const [k,item] of c.sent){if(item.at>item.ctx.currentTime+.003){try{item.cancel?.();}catch(e){}c.sent.delete(k);}}}
+function reset(){cancelFuture(clock);clock=null;try{previous.reset?.();}catch(e){}}
+function bind(a){if(bound.has(a))return;bound.add(a);
+ for(const ev of ['waiting','stalled','seeking','pause','ended','emptied','ratechange','playing','seeked'])a.addEventListener(ev,()=>{
+  if(clock?.a!==a)return;
+  cancelFuture(clock);
+  if(['seeking','seeked','ended','emptied'].includes(ev)){clock=null;return;}
+  clock.blocked=['waiting','stalled','pause'].includes(ev)?true:ev==='playing'?false:clock.blocked;
+ });
+}
+function lower(arr,t){let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>>1;if(arr[mid][0]<t)lo=mid+1;else hi=mid;}return lo;}
+function gridCandidates(starts,period,t,rate,horizon,beats,accentEvery){
+ const out=[],lo=t-.025*rate,hi=t+horizon*rate;
+ for(let i=0;i<starts.length;i++){
+  const start=starts[i],end=starts[i+1]??Infinity;
+  if(end<=lo||start>hi)continue;
+  let step=Math.max(0,Math.ceil((lo-start)/period-1e-8));
+  for(let k=0;k<64;k++,step++){
+   const at=start+step*period;if(at>=end-1e-7||at>hi+1e-7)break;
+   const j=step%beats;out.push([at,j===0?2:accentEvery>0&&j%accentEvery===0?1:0,`g:${i}:${step}`]);
+  }
+ }
+ return out;
+}
+function mapCandidates(track,t,rate,horizon){const out=[];for(let i=lower(track,t-.025*rate);i<track.length&&track[i][0]<=t+horizon*rate;i++)out.push([track[i][0],track[i][1],`m:${i}`]);return out;}
+function update(n,a,bpm,base,factor,m,track){
+ const rate=a.playbackRate, mode=track?'mapa temporal':'grade aproximada';
+ status={hino:n,bpmPainel:bpm,bpmBase:base,bpmEfetivo:base*rate,velocidade:rate,pulsoEfetivo:base*rate*factor,modo:mode,mapaAtivo:!!track,revisado:!!(track&&m.reviewed),certificado:false};
+ const el=$('hdMp3BpmRate'),str=`${bpm} BPM · ${rate.toFixed(2).replace('.',',')}×`;
+ if(el){if(el.textContent!==str)el.textContent=str;el.title=`R4 · ${mode}; base ${base} BPM; efetivo ${(base*rate).toFixed(2)} BPM`;}
+ const label=$('gaR4Status'),message=track?(m.reviewed?'Mapa marcado como revisado; confira a gravação.':'Mapa temporal experimental ativo.'):'Grade aproximada — mapa individual não validado para esta gravação/modo.';
+ if(label&&label.textContent!==message)label.textContent=message;
+}
+window.GuiaMetroPhaseSync={reset,scheduleBeat(args){
+ const n=hymn(),a=audio();if(!a?.isConnected||!sync.isLinked(n)){if(clock){cancelFuture(clock);clock=null;}status=null;return previous.scheduleBeat(args);}
+ bind(a);
+ if(a.paused||a.ended||a.seeking||a.readyState<3){cancelFuture(clock);return true;}
+ const {ctx,look,bpm,tempo,beats,accentEvery,click}=args,c=cfg(n),factor=tempo/bpm;
+ if(!ctx||![bpm,tempo,beats,factor].every(x=>finite(x)&&x>0))return true;
+ const m=activeMap(n,a),track=m?.tracks[factorKey(factor)],cal=window.GuiaMetroVerseSync?.calibrationFor(a);
+ const base=Number(m?.baseBpm||(cal?.manualBpm?cal.bpm:c?.mp3BaseBpm||c?.bpm))||bpm;
+ sync.syncEngineTempo?.(n,a,bpm,base);
+ const rate=Number(a.playbackRate),t=Number(a.currentTime);if(!(finite(rate)&&rate>0&&finite(t)&&base>0))return true;
+ const fine=Number(window.GuiaMetroFineOffset?.get(n))||0,offset=Number(c?.mp3BeatOffsetSeconds)||0;
+ let marks=[];try{marks=window.GuiaSyncV78171?.entradas?.()||[];}catch(e){}
+ const starts=marks.length?marks:[(Number(window.GuiaMetroVerseSync?.anchorAt(n,a))||0)+offset+fine];
+ const period=60/(base*factor),sig=JSON.stringify([n,src(a),factor,base,beats,track?'map':starts,track?.length]);
+ if(!clock||clock.a!==a||clock.sig!==sig||t<clock.t-.06||t-clock.t>1.5){cancelFuture(clock);clock={a,sig,t,rate,sent:new Map(),blocked:false};}
+ if(clock.rate!==rate){cancelFuture(clock);clock.rate=rate;}
+ clock.t=t;
+ if(clock.blocked)return true;
+ const horizon=Math.min(.065,Math.max(.035,Number(look)||.065));
+ const candidates=track?mapCandidates(track,t,rate,horizon):gridCandidates(starts,period,t,rate,horizon,beats,accentEvery);
+ for(const [at,accent,key] of candidates){if(clock.sent.has(key)||at<0||at>a.duration+.02)continue;const delay=(at-t)/rate;if(delay<-.025)continue;const when=ctx.currentTime+Math.max(.005,delay);const cancel=click(when,accent);clock.sent.set(key,{ctx,at:when,media:at,cancel});}
+ for(const [key,item] of clock.sent)if(item.media<t-2)clock.sent.delete(key);
+ update(n,a,bpm,base,factor,m,track);return true;
+}};
+function mount(){const n=hymn(),host=document.querySelector('#hdMetronomePanel .ga-v78123-fine');if(!host||!cfg(n)||host.querySelector('#gaR4Maps'))return;
+ const box=document.createElement('div');box.id='gaR4Maps';box.className='ga-v78144-tempo-real';
+ box.innerHTML='<div class="ga-v78144-title">Mapa temporal · R4</div><div id="gaR4Status" class="ga-v78144-help">Sem mapa confirmado para este áudio.</div><div class="ga-v78144-help">Importe os tempos reais de cada pulsação, incluindo as retomadas após fermatas e respiros. Sem mapa, o clique usa uma grade aproximada.</div><input type="file" accept=".json,application/json" aria-label="Importar mapa temporal R4" style="max-width:100%"><button type="button" data-r4="export">Exportar mapa</button><button type="button" data-r4="clear">Remover mapa local</button><output class="ga-v78144-help" aria-live="polite"></output>';
+ const out=box.querySelector('output');box.querySelector('input').addEventListener('change',async e=>{try{const f=e.target.files?.[0];if(!f)return;const json=JSON.parse(await f.text());if(hymn()!==n)throw Error('O hino foi alterado.');const map=json.hinos?.[n]||json;const saved=store(n,map);out.textContent=saved?'Mapa importado neste navegador.':'Mapa importado nesta sessão; armazenamento indisponível.';}catch(err){out.textContent=err.message;}finally{e.target.value='';}});
+ box.querySelector('[data-r4="export"]').onclick=()=>{const m=read(n);if(!m){out.textContent='Não há mapa para exportar.';return;}const u=URL.createObjectURL(new Blob([JSON.stringify({versao:1,hinos:{[n]:m}},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='mapa-hino-'+n+'-R4.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+ box.querySelector('[data-r4="clear"]').onclick=()=>{try{localStorage.removeItem(KEY+n);}catch(e){}maps.delete(n);reset();out.textContent='Mapa local removido.';};host.appendChild(box);
+}
+const init=window.initHymnMetronomeUI;window.initHymnMetronomeUI=function(){const result=init?.apply(this,arguments);mount();return result;};
+window.GuiaSyncR4=Object.freeze({versao:'7.81.88 R4',status:()=>status&&{...status},importar:(n,m)=>store(String(n),m),mapa:n=>{const m=read(String(n));return m?JSON.parse(JSON.stringify(m)):null;},validar:(n,m)=>validate(String(n),m),_test:{gridCandidates,mapCandidates,factorKey}});
+})();
+
 </script>
 </body></html>
