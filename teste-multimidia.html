@@ -1,3 +1,4 @@
+<!-- R5A TESTE — piloto relógio mestre regular 14/66/67/70; sem mapas musicais validados; não publicar no index. -->
 <!-- V7.81.88 R4 TESTE — 2026-12-12: relógio de mídia unificado; mapas temporais opcionais; 13 unidades da auditoria consolidadas. Sem novos MP3 medidos. -->
 <!-- V7.81.88 R3 TESTE — 2026-12-10: restaura GA4 original; revisa associação MP3/BPM e diagnóstico nos H364–399 e H443–480. Sem novos BPM não verificados, letras ou gravações alteradas. -->
 <!-- V7.81.85 R1: rótulos originais, reprodução integrada por ID confirmado, sem redirecionamentos de pesquisa. -->
@@ -1755,7 +1756,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.0',versao_build:'V7.81.88 R4'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.0',versao_build:'V7.81.88 R5A'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1785,7 +1786,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
         </p><p><strong>Não é um aplicativo, publicação ou material oficial da
           Congregação Cristã no Brasil e não possui vínculo institucional com a CCB.</strong></p></div><div class="about-version"><strong>Versão 2.0</strong><br>
         Guia Visual de Hinos por Ocasião — Hinário nº 5<br>
-        <strong>Teste: V7.81.88 R4</strong><br>
+        <strong>Teste: V7.81.88 R5A</strong><br>
         Atualizado em 12/12/2026.
       </div><p class="about-author"><strong>Desenvolvimento:</strong> Douglas Campos Andrade
       </p><p class="guia-contato-sobre"><strong>Contato oficial do Guia:</strong>
@@ -1793,7 +1794,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  </div></div></div><main class="wrap"><nav class="index" id="indice" tabindex="-1" aria-label="Índice"></nav><div class="section-divider" aria-hidden="true"><span>RELAÇÃO DE HINOS</span></div><div id="content"></div><section class="seo-links" aria-label="Consultar hinos por ocasião"><h2>Consultar hinos por ocasião</h2><nav><a href="hinos-palavra.html">Palavra</a><a href="hinos-oracao.html">Oração</a><a href="hinos-testemunho.html">Testemunho</a><a href="hinos-batismo.html">Batismo</a><a href="hinos-santa-ceia.html">Santa Ceia</a><a href="hinos-funeral.html">Funeral</a><a href="hinos-abertura.html">Abertura</a><a href="hinos-encerramento.html">Encerramento</a><a href="hinos-meia-hora.html">Meia-Hora</a></nav></section><section class="guia-contato" aria-labelledby="guia-contato-title">
  <div class="guia-contato-copy"><h2 id="guia-contato-title">Fale com o Guia</h2><p>Sugestões, elogios, dúvidas ou correções.</p></div>
  <a class="guia-contato-email" href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205" aria-label="Enviar e-mail ao Guia do Hinário">✉ Enviar e-mail</a>
-</section></main><footer>480 hinos + 6 coros • Guia visual baseado na relação fornecida do Hinário nº 5<br><small>Teste: V7.81.88 R4 • Atualizado em 12/12/2026</small></footer>
+</section></main><footer>480 hinos + 6 coros • Guia visual baseado na relação fornecida do Hinário nº 5<br><small>Teste: V7.81.88 R5A • Atualizado em 12/12/2026</small></footer>
 <script>
 
 // Eventos personalizados do Google Analytics — Guia v2.0
@@ -1806,7 +1807,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V7.81.88 R4'
+      versao_build: 'V7.81.88 R5A'
     }, parametros));
   }
 }
@@ -18348,7 +18349,12 @@ body.ga-mini-active{padding-bottom:max(100px,calc(96px + env(safe-area-inset-bot
   const linked=()=>!!(active && active.audio && active.audio.isConnected &&
     active.hymn===currentHymn() && P.isLinked(active.hymn));
   const reset=()=>{stepIndex=null;previousTime=null;previousRate=null;revision++};
-  const running=()=>!!startButton()?.classList.contains('is-running');
+  const running=()=>{
+    const generic=window.GuiaMetroGenericTransport?.status?.();
+    const legacy=window.GuiaMetroLegacyTransport?.status?.();
+    const actual=generic?.active?generic:legacy;
+    return actual?!!actual.running:!!startButton()?.classList.contains('is-running');
+  };
   function engineClick(){
     const b=startButton();
     if(!b)return;
@@ -26261,7 +26267,7 @@ function bind(a){if(bound.has(a))return;bound.add(a);
   if(clock?.a!==a)return;
   cancelFuture(clock);
   if(['seeking','seeked','ended','emptied'].includes(ev)){clock=null;return;}
-  clock.blocked=['waiting','stalled','pause'].includes(ev)?true:ev==='playing'?false:clock.blocked;
+  clock.blocked=(ev==='pause'||((ev==='waiting'||ev==='stalled')&&a.readyState<3))?true:ev==='playing'?false:clock.blocked;
  });
 }
 function lower(arr,t){let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>>1;if(arr[mid][0]<t)lo=mid+1;else hi=mid;}return lo;}
@@ -26299,15 +26305,17 @@ window.GuiaMetroPhaseSync={reset,scheduleBeat(args){
  const rate=Number(a.playbackRate),t=Number(a.currentTime);if(!(finite(rate)&&rate>0&&finite(t)&&base>0))return true;
  const fine=Number(window.GuiaMetroFineOffset?.get(n))||0,offset=Number(c?.mp3BeatOffsetSeconds)||0;
  let marks=[];try{marks=window.GuiaSyncV78171?.entradas?.()||[];}catch(e){}
- const starts=marks.length?marks:[(Number(window.GuiaMetroVerseSync?.anchorAt(n,a))||0)+offset+fine];
+ const starts=marks.length?marks:[(Number(window.GuiaMetroVerseSync?.anchorAt(n,a))||0)+offset];
  const period=60/(base*factor),sig=JSON.stringify([n,src(a),factor,base,beats,track?'map':starts,track?.length]);
  if(!clock||clock.a!==a||clock.sig!==sig||t<clock.t-.06||t-clock.t>1.5){cancelFuture(clock);clock={a,sig,t,rate,sent:new Map(),blocked:false};}
  if(clock.rate!==rate){cancelFuture(clock);clock.rate=rate;}
+ if(clock.blocked&&t>clock.t+.001&&a.readyState>=3)clock.blocked=false;
  clock.t=t;
  if(clock.blocked)return true;
  const horizon=Math.min(.065,Math.max(.035,Number(look)||.065));
- const candidates=track?mapCandidates(track,t,rate,horizon):gridCandidates(starts,period,t,rate,horizon,beats,accentEvery);
- for(const [at,accent,key] of candidates){if(clock.sent.has(key)||at<0||at>a.duration+.02)continue;const delay=(at-t)/rate;if(delay<-.025)continue;const when=ctx.currentTime+Math.max(.005,delay);const cancel=click(when,accent);clock.sent.set(key,{ctx,at:when,media:at,cancel});}
+ const queryTime=t-fine*rate;
+ const candidates=track?mapCandidates(track,queryTime,rate,horizon):gridCandidates(starts,period,queryTime,rate,horizon,beats,accentEvery);
+ for(const [at,accent,key] of candidates){if(clock.sent.has(key)||at<0||at>a.duration+.02)continue;const delay=(at-t)/rate+fine;if(delay<-.025)continue;const when=ctx.currentTime+Math.max(.005,delay);const cancel=click(when,accent);clock.sent.set(key,{ctx,at:when,media:at,cancel});}
  for(const [key,item] of clock.sent)if(item.media<t-2)clock.sent.delete(key);
  update(n,a,bpm,base,factor,m,track);return true;
 }};
@@ -26322,5 +26330,85 @@ const init=window.initHymnMetronomeUI;window.initHymnMetronomeUI=function(){cons
 window.GuiaSyncR4=Object.freeze({versao:'7.81.88 R4',status:()=>status&&{...status},importar:(n,m)=>store(String(n),m),mapa:n=>{const m=read(String(n));return m?JSON.parse(JSON.stringify(m)):null;},validar:(n,m)=>validate(String(n),m),_test:{gridCandidates,mapCandidates,factorKey}});
 })();
 
+</script>
+<script id="guia-r5-maestro-piloto">
+(function(){
+'use strict';
+const previous=window.GuiaMetroPhaseSync, sync=window.GuiaMetronomeMp3Sync;
+if(!previous||!sync)return;
+const pilot=new Set(['14','66','67','70']);
+const $=id=>document.getElementById(id), hymn=()=>String(window.__gaCurrentHymn?.num||''), audio=()=>document.querySelector('#hdAudio audio');
+const cfg=n=>MULTIMIDIA[n]?.metronomo, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let clock=null,status=null;const bound=new WeakSet();
+function cancel(c){if(!c)return;for(const [i,item] of c.sent){if(item.at>item.ctx.currentTime+.003){try{item.cancel?.()}catch(e){}c.sent.delete(i);}}}
+function clear(){cancel(clock);clock=null;status=null;}
+function reset(){clear();previous.reset?.();}
+function bind(a){if(bound.has(a))return;bound.add(a);
+ for(const name of ['pause','ended','emptied','seeking','seeked','waiting','playing'])a.addEventListener(name,()=>{
+   if(clock?.a!==a)return;
+   if(name==='waiting'&&a.readyState>=3)return;
+   clear();
+ });
+}
+// Independente do tempo de mídia após a ancoragem inicial. Unidade: pulsação do modo escolhido.
+function phaseAt(c,now){return c.phase+(now-c.time)*c.tempo/60;}
+function createClock(a,ctx,tempo,bpm,base,factor,beats,offset){
+ const rate=clamp(bpm/base,.5,2), t=Number(a.currentTime), now=ctx.currentTime;
+ const phase=(t-offset)*base*factor/60;
+ return {a,ctx,tempo,bpm,base,factor,beats,phase,time:now,rate,mediaOrigin:t,wallOrigin:now,sent:new Map(),lastMedia:t,lastMove:now};
+}
+function scheduleMaster(args,a,n){
+ const {ctx,look,bpm,tempo,beats,accentEvery,click}=args;
+ const factor=tempo/bpm,c=cfg(n),cal=window.GuiaMetroVerseSync?.calibrationFor(a);
+ const base=Number(cal?.manualBpm?cal.bpm:c?.mp3BaseBpm||c?.bpm)||bpm;
+ if(!ctx||![bpm,tempo,beats,base,factor].every(x=>Number.isFinite(x)&&x>0))return true;
+ bind(a);
+ if(a.paused||a.ended||a.seeking||a.readyState<3||ctx.state==='suspended'){clear();return true;}
+ const now=ctx.currentTime,t=Number(a.currentTime);if(!Number.isFinite(t))return true;
+ sync.syncEngineTempo?.(n,a,bpm,base); // nominal, never chases note attacks
+ const rate=Number(a.playbackRate);
+ if(!(rate>0))return true;
+ const offset=Number(c?.mp3BeatOffsetSeconds)||0;
+ if(!clock||clock.a!==a||clock.ctx!==ctx||clock.base!==base||clock.factor!==factor||clock.beats!==beats||t<clock.lastMedia-.06){clear();clock=createClock(a,ctx,tempo,bpm,base,factor,beats,offset);}
+ else if(clock.tempo!==tempo||clock.bpm!==bpm){
+   const phase=phaseAt(clock,now);cancel(clock);
+   Object.assign(clock,{phase,time:now,tempo,bpm,rate,mediaOrigin:t,wallOrigin:now});
+ }
+ // Pause both timelines on genuine media underrun. A stalled network event alone is not a pause.
+ if(t>clock.lastMedia+.001){clock.lastMedia=t;clock.lastMove=now;}
+ else if(now-clock.lastMove>.35){clear();return true;}
+ const fine=Number(window.GuiaMetroFineOffset?.get(n))||0, period=60/tempo;
+ const phase=phaseAt(clock,now-fine), horizon=Math.min(.09,Math.max(.05,Number(look)||.08));
+ const first=Math.max(0,Math.ceil(phase-.025/period));
+ for(let i=first;i<first+8;i++){
+   const when=now+(i-phase)*period;if(when>now+horizon)break;
+   if(when<now-.025||clock.sent.has(i))continue;
+   const j=i%beats,accent=j===0?2:accentEvery>0&&j%accentEvery===0?1:0;
+   const at=Math.max(now+.005,when),stop=click(at,accent);
+   clock.sent.set(i,{at,ctx,cancel:stop});
+ }
+ for(const [i,item] of clock.sent)if(item.at<now-2)clock.sent.delete(i);
+ const expected=clock.mediaOrigin+(now-clock.wallOrigin)*rate;
+ status={hino:n,modo:'piloto relógio mestre regular',bpmPainel:bpm,bpmBase:base,velocidade:rate,pulsoEfetivo:tempo,desvioTransporteMs:Math.round((t-expected)*1000/rate),mapaMusicalValidado:false,certificado:false};
+ const label=$('hdMp3BpmRate');if(label){const value=`${bpm} BPM · ${rate.toFixed(2).replace('.',',')}×`;if(label.textContent!==value)label.textContent=value;}
+ return true;
+}
+window.GuiaMetroPhaseSync={reset,scheduleBeat(args){
+ const n=hymn(),a=audio();
+ // Hinos previamente aprovados e todos os demais mantêm R4. Não ignorar mapa importado.
+ let map=null;try{map=window.GuiaSyncR4?.mapa(n)}catch(e){}
+ if(!pilot.has(n)||!a?.isConnected||!sync.isLinked(n)||map){if(clock)clear();return previous.scheduleBeat(args);}
+ return scheduleMaster(args,a,n);
+}};
+// Keep technical calibration out of the normal interface; accessible for maintenance only.
+function mount(){
+ const host=document.querySelector('#hdMetronomePanel .ga-v78123-fine');if(!host)return;
+ const controls=Array.from(host.children).filter(el=>el.id==='gaV78144Tempo'||el.id==='gaR4Maps'||el.hasAttribute('data-ga-v78171'));
+ if(controls.length){let tech=host.querySelector('#gaR5Tech');if(!tech){tech=document.createElement('div');tech.id='gaR5Tech';tech.hidden=true;host.appendChild(tech);}controls.forEach(el=>tech.appendChild(el));}
+}
+const init=window.initHymnMetronomeUI;
+window.initHymnMetronomeUI=function(){reset();const result=init?.apply(this,arguments);mount();return result;};
+window.GuiaMaestroR5=Object.freeze({versao:'7.81.88 R5A',piloto:[...pilot],status:()=>status?{...status}:window.GuiaSyncR4?.status(),manutencao(show=true){const el=$('gaR5Tech');if(el)el.hidden=!show;return !!el;},_test:{phaseAt,createClock}});
+})();
 </script>
 </body></html>
