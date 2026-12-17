@@ -278,3 +278,10 @@ Cada entrega aprovada deve adicionar: data, número **novo**, objetivo, arquivos
 - Sintaxe e testes locais Chromium em 320/390/1280/1536px concluídos. GitHub teste e produção não alterados nesta entrega, aguardando upload e aprovação.
 
 **Correção de estado (REV09):** os 10 MP3 171–180 V3.1 já estavam publicados no GitHub, hashes exatos 10/10. Somente HTML de teste V7.79 e 12 JPG de partituras permanecem pendentes, sem mudança na produção.
+
+
+## 10/12/2026 — Otimização da publicação (proposta PR #1)
+- Base main: 5ea1b72d736bcaa25b1e301c2e49df3f8284877d; index.html SHA 4e23f207043d296c937f580b1ea39a9335c4f905; teste-multimidia.html SHA 45af1c012abca092b310a394ebe16f469eec0350. HTML e mídias originais não alterados.
+- Inventário: 1.346.595.589 bytes em arquivos; audio/ 1.177.819.443 bytes. Proposta: 238 duplicatas fora do pacote somente se R2 confirmado; estimativa 184.729.423 bytes. Preservar 74/76 e variantes locais, partituras, backup e documentação. Nenhuma exclusão do Git.
+- CI da PR verifica R2 por requisição parcial, referências locais e integridade dos HTML/JS; trava publicação acima de 850 MB. Resultados ainda não confirmados; teste musical e de navegador pendente.
+- Após CI aprovado, revisar PR e configurar Settings > Pages > Source > GitHub Actions; publicação não ativada nesta etapa. Não promover teste para produção.
