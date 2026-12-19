@@ -1,0 +1,5 @@
+# Os MP3 ativos são servidos pelo Cloudflare R2.
+# Preserva todos os arquivos audio/ no Git e na API para comparação e histórico.
+# Exclui apenas sua cópia no artefato estático publicado pelo GitHub Pages.
+exclude:
+  - audio/
