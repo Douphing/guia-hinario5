@@ -1,3 +1,7 @@
+## V2.2 — acabamento proporcional dos botões (19/12/2026)
+- Experimental: commit 4636c4e, blob 694a0b2152421e426e1d85d9bebbaae1dcfa3981. Mudança cirúrgica exclusivamente no CSS `guia-v22-style`: 3 colunas iguais quando Registros está disponível, 2 colunas iguais quando oculto, altura automática uniforme por linha, bordas e espaçamento proporcionais; texto pode quebrar em tela estreita; modo mídia mantém a faixa compacta. Selo e visibilidade de Registros preservados.
+- Comparação integral antes/depois: somente o CSS referido mudou; todos os 95 scripts permanecem idênticos. Motor, mídia, partitura, afinador, Analytics e dados não alterados. Validação visual em celular pendente. Produção não modificada.
+
 ## V2.2 — afinador e partitura no modal (19/12/2026)
 - Experimental: commit 5d509b7, blob 34cb976c233d49a48381124161dba2b6caf43fca. Base V2.1 preservada no histórico (23946992c2fe0383728ef65ddb9a84eaf604ab4c).
 - Ferramentas Musicais após Relações Sugestivas: afinador cromático local, referência Lá de 430 a 450 Hz (440 padrão), instrumentos em Dó, Si♭, Mi♭, Fá; atalho compacto ao lado de Padrão no metrônomo. A abertura pausa metrônomo/MP3 local sem alterar motor; microfone só após clique, tracks encerrados ao fechar/sair da página; sem envio ou gravação de som.
