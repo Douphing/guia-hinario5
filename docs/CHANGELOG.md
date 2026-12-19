@@ -1,3 +1,8 @@
+## V2.1 — refinamento visual do metrônomo (19/12/2026)
+- Teste: commit bac0fc5, blob 23946992c2fe0383728ef65ddb9a84eaf604ab4c. Alterado somente o CSS `guia-v21-controls`: chave ON/OFF mais discreta, volume do metrônomo em linha única com − / barra / + / porcentagem, volume associado em linha horizontal e ajuste fino visíveis apenas quando associados. Nota musical ancorada no lado esquerdo do cartão BPM, sem alteração da unidade musical.
+- Produção permanece no blob 65481182ff3af368ee50784ced0e6e8685a76395; todos os 93 blocos script são idênticos à base V2.1, inclusive timbre e motor. Seis testes de regressão simulada passaram novamente. Publicação e layout responsivo ainda a conferir; não promover automaticamente.
+- Afinador cromático: possibilidade discutida; sugere-se módulo independente com captura do microfone apenas mediante ação e permissão do usuário, análise local e calibração A4. Não implementado nesta alteração.
+
 ## Retomada — 19/12/2026 — V2.1 (teste)
 - Teste V2.1: blob `6ab4e975ff80787a34559710acf9927d5cba98cd` (commit 029168d). Correções exclusivamente visuais: rótulo de versão na abertura/rodapé e ordem −, controle de volume, +. Associação ao MP3 permanece desligada por padrão; timbre, código musical e dados mantidos.
 - Produção: blob `65481182ff3af368ee50784ced0e6e8685a76395` (commit f510c62), restaurados apenas robots/googlebot para index,follow. A V2.1 NÃO foi promovida. SEO real do GitHub Actions aprovado no run 50535024281; canonical original preservado.
