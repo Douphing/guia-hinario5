@@ -26521,8 +26521,9 @@ window.GuiaInterfaceV21=Object.freeze({versaoPublica:'2.1',build:'R5 Beta 5 RC2 
 #hymnDetail .hd-secondary-actions:has(>#gaV22Score:not([hidden]))>#hdShareHymn>span{font-size:12px!important}
 #hymnDetail .hd-secondary-actions:has(>#gaV22Score:not([hidden]))>#hdShareHymn::after{content:'Compartilhar';font:800 clamp(10px,2.9vw,13px)/1 Arial,sans-serif!important}
 #hymnDetail #hdMetronome .ga-v22-secondary-tools{display:flex;gap:4px;align-items:center;justify-content:flex-end;min-width:0}
-#hymnDetail #hdMetronome #gaV22TunerMetro{box-sizing:border-box;width:32px;min-width:32px;min-height:31px;height:31px;padding:5px!important;margin:0!important;display:grid;place-items:center;color:#977027;background:#fffdf6;border:1px solid #ccbd9c;border-radius:9px;cursor:pointer}
-#hymnDetail #hdMetronome #gaV22TunerMetro .ga-v22-icon{width:18px;height:18px}
+#hymnDetail #hdMetronome #gaV22TunerMetro{box-sizing:border-box;width:46px;min-width:46px;min-height:31px;height:31px;padding:2px!important;margin:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#977027;background:#fffdf6;border:1px solid #ccbd9c;border-radius:9px;cursor:pointer}
+#hymnDetail #hdMetronome #gaV22TunerMetro .ga-v22-icon{width:14px;height:14px;flex:0 0 14px}
+#hymnDetail #hdMetronome #gaV22TunerMetro .ga-v22-tuner-label{display:block;font:700 9px/1 Arial,sans-serif!important;white-space:nowrap;color:inherit}
 #gaV22Tuner:not([open]){display:none!important}
 #gaV22Tuner{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;border:1.5px solid #c7ad79;border-radius:18px;padding:16px;background:#fcf9ef;color:#263746;font:600 14px/1.4 Arial,sans-serif;box-shadow:0 16px 55px #18293746;text-align:left}
 #gaV22Tuner::backdrop{background:#21313c99}
@@ -26551,7 +26552,7 @@ window.GuiaInterfaceV21=Object.freeze({versaoPublica:'2.1',build:'R5 Beta 5 RC2 
 #gaV22Mic{width:100%;min-height:42px!important;background:#a87d32!important;color:#fff!important;border-color:#a87d32!important;margin-top:7px;font-size:14px!important}
 #gaV22Mic[data-active="true"]{background:#263746!important;border-color:#263746!important}
 #gaV22Tuner .ga-v22-privacy{margin:9px 0 0;text-align:center;font:400 11px/1.4 Arial,sans-serif;color:#746d63}
-@media(max-width:370px){#hymnDetail #hdMetronome .ga-v22-secondary-tools{gap:2px}#hymnDetail #hdMetronome #gaV22TunerMetro{min-width:29px;width:29px}#hymnDetail.open:not(.ga-video-floating) .hd-actions:has(>#hdHistory:not([hidden]))>button{font-size:10px!important;}#hymnDetail .hd-secondary-actions>#gaV22Score{font-size:10px!important}#gaV22Tuner{padding:12px}}
+@media(max-width:370px){#hymnDetail #hdMetronome .ga-v22-secondary-tools{gap:2px}#hymnDetail #hdMetronome #gaV22TunerMetro{min-width:43px;width:43px}#hymnDetail.open:not(.ga-video-floating) .hd-actions:has(>#hdHistory:not([hidden]))>button{font-size:10px!important;}#hymnDetail .hd-secondary-actions>#gaV22Score{font-size:10px!important}#gaV22Tuner{padding:12px}}
 </style>
 <script id="guia-v22-dsp">
 (()=>{
@@ -26642,7 +26643,7 @@ function mountHymn(){
  const reset=$('hdMetroReset');
  if(reset&&!$('gaV22TunerMetro')){
   const group=document.createElement('div');group.className='ga-v22-secondary-tools';reset.before(group);group.appendChild(reset);
-  const tuner=document.createElement('button');tuner.type='button';tuner.id='gaV22TunerMetro';tuner.innerHTML=tuningIcon;tuner.title='Afinador de instrumentos';tuner.setAttribute('aria-label',tuner.title);
+  const tuner=document.createElement('button');tuner.type='button';tuner.id='gaV22TunerMetro';tuner.innerHTML=tuningIcon+'<span class="ga-v22-tuner-label" aria-hidden="true">Afinador</span>';tuner.title='Afinador de instrumentos';tuner.setAttribute('aria-label',tuner.title);
   group.insertBefore(tuner,reset);tuner.addEventListener('click',()=>openTuner('metronomo',tuner));
  }
 }
