@@ -1,3 +1,7 @@
+## Resultado da publicação — 19/12/2026
+- GitHub Actions: Pages run 50535229281 concluído com sucesso; artefato real 137.760.184 bytes, anterior 1.311.912.767 bytes (−89,5%). SEO run 50535230540 concluído com sucesso. Nenhum MP3 removido do Git ou modificado no R2.
+- Navegador após deploy: abertura mostra v2.1; rodapé Versão 2.1 / 19/12/2026; controles de volume na ordem visual correta (−, deslizador, +), associação OFF. Hino 95 reproduziu do R2, readyState=4, posição avançou de 0,15 para 4,91 s, sem associação; Coro 1 reproduziu MP3 embutido (duração 69,07 s) em teste pré-deploy. Não foi realizada escuta musical nem validação móvel. Não promover index.html nesta etapa.
+
 ## Retomada — 19/12/2026 — V2.1 (teste)
 - Teste V2.1: blob `6ab4e975ff80787a34559710acf9927d5cba98cd` (commit 029168d). Correções exclusivamente visuais: rótulo de versão na abertura/rodapé e ordem −, controle de volume, +. Associação ao MP3 permanece desligada por padrão; timbre, código musical e dados mantidos.
 - Produção: blob `65481182ff3af368ee50784ced0e6e8685a76395` (commit f510c62), restaurados apenas robots/googlebot para index,follow. A V2.1 NÃO foi promovida. SEO real do GitHub Actions aprovado no run 50535024281; canonical original preservado.
