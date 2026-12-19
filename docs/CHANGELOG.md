@@ -1,3 +1,7 @@
+## Google Search Console — verificação de propriedade (19/12/2026)
+- Douglas forneceu o arquivo HTML de verificação google1e59819ee73ee55c.html. Adicionado sem alteração ao conteúdo na raiz do repositório para a propriedade de prefixo https://douphing.github.io/guia-hinario5/.
+- Sem alterações em index.html, teste-multimidia.html, áudio, partituras, assets, service worker, sitemaps ou lógica do Guia. Validação final da propriedade e solicitação de indexação devem ser efetuadas pelo titular em sua conta do Search Console após o GitHub Pages publicar o arquivo.
+
 ## V2.3 produção — afinador online e instalação (19/12/2026)
 - Promoção expressamente autorizada por Douglas a partir do teste V2.3 (blob 97de764483cf43fcd225935e9650ca1599e32729). Commit de publicação 3c2efafd86cb49105feec18b1d40534d6554fea7; index.html blob f2add2fc8b9c9913d1eb1fd9b3f2a340b1876d16. Versão oficial 2.3, com SEO/compartilhamentos/Analytics de produção. Rollback disponível no histórico: blob V2.2 72c327a997714e130d58df4d17ac05da4c232a9c.
 - Alterações estritamente em index.html, afinador-online.html, sitemap.xml e sitemap.txt: página de afinador liberada com robots/googlebot index,follow, canonical próprio, CTA dirigido ao Guia oficial, link interno na raiz; ambos os sitemaps agora contêm as mesmas 11 URLs. Teste permanece noindex,follow; robots.txt preservado.
