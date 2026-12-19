@@ -1,3 +1,8 @@
+## V2.2 — compartilhamento do afinador (19/12/2026)
+- Experimental: commit f499908, blob 7ca37f8a1921563ab6a9d8a1a9cbbf6136d15b82. Ícone de compartilhamento no cabeçalho do afinador, ao lado de Fechar. Abre compartilhamento nativo quando disponível; caso contrário copia o link (com confirmação visual), ou oferece cópia manual.
+- Link limpo `?afinador=1` usa a própria página (teste enquanto experimental); não inclui hino, registro, hash, frequência ou áudio. Abre diretamente o afinador, sem solicitar microfone, com origem_acesso=link; consome o parâmetro após abrir. Evento `compartilhar_afinador` com método nativo/copiar.
+- Testes locais simulados aprovados: URL limpa em teste/produção, compartilhamento nativo, cópia, cancelamento e abertura direta. Sintaxe JS válida; 94 scripts idênticos, mudanças apenas no CSS e script de ferramentas V2.2, reversão exata à base anterior. Validação visual/nativa no celular pendente. Produção, motor e mídias intactos.
+
 ## V2.2 — identificação do atalho Afinador (19/12/2026)
 - Experimental: commit c13bc5e, blob 75f452d38738f99d0939e90c1c8396b7ba4f9157. No metrônomo, o botão Afinador mantém o ícone e exibe o rótulo abaixo, dentro do próprio botão; altura de 31 px preservada, largura de 46 px (43 px em telas estreitas), junto a Padrão.
 - Alterações limitadas às três regras CSS do atalho e à inserção de um span no botão existente; sintaxe JS validada, 94 dos 95 scripts idênticos e reversão exata ao blob anterior. A ação do botão e seu nome acessível permanecem os mesmos. Validação visual em celular pendente. Produção e funcionalidades não modificadas.
