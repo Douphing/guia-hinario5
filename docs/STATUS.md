@@ -1,3 +1,10 @@
+## Retomada — 19/12/2026 — V2.1 (teste)
+- Teste V2.1: blob `6ab4e975ff80787a34559710acf9927d5cba98cd` (commit 029168d). Correções exclusivamente visuais: rótulo de versão na abertura/rodapé e ordem −, controle de volume, +. Associação ao MP3 permanece desligada por padrão; timbre, código musical e dados mantidos.
+- Produção: blob `65481182ff3af368ee50784ced0e6e8685a76395` (commit f510c62), restaurados apenas robots/googlebot para index,follow. A V2.1 NÃO foi promovida. SEO real do GitHub Actions aprovado no run 50535024281; canonical original preservado.
+- Navegador (teste anterior à correção visual): Hino 95 — metrônomo sozinho, volume sem parar, associação ON com reprodução R2, OFF pausou áudio e manteve metrônomo em execução. Hino 96 — padrão OFF e MP3 independente. Seis regressões simuladas passaram novamente no HTML com SHA final. Escuta musical, dispositivos móveis e conferência de outros controles ainda pendentes.
+- Pages: 242 MP3 legados, 1.177.819.441 bytes, mantidos no Git. `_config.yml` (commit 67b5a30) exclui somente `audio/` da publicação Jekyll. Motor ativo utiliza R2; API de auditoria permanece acessível; versões arquivadas com links diretos legados não devem depender de URLs Pages /audio/. Estimativa do restante bruto 176.396.900 bytes. Confirmar artefato e site publicados pós-build.
+- Próxima etapa: validar visualmente a correção em desktop/celular, escutar metrônomo e MP3, testar navegação/partitura, coros e independência do áudio; solicitar aprovação explícita antes de promover V2.1. Não alterar MP3, SW, assets ou backups nesta etapa.
+
 # Estado de retomada — 08/12/2026
 - Arquivos enviados pelo usuário: produção V7.81.71 e teste V7.81.79. Confirmar versões reais no GitHub antes de editar.
 - SHA Git observado antes desta atualização: index.html 582274416ce635484f9b1afb9b60753267036e7f; teste-multimidia.html 616f9c65dbaae887043a8c2f6afec088cff8b024.
