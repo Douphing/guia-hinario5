@@ -1,3 +1,8 @@
+## V2.1 — refinamento visual do metrônomo (19/12/2026)
+- Teste: commit bac0fc5, blob 23946992c2fe0383728ef65ddb9a84eaf604ab4c. Alterado somente o CSS `guia-v21-controls`: chave ON/OFF mais discreta, volume do metrônomo em linha única com − / barra / + / porcentagem, volume associado em linha horizontal e ajuste fino visíveis apenas quando associados. Nota musical ancorada no lado esquerdo do cartão BPM, sem alteração da unidade musical.
+- Produção permanece no blob 65481182ff3af368ee50784ced0e6e8685a76395; todos os 93 blocos script são idênticos à base V2.1, inclusive timbre e motor. Seis testes de regressão simulada passaram novamente. Publicação e layout responsivo ainda a conferir; não promover automaticamente.
+- Afinador cromático: possibilidade discutida; sugere-se módulo independente com captura do microfone apenas mediante ação e permissão do usuário, análise local e calibração A4. Não implementado nesta alteração.
+
 ## Resultado da publicação — 19/12/2026
 - GitHub Actions: Pages run 50535229281 concluído com sucesso; artefato real 137.760.184 bytes, anterior 1.311.912.767 bytes (−89,5%). SEO run 50535230540 concluído com sucesso. Nenhum MP3 removido do Git ou modificado no R2.
 - Navegador após deploy: abertura mostra v2.1; rodapé Versão 2.1 / 19/12/2026; controles de volume na ordem visual correta (−, deslizador, +), associação OFF. Hino 95 reproduziu do R2, readyState=4, posição avançou de 0,15 para 4,91 s, sem associação; Coro 1 reproduziu MP3 embutido (duração 69,07 s) em teste pré-deploy. Não foi realizada escuta musical nem validação móvel. Não promover index.html nesta etapa.
