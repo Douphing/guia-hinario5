@@ -1,3 +1,7 @@
+## V2.2 — identificação do atalho Afinador (19/12/2026)
+- Experimental: commit c13bc5e, blob 75f452d38738f99d0939e90c1c8396b7ba4f9157. No metrônomo, o botão Afinador mantém o ícone e exibe o rótulo abaixo, dentro do próprio botão; altura de 31 px preservada, largura de 46 px (43 px em telas estreitas), junto a Padrão.
+- Alterações limitadas às três regras CSS do atalho e à inserção de um span no botão existente; sintaxe JS validada, 94 dos 95 scripts idênticos e reversão exata ao blob anterior. A ação do botão e seu nome acessível permanecem os mesmos. Validação visual em celular pendente. Produção e funcionalidades não modificadas.
+
 ## V2.2 — acabamento proporcional dos botões (19/12/2026)
 - Experimental: commit 4636c4e, blob 694a0b2152421e426e1d85d9bebbaae1dcfa3981. Mudança cirúrgica exclusivamente no CSS `guia-v22-style`: 3 colunas iguais quando Registros está disponível, 2 colunas iguais quando oculto, altura automática uniforme por linha, bordas e espaçamento proporcionais; texto pode quebrar em tela estreita; modo mídia mantém a faixa compacta. Selo e visibilidade de Registros preservados.
 - Comparação integral antes/depois: somente o CSS referido mudou; todos os 95 scripts permanecem idênticos. Motor, mídia, partitura, afinador, Analytics e dados não alterados. Validação visual em celular pendente. Produção não modificada.
