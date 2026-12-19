@@ -1,4 +1,4 @@
-<!-- V2.3 (produção) · 19/12/2026 · base V2.3 experimental validada; afinador, instalação e SEO. -->
+<!-- V2.3 (produção, build 2.3.1) · 19/12/2026 · afinador externo sem convite; SEO preservado. -->
 <!-- V2.1 (experimental) · 19/12/2026 · Base R5 Beta 5 RC2 · associação opt-in e controle de volume; dados musicais preservados. -->
 <!-- R5 Beta 3: calibração espectral H12 condicionada ao hash; pilotos 12,14,16,21. -->
 <!-- R5 BETA 2 PILOTO 12/14/16/21; base R5 INTEGRACAO BETA 1: núcleo modular, relógio mestre experimental; produção intacta. -->
@@ -1759,7 +1759,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.3',versao_build:'V2.3'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.3',versao_build:'V2.3.1'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1809,7 +1809,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.3'
+      versao_build: 'V2.3.1'
     }, parametros));
   }
 }
@@ -2113,7 +2113,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 /* Instalação e atualização do Guia Hinário 5 */
 let deferredInstallPrompt = null;
 let updateRegistration = null;
-let tunerInstallIntentAt=0,tunerInstalledThisSession=false;
 
 const installPopup = document.getElementById("installPopup");
 const installNow = document.getElementById("installNow");
@@ -2199,29 +2198,6 @@ installNow.addEventListener("click", async () => {
     return;
   }
 
-  /* Mesmo popup do Guia; origem de instalação preservada quando aberto pelo afinador. */
-  if(installPopup.parentElement?.id==="gaV23InstallDialog"){
-    if(tunerInstalledThisSession||guiaJaInstalado()){fecharInstalacao();return;}
-    const prompt=deferredInstallPrompt;
-    try{registrarEventoGA('clicar_instalar_afinador',{metodo:prompt?'nativo':'manual',origem_acesso:'afinador'})}catch(_){}
-    if(!prompt){installHelp.style.display="block";installNow.style.display="none";return;}
-    deferredInstallPrompt=null;tunerInstallIntentAt=Date.now();installNow.disabled=true;
-    try{
-      await prompt.prompt();const choice=await prompt.userChoice;
-      if(choice?.outcome!=="accepted"){
-        tunerInstallIntentAt=0;
-        try{sessionStorage.setItem("guiaInstallDismissed","1")}catch(_){}
-      }
-      fecharInstalacao();
-    }catch(_){
-      tunerInstallIntentAt=0;
-      if(installPopup.parentElement?.id==="gaV23InstallDialog"&&installPopup.classList.contains("show")){
-        installHelp.style.display="block";installNow.style.display="none";
-      }
-    }finally{installNow.disabled=false;}
-    return;
-  }
-
   /* Instalação nativa quando o Chrome disponibilizar o prompt. */
   if(deferredInstallPrompt){
     deferredInstallPrompt.prompt();
@@ -2235,7 +2211,6 @@ installNow.addEventListener("click", async () => {
 });
 
 window.addEventListener("appinstalled", () => {
-  tunerInstalledThisSession=true;
   deferredInstallPrompt = null;
   fecharInstalacao();
 });
@@ -2314,9 +2289,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 window.addEventListener('appinstalled', function () {
-  const doAfinador=tunerInstallIntentAt>0&&Date.now()-tunerInstallIntentAt<=120000;
-  registrarEventoGA('instalacao_guia',doAfinador?{origem_acesso:'afinador'}:{});
-  tunerInstallIntentAt=0;
+  registrarEventoGA('instalacao_guia');
 });
 </script>
 
@@ -26520,13 +26493,8 @@ window.GuiaInterfaceV21=Object.freeze({versaoPublica:'2.1',build:'R5 Beta 5 RC2 
 </script>
 
 
-<!-- Guia V2.3 — popup de instalação no afinador e origem da página de busca. -->
+<!-- Guia V2.3 · build 2.3.1 — afinador externo sem convite automático; motor e instalação do Guia preservados. -->
 <style id="guia-v22-style">
-/* V2.3 — o popup original abre em camada superior ao afinador, sem duplicar a interface. */
-#gaV23InstallDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:transparent;overflow:visible}
-#gaV23InstallDialog:not([open]){display:none!important}
-#gaV23InstallDialog::backdrop{background:transparent}
-
 #indice #gaV22Tools{grid-column:1/-1;min-width:0;display:grid;gap:5px;margin:8px 0 0}
 #indice #gaV22Tools .indexSectionTitle{margin:0 2px}
 #gaV22TunerHome{width:100%;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #c7ad79;border-radius:12px;background:linear-gradient(120deg,#fffaf0,#f4f6f4);color:#263746;text-align:left;font:700 .86rem/1.25 Arial,sans-serif;cursor:pointer}
@@ -26589,6 +26557,8 @@ window.GuiaInterfaceV21=Object.freeze({versaoPublica:'2.1',build:'R5 Beta 5 RC2 
 #gaV22Mic{width:100%;min-height:42px!important;background:#a87d32!important;color:#fff!important;border-color:#a87d32!important;margin-top:7px;font-size:14px!important}
 #gaV22Mic[data-active="true"]{background:#263746!important;border-color:#263746!important}
 #gaV22Tuner .ga-v22-privacy{margin:9px 0 0;text-align:center;font:400 11px/1.4 Arial,sans-serif;color:#746d63}
+#gaV22Tuner #gaV231ConhecerGuia{display:block;margin:5px auto 0;padding:5px 10px;min-height:34px;border:0;background:transparent;color:#806024;font:700 12px/1.3 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#gaV22Tuner #gaV231ConhecerGuia[hidden]{display:none!important}
 @media(max-width:370px){#hymnDetail #hdMetronome .ga-v22-secondary-tools{gap:2px}#hymnDetail #hdMetronome #gaV22TunerMetro{min-width:43px;width:43px}#hymnDetail.open:not(.ga-video-floating) .hd-actions:has(>#hdHistory:not([hidden]))>button{font-size:10px!important;}#hymnDetail .hd-secondary-actions>#gaV22Score{font-size:10px!important}#gaV22Tuner{padding:12px}}
 </style>
 <script id="guia-v22-dsp">
@@ -26700,9 +26670,10 @@ document.body.insertAdjacentHTML('beforeend',`<dialog id="gaV22Tuner" aria-label
  <div class="ga-v22-gauge" aria-hidden="true"><i id="gaV22Needle" hidden></i></div><div class="ga-v22-ticks"><span>−50</span><span>0</span><span>+50</span></div>
  <div id="gaV22State" role="status" aria-live="polite">Microfone desligado</div></div>
  <button type="button" id="gaV22Mic" data-active="false">Ativar microfone</button><p class="ga-v22-privacy">O som é analisado no seu aparelho. Nenhuma gravação é enviada.</p>
+ <button type="button" id="gaV231ConhecerGuia" hidden>Conhecer o Guia</button>
  </dialog>`);
 const dialog=$('gaV22Tuner'),mic=$('gaV22Mic'),hz=$('gaV22Hz'),note=$('gaV22Note'),needle=$('gaV22Needle'),state=$('gaV22State');
-let stream=null,context=null,source=null,frame=0,token=0,active=false,requesting=false,lastTrigger=null,lastStatus='',reference=440;
+let stream=null,context=null,source=null,frame=0,token=0,active=false,requesting=false,lastTrigger=null,lastStatus='',reference=440,tunerOrigin='inicio';
 function status(message,tone=''){if(message!==lastStatus){state.textContent=message;lastStatus=message}state.dataset.tone=tone}
 function clearReading(message){note.textContent='—';hz.textContent='Aguardando som';needle.hidden=true;status(message)}
 function stop(message='Microfone desligado'){
@@ -26721,46 +26692,13 @@ function pauseGuide(){
 }
 
 
-/* Reusa o popup original em diálogo próprio para ficar acima do afinador. */
-let tunerInstallTimer=0,tunerInstallShell=null,tunerPopupShown=false;
-function stopTunerInstallTimer(){clearTimeout(tunerInstallTimer);tunerInstallTimer=0}
-function showTunerInstallPopup(){
- tunerInstallTimer=0;
- if(!dialog.open||active||requesting||tunerPopupShown||tunerInstalledThisSession||guiaJaInstalado()||updateRegistration?.waiting)return;
- if(installPopup.classList.contains('show')||installPopup.parentNode!==document.body)return;
- try{if(sessionStorage.getItem('guiaInstallDismissed')==='1'||sessionStorage.getItem('guiaTunerInstallDismissed')==='1')return;mostrarInstalacao()}catch(_){return}
- if(!installPopup.classList.contains('show'))return;
- const parent=installPopup.parentNode,next=installPopup.nextSibling;
- const shell=document.createElement('dialog');shell.id='gaV23InstallDialog';shell.setAttribute('aria-label','Instalar Guia Hinário 5');
- tunerInstallShell=shell;document.body.appendChild(shell);shell.appendChild(installPopup);
- let observer,restored=false;
- function restore(){
-  if(restored)return;restored=true;observer?.disconnect();
-  if(installPopup.classList.contains('show'))fecharInstalacao();
-  if(shell.open)shell.close();
-  parent.insertBefore(installPopup,next?.parentNode===parent?next:null);shell.remove();
-  if(tunerInstallShell===shell)tunerInstallShell=null;
- }
- shell.addEventListener('cancel',e=>{e.preventDefault();installLater.click()});
- shell.addEventListener('close',restore,{once:true});
- observer=new MutationObserver(()=>{if(!installPopup.classList.contains('show'))restore()});
- observer.observe(installPopup,{attributes:true,attributeFilter:['class']});
- try{shell.showModal();tunerPopupShown=true;installLater.focus()}
- catch(_){restore()}
-}
-function scheduleTunerInstallPopup(origin){
- stopTunerInstallTimer();
- if(origin==='link'||origin==='pagina_afinador')tunerInstallTimer=setTimeout(showTunerInstallPopup,700);
-}
-function closeTunerInstallPopup(){
- stopTunerInstallTimer();
- if(tunerInstallShell?.open){fecharInstalacao();tunerInstallShell.close()}
-}
-
+/* Acesso externo independente: nenhum convite automático de instalação. */
 function openTuner(origin,trigger){
  if(dialog.open)return;
  if(typeof dialog.showModal!=='function'){alert('O afinador precisa de um navegador atualizado.');return}
- pauseGuide();lastTrigger=trigger;dialog.showModal();scheduleTunerInstallPopup(origin);
+ pauseGuide();lastTrigger=trigger;tunerOrigin=origin;
+ $('gaV231ConhecerGuia').hidden=origin!=='link'&&origin!=='pagina_afinador';
+ dialog.showModal();
  eventGA('abrir_afinador',{origem_acesso:origin});
 }
 function tunerShareUrl(href){
@@ -26784,16 +26722,16 @@ function openTunerDeepLink(){
  openTuner(origin,$('gaV22TunerHome'));
  if(dialog.open){u.searchParams.delete('afinador');u.searchParams.delete('origem_afinador');try{history.replaceState(history.state,'',u.href)}catch(_){}}
 }
-function closeTuner(){closeTunerInstallPopup();stop();if(dialog.open)dialog.close()}
+function closeTuner(){stop();if(dialog.open)dialog.close()}
 $('gaV22TunerShare').addEventListener('click',shareTuner);
 $('gaV22TunerClose').addEventListener('click',closeTuner);
+$('gaV231ConhecerGuia').addEventListener('click',()=>{eventGA('conhecer_guia_afinador',{origem_acesso:tunerOrigin});closeTuner()});
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeTuner()});
-dialog.addEventListener('close',()=>{if(dialog.open)return;closeTunerInstallPopup();stop();if(lastTrigger?.isConnected)lastTrigger.focus();lastTrigger=null});
+dialog.addEventListener('close',()=>{if(dialog.open)return;stop();if(lastTrigger?.isConnected)lastTrigger.focus();lastTrigger=null});
 dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeTuner()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open)stop()});window.addEventListener('pagehide',()=>stop());
 $('gaV22Ref').addEventListener('change',e=>{const n=Number(e.target.value);reference=Number.isFinite(n)&&n>=430&&n<=450?Math.round(n):440;e.target.value=String(reference)});
 mic.addEventListener('click',async()=>{
- stopTunerInstallTimer();
  if(active||requesting){stop();return}
  if(!navigator.mediaDevices?.getUserMedia){clearReading('Microfone indisponível. Use HTTPS e um navegador compatível.');return}
  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio){clearReading('Áudio não suportado neste navegador.');return}
@@ -26837,7 +26775,7 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.3',ambiente:'producao',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.3',build:'2.3.1',ambiente:'producao',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
