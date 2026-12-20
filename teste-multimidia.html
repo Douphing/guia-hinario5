@@ -1746,6 +1746,23 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
 .guia-contato-sobre a{color:#263b52;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:440px){.guia-contato{padding:13px;gap:9px}.guia-contato h2{font-size:.97rem}.guia-contato p{font-size:.77rem}.guia-contato-email{padding:10px 9px;font-size:.76rem}}
 </style>
+<style id="guia-v24-feedback-css">
+#guiaFeedback{display:grid;grid-template-columns:1fr;gap:9px;max-width:660px;box-sizing:border-box}
+#guiaFeedback .guia-feedback-ratings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+#guiaFeedback .guia-feedback-ratings button{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:46px;margin:0;padding:5px 3px;border:1px solid #d3c19a;border-radius:10px;background:#fffefa;color:#263b4d;box-shadow:none;font:700 .79rem/1.2 Arial,sans-serif;white-space:normal;text-align:center;cursor:pointer}
+#guiaFeedback .guia-feedback-ratings button span{font-size:1.16rem;line-height:1.2}
+#guiaFeedback .guia-feedback-ratings button:hover:not(:disabled),#guiaFeedback .guia-feedback-ratings button[aria-pressed="true"]{background:#f4e9cc;border-color:#aa8b51}
+#guiaFeedback .guia-feedback-ratings button:disabled{cursor:default;opacity:.6}
+#guiaFeedback .guia-feedback-ratings button[aria-pressed="true"]{opacity:1}
+#guiaFeedback .guia-feedback-actions{display:flex;align-items:stretch;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#guiaFeedback .guia-feedback-actions a{display:flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;text-align:center;padding:8px 10px;font:700 .8rem/1.2 Arial,sans-serif}
+#guiaFeedback .guia-feedback-form{flex:1 1 150px;border:1px solid #aa8b51;border-radius:12px;background:#aa8037;color:#fffefa;text-decoration:none}
+#guiaFeedback .guia-contato-email{flex:1 0 auto}
+#guiaFeedback a:focus-visible,#guiaFeedback button:focus-visible{outline:2px solid #273b4b;outline-offset:2px}
+#guiaFeedbackStatus:not([hidden]){color:#386049;font-weight:700}
+#guiaFeedbackStatus[hidden]{display:none!important}
+@media(max-width:360px){#guiaFeedback .guia-feedback-ratings button{font-size:.73rem}#guiaFeedback .guia-feedback-actions a{padding:7px 8px}}
+</style>
 <style id="guia-v78174-share-install">#grReceived>.install-popup{position:fixed;inset:0;z-index:4000;padding:12px;box-sizing:border-box;overflow:auto}#grReceived>.install-popup .install-box{max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}#grReceived>.install-popup small{color:inherit}</style>
 
 <style id="guia-v78177-periodo">#personalModal #officialStickyReportControls .gr77-range{display:block;color:#53636e;font:500 .69rem/1.25 Arial,sans-serif;overflow-wrap:anywhere}#grReceived #grMeta{line-height:1.35;overflow-wrap:anywhere}</style>
@@ -1758,7 +1775,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.3',versao_build:'V2.3.1 TESTE'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.0 TESTE'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1775,7 +1792,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
       Para instalar, abra o menu ⋮ do navegador e escolha
       <strong>Instalar app</strong> ou
       <strong>Adicionar à tela inicial</strong>.
-    </div></div></div><div id="welcome" class="welcome-screen"><div class="welcome-card"><div class="welcome-brand">CONGREGAÇÃO CRISTÃ NO BRASIL</div><div class="welcome-rule"></div><div class="welcome-note">♪ &nbsp; ♫ &nbsp; ♬</div><h1>Hinário nº 5</h1><h2>Guia Visual de Hinos<br>por Ocasião</h2><p>Consulta rápida por ocasião, número ou título.</p><button id="enterGuide" type="button">ABRIR GUIA</button><small>480 hinos + 6 coros</small><a href="#" class="about-cover-link" onclick="event.preventDefault(); abrirSobre();">ⓘ Sobre o Guia · v2.3</a></div></div><header><div class="brand">CONGREGAÇÃO CRISTÃ NO BRASIL</div><h1>Hinário nº 5</h1><p>Guia Visual de Hinos por Ocasião</p></header><div class="toolbar"><div class="wrap quickbar"><button id="openSearch" class="search-open" type="button" aria-label="Pesquisar hino"> 🔎 Pesquisar hinos </button><button class="navbtn" id="shareGuide" type="button" title="Compartilhar Guia" aria-label="Compartilhar Guia">↗ Compartilhar</button><button class="navbtn" id="goIndex" type="button">Índice</button></div></div><div class="personal-tools wrap" aria-label="Minha biblioteca"><button type="button" id="openFavorites"><span class="personal-tool-title">★ <span>Favoritos</span></span><b id="favTotal">0</b></button><button type="button" id="openCalledHistory"><span class="personal-tool-title">✓ <span>Hinos chamados</span></span><b id="callTotal">0</b></button></div><div id="searchModal" class="modal" aria-hidden="true"><div class="modal-backdrop" id="modalBackdrop"></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle"><div class="modal-head"><div><strong id="searchTitle">Pesquisar hino</strong><small>Pesquise por número, título, ocasião ou trecho da letra</small></div><button id="closeSearch" class="close" type="button" aria-label="Fechar">×</button></div><input id="search" type="search" inputmode="search" autocomplete="off" placeholder="Ex.: 81, A vida deu por ti ou trecho da letra"><div class="modal-actions"><button id="clear" type="button">Limpar</button></div><div id="searchResults" class="search-results"></div><a id="modalIndex" class="modal-index" href="#indice">← Voltar ao índice</a></div></div><div id="aboutModal" class="modal" aria-hidden="true"><div class="modal-backdrop" id="aboutBackdrop"></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div class="modal-head"><div><strong id="aboutTitle">ⓘ Sobre o Guia</strong><small>Guia Visual de Hinos por Ocasião — Hinário nº 5</small></div><button id="closeAbout" class="close" type="button" aria-label="Fechar">×</button></div><div class="about-content"><p>
+    </div></div></div><div id="welcome" class="welcome-screen"><div class="welcome-card"><div class="welcome-brand">CONGREGAÇÃO CRISTÃ NO BRASIL</div><div class="welcome-rule"></div><div class="welcome-note">♪ &nbsp; ♫ &nbsp; ♬</div><h1>Hinário nº 5</h1><h2>Guia Visual de Hinos<br>por Ocasião</h2><p>Consulta rápida por ocasião, número ou título.</p><button id="enterGuide" type="button">ABRIR GUIA</button><small>480 hinos + 6 coros</small><a href="#" class="about-cover-link" onclick="event.preventDefault(); abrirSobre();">ⓘ Sobre o Guia · v2.4</a></div></div><header><div class="brand">CONGREGAÇÃO CRISTÃ NO BRASIL</div><h1>Hinário nº 5</h1><p>Guia Visual de Hinos por Ocasião</p></header><div class="toolbar"><div class="wrap quickbar"><button id="openSearch" class="search-open" type="button" aria-label="Pesquisar hino"> 🔎 Pesquisar hinos </button><button class="navbtn" id="shareGuide" type="button" title="Compartilhar Guia" aria-label="Compartilhar Guia">↗ Compartilhar</button><button class="navbtn" id="goIndex" type="button">Índice</button></div></div><div class="personal-tools wrap" aria-label="Minha biblioteca"><button type="button" id="openFavorites"><span class="personal-tool-title">★ <span>Favoritos</span></span><b id="favTotal">0</b></button><button type="button" id="openCalledHistory"><span class="personal-tool-title">✓ <span>Hinos chamados</span></span><b id="callTotal">0</b></button></div><div id="searchModal" class="modal" aria-hidden="true"><div class="modal-backdrop" id="modalBackdrop"></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle"><div class="modal-head"><div><strong id="searchTitle">Pesquisar hino</strong><small>Pesquise por número, título, ocasião ou trecho da letra</small></div><button id="closeSearch" class="close" type="button" aria-label="Fechar">×</button></div><input id="search" type="search" inputmode="search" autocomplete="off" placeholder="Ex.: 81, A vida deu por ti ou trecho da letra"><div class="modal-actions"><button id="clear" type="button">Limpar</button></div><div id="searchResults" class="search-results"></div><a id="modalIndex" class="modal-index" href="#indice">← Voltar ao índice</a></div></div><div id="aboutModal" class="modal" aria-hidden="true"><div class="modal-backdrop" id="aboutBackdrop"></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div class="modal-head"><div><strong id="aboutTitle">ⓘ Sobre o Guia</strong><small>Guia Visual de Hinos por Ocasião — Hinário nº 5</small></div><button id="closeAbout" class="close" type="button" aria-label="Fechar">×</button></div><div class="about-content"><p>
         Este guia foi desenvolvido com a finalidade de
         <strong>facilitar a consulta dos hinos de acordo com suas respectivas ocasiões</strong>.
       </p><p>
@@ -1786,20 +1803,29 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
           Este guia é uma <strong>iniciativa independente</strong> e possui
           caráter exclusivamente informativo e de consulta.
         </p><p><strong>Não é um aplicativo, publicação ou material oficial da
-          Congregação Cristã no Brasil e não possui vínculo institucional com a CCB.</strong></p></div><div class="about-version"><strong>Versão 2.3</strong><br>
+          Congregação Cristã no Brasil e não possui vínculo institucional com a CCB.</strong></p></div><div class="about-version"><strong>Versão 2.4</strong><br>
         Guia Visual de Hinos por Ocasião — Hinário nº 5<br>
-        Atualizado em 19/12/2026.
+        Atualizado em 20/12/2026.
       </div><p class="about-author"><strong>Desenvolvimento:</strong> Douglas Campos Andrade
       </p><p class="guia-contato-sobre"><strong>Contato oficial do Guia:</strong>
- <a href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205">guiahinario5ccb@gmail.com</a><br><small>Sugestões, elogios, dúvidas e correções</small></p>
- </div></div></div><main class="wrap"><nav class="index" id="indice" tabindex="-1" aria-label="Índice"></nav><div class="section-divider" aria-hidden="true"><span>RELAÇÃO DE HINOS</span></div><div id="content"></div><section class="seo-links" aria-label="Consultar hinos por ocasião"><h2>Consultar hinos por ocasião</h2><nav><a href="hinos-palavra.html">Palavra</a><a href="hinos-oracao.html">Oração</a><a href="hinos-testemunho.html">Testemunho</a><a href="hinos-batismo.html">Batismo</a><a href="hinos-santa-ceia.html">Santa Ceia</a><a href="hinos-funeral.html">Funeral</a><a href="hinos-abertura.html">Abertura</a><a href="hinos-encerramento.html">Encerramento</a><a href="hinos-meia-hora.html">Meia-Hora</a></nav></section><section class="guia-contato" aria-labelledby="guia-contato-title">
- <div class="guia-contato-copy"><h2 id="guia-contato-title">Fale com o Guia</h2><p>Sugestões, elogios, dúvidas ou correções.</p></div>
- <a class="guia-contato-email" href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205" aria-label="Enviar e-mail ao Guia do Hinário">✉ Enviar e-mail</a>
-</section></main><footer>480 hinos + 6 coros • Guia visual baseado na relação fornecida do Hinário nº 5<br><small>Versão 2.3 • Atualizado em 19/12/2026</small></footer>
+ <a href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205">guiahinario5ccb@gmail.com</a><br><small>Sugestões, elogios, dúvidas e correções</small><br><a href="https://forms.gle/tp7Z7zjy4zcyZKbh8" data-feedback-link="formulario" data-feedback-origin="sobre" target="_blank" rel="noopener noreferrer">Enviar feedback ↗</a></p>
+ </div></div></div><main class="wrap"><nav class="index" id="indice" tabindex="-1" aria-label="Índice"></nav><div class="section-divider" aria-hidden="true"><span>RELAÇÃO DE HINOS</span></div><div id="content"></div><section class="seo-links" aria-label="Consultar hinos por ocasião"><h2>Consultar hinos por ocasião</h2><nav><a href="hinos-palavra.html">Palavra</a><a href="hinos-oracao.html">Oração</a><a href="hinos-testemunho.html">Testemunho</a><a href="hinos-batismo.html">Batismo</a><a href="hinos-santa-ceia.html">Santa Ceia</a><a href="hinos-funeral.html">Funeral</a><a href="hinos-abertura.html">Abertura</a><a href="hinos-encerramento.html">Encerramento</a><a href="hinos-meia-hora.html">Meia-Hora</a></nav></section><section class="guia-contato" id="guiaFeedback" aria-labelledby="guia-contato-title">
+ <div class="guia-contato-copy"><h2 id="guia-contato-title">Fale com o Guia</h2><p id="guiaFeedbackQuestion">O Guia está ajudando você?</p></div>
+ <div class="guia-feedback-ratings" role="group" aria-labelledby="guiaFeedbackQuestion">
+  <button type="button" data-feedback-rating="muito_util" aria-pressed="false"><span aria-hidden="true">😊</span>Muito útil</button>
+  <button type="button" data-feedback-rating="bom" aria-pressed="false"><span aria-hidden="true">🙂</span>Bom</button>
+  <button type="button" data-feedback-rating="pode_melhorar" aria-pressed="false"><span aria-hidden="true">😐</span>Pode melhorar</button>
+ </div>
+ <p id="guiaFeedbackStatus" role="status" aria-live="polite" hidden></p>
+ <div class="guia-feedback-actions">
+  <a class="guia-feedback-form" data-feedback-link="formulario" data-feedback-origin="rodape" href="https://forms.gle/tp7Z7zjy4zcyZKbh8" target="_blank" rel="noopener noreferrer">Enviar feedback ↗</a>
+  <a class="guia-contato-email" data-feedback-link="email" data-feedback-origin="rodape" href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205" aria-label="Enviar e-mail ao Guia do Hinário">✉ E-mail</a>
+ </div>
+</section></main><footer>480 hinos + 6 coros • Guia visual baseado na relação fornecida do Hinário nº 5<br><small>Versão 2.4 • Atualizado em 20/12/2026</small></footer>
 <script>
 
 // Eventos personalizados do Google Analytics — Guia v2.0
-const GA_GUIA_VERSAO = '2.3';
+const GA_GUIA_VERSAO = '2.4';
 function gaAmbiente(){
   return /teste-multimidia/i.test(location.pathname) ? 'teste' : 'producao';
 }
@@ -1808,7 +1834,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.3.1 TESTE'
+      versao_build: 'V2.4.0 TESTE'
     }, parametros));
   }
 }
@@ -26774,8 +26800,42 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.3',build:'2.3.1',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.0',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
+<script id="guia-v24-feedback">
+(function(){
+ 'use strict';
+ const panel=document.getElementById('guiaFeedback');
+ if(!panel)return;
+ const buttons=Array.from(panel.querySelectorAll('[data-feedback-rating]'));
+ const status=document.getElementById('guiaFeedbackStatus');
+ const options=['muito_util','bom','pode_melhorar'];
+ // One rating per browser tab session; experimental and production use separate keys.
+ const key='guia.feedback.v24.'+(/teste-multimidia/i.test(location.pathname)?'teste':'producao');
+ let selected='';
+ try{const previous=sessionStorage.getItem(key);if(options.includes(previous))selected=previous}catch(_){}
+ function track(event,params){try{if(typeof registrarEventoGA==='function')registrarEventoGA(event,params)}catch(_){}}
+ function render(){
+  buttons.forEach(btn=>{btn.setAttribute('aria-pressed',String(btn.dataset.feedbackRating===selected));btn.disabled=Boolean(selected)});
+  if(selected&&status){status.textContent='Obrigado pela sua avaliação!';status.hidden=false}
+ }
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  const rating=btn.dataset.feedbackRating;
+  if(selected||!options.includes(rating))return;
+  selected=rating;
+  try{sessionStorage.setItem(key,selected)}catch(_){}
+  render();
+  track('avaliar_guia',{avaliacao:rating,origem_acesso:'rodape'});
+ }));
+ document.querySelectorAll('[data-feedback-link]').forEach(link=>link.addEventListener('click',()=>{
+  const channel=link.dataset.feedbackLink;
+  const origin=link.dataset.feedbackOrigin==='sobre'?'sobre':'rodape';
+  if(channel==='formulario')track('abrir_formulario_feedback',{origem_acesso:origin});
+  else if(channel==='email')track('clicar_email_feedback',{origem_acesso:origin});
+ }));
+ render();
+})();
+</script>
 </body></html>
