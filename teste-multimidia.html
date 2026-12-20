@@ -1775,7 +1775,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.0 TESTE'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.1 TESTE'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1834,7 +1834,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.4.0 TESTE'
+      versao_build: 'V2.4.1 TESTE'
     }, parametros));
   }
 }
@@ -26800,11 +26800,12 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.0',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.1',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
 <script id="guia-v24-feedback">
+// 30-day rating window (stored locally; no personal identifier).
 (function(){
  'use strict';
  const panel=document.getElementById('guiaFeedback');
@@ -26812,21 +26813,48 @@ window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.0',ambient
  const buttons=Array.from(panel.querySelectorAll('[data-feedback-rating]'));
  const status=document.getElementById('guiaFeedbackStatus');
  const options=['muito_util','bom','pode_melhorar'];
- // One rating per browser tab session; experimental and production use separate keys.
- const key='guia.feedback.v24.'+(/teste-multimidia/i.test(location.pathname)?'teste':'producao');
- let selected='';
- try{const previous=sessionStorage.getItem(key);if(options.includes(previous))selected=previous}catch(_){}
+ const period=30*24*60*60*1000;
+ const environment=/teste-multimidia/i.test(location.pathname)?'teste':'producao';
+ const key='guia.feedback.v24.30d.'+environment;
+ const legacyKey='guia.feedback.v24.'+environment;
+ let record=null, expiryTimer=null;
+ function valid(value){
+  const now=Date.now();
+  return value&&options.includes(value.rating)&&Number.isSafeInteger(value.at)&&value.at<=now&&now-value.at<period;
+ }
+ function read(storageName){
+  try{const value=JSON.parse(window[storageName].getItem(key));return valid(value)?value:null}catch(_){return null}
+ }
+ function save(value){
+  record=value;
+  try{window.localStorage.setItem(key,JSON.stringify(value));return}catch(_){}
+  try{window.sessionStorage.setItem(key,JSON.stringify(value))}catch(_){}
+ }
+ function current(){return read('localStorage')||read('sessionStorage')||(valid(record)?record:null)}
+ // Retain an existing V2.4 session vote without emitting a duplicate event.
+ // The legacy vote has no timestamp; its 30-day window starts at migration.
+ record=current();
+ try{
+  const previous=window.sessionStorage.getItem(legacyKey);
+  if(!record&&options.includes(previous))save({rating:previous,at:Date.now()});
+  window.sessionStorage.removeItem(legacyKey);
+ }catch(_){}
  function track(event,params){try{if(typeof registrarEventoGA==='function')registrarEventoGA(event,params)}catch(_){}}
- function render(){
+ function refresh(){
+  record=current();
+  const selected=record?record.rating:'';
   buttons.forEach(btn=>{btn.setAttribute('aria-pressed',String(btn.dataset.feedbackRating===selected));btn.disabled=Boolean(selected)});
-  if(selected&&status){status.textContent='Obrigado pela sua avaliação!';status.hidden=false}
+  if(status){status.textContent=selected?'Obrigado pela sua avaliação!':'';status.hidden=!selected}
+  if(expiryTimer!==null)clearTimeout(expiryTimer);
+  expiryTimer=null;
+  if(record)expiryTimer=setTimeout(refresh,Math.max(1,Math.min(2147483647,record.at+period-Date.now())));
  }
  buttons.forEach(btn=>btn.addEventListener('click',()=>{
   const rating=btn.dataset.feedbackRating;
-  if(selected||!options.includes(rating))return;
-  selected=rating;
-  try{sessionStorage.setItem(key,selected)}catch(_){}
-  render();
+  refresh();
+  if(record||!options.includes(rating))return;
+  save({rating,at:Date.now()});
+  refresh();
   track('avaliar_guia',{avaliacao:rating,origem_acesso:'rodape'});
  }));
  document.querySelectorAll('[data-feedback-link]').forEach(link=>link.addEventListener('click',()=>{
@@ -26835,7 +26863,11 @@ window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.0',ambient
   if(channel==='formulario')track('abrir_formulario_feedback',{origem_acesso:origin});
   else if(channel==='email')track('clicar_email_feedback',{origem_acesso:origin});
  }));
- render();
+ window.addEventListener('storage',event=>{if(event.key===key||event.key===null)refresh()});
+ window.addEventListener('focus',refresh);
+ window.addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ refresh();
 })();
 </script>
 </body></html>
