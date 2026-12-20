@@ -26706,13 +26706,13 @@ function tunerShareUrl(href){
 async function shareTuner(){
  const url=tunerShareUrl(location.href),feedback=$('gaV22ShareStatus');
  feedback.hidden=true;feedback.textContent='';
- const data={title:'Afinador de instrumentos — Guia do Hinário nº 5',text:'Afine seu instrumento com o Afinador do Guia do Hinário nº 5.',url};
+ const data={title:'Afinador Cromático Online — Guia do Hinário nº 5',text:'🎵 *AFINADOR CROMÁTICO ONLINE*\n\nAfine seu instrumento em tempo real, gratuitamente, utilizando o microfone do celular.\n\n🎼 Simples, rápido e sem instalação.\n\nDesenvolvido pelo Guia do Hinário nº 5.\n\n🔗 *Acesse o afinador:*\n',url};
  try{if(navigator.share){await navigator.share(data);eventGA('compartilhar_afinador',{metodo:'nativo'});return}}
  catch(e){if(e?.name==='AbortError')return}
  try{
   if(!navigator.clipboard?.writeText)throw Error('Clipboard indisponível');
-  await navigator.clipboard.writeText(url);feedback.hidden=false;feedback.textContent='✓ Link copiado';eventGA('compartilhar_afinador',{metodo:'copiar'});
- }catch(_){window.prompt('Copie o link do afinador:',url)}
+  await navigator.clipboard.writeText(data.text+url);feedback.hidden=false;feedback.textContent='✓ Mensagem copiada';eventGA('compartilhar_afinador',{metodo:'copiar'});
+ }catch(_){window.prompt('Copie a mensagem do afinador:',data.text+url)}
 }
 function openTunerDeepLink(){
  const u=new URL(location.href);if(u.searchParams.get('afinador')!=='1')return;
