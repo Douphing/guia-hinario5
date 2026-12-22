@@ -1775,7 +1775,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.3 TESTE'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.4 TESTE'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1809,7 +1809,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
       </div><p class="about-author"><strong>Desenvolvimento:</strong> Douglas Campos Andrade
       </p><p class="guia-contato-sobre"><strong>Contato oficial do Guia:</strong>
  <a href="mailto:guiahinario5ccb@gmail.com?subject=Contato%20-%20Guia%20do%20Hinario%20n%C2%BA%205">guiahinario5ccb@gmail.com</a><br><small>Sugestões, elogios, dúvidas e correções</small><br><a href="https://forms.gle/tp7Z7zjy4zcyZKbh8" data-feedback-link="formulario" data-feedback-origin="sobre" target="_blank" rel="noopener noreferrer">Enviar feedback ↗</a></p>
- </div></div></div><main class="wrap"><nav class="index" id="indice" tabindex="-1" aria-label="Índice"></nav><div class="section-divider" aria-hidden="true"><span>RELAÇÃO DE HINOS</span></div><div id="content"></div><section class="seo-links" aria-label="Consultar hinos por ocasião"><h2>Consultar hinos por ocasião</h2><nav><a href="hinos-palavra.html">Palavra</a><a href="hinos-oracao.html">Oração</a><a href="hinos-testemunho.html">Testemunho</a><a href="hinos-batismo.html">Batismo</a><a href="hinos-santa-ceia.html">Santa Ceia</a><a href="hinos-funeral.html">Funeral</a><a href="hinos-abertura.html">Abertura</a><a href="hinos-encerramento.html">Encerramento</a><a href="hinos-meia-hora.html">Meia-Hora</a></nav></section><section class="guia-contato" id="guiaFeedback" aria-labelledby="guia-contato-title">
+ </div></div></div><main class="wrap"><nav class="index" id="indice" tabindex="-1" aria-label="Índice"></nav><div class="section-divider" aria-hidden="true"><span>RELAÇÃO DE HINOS</span></div><div id="content"></div><section class="seo-links" aria-label="Consultar hinos por ocasião"><h2>Consultar hinos por ocasião</h2><nav><a href="hinos-palavra.html">Palavra</a><a href="hinos-oracao.html">Oração</a><a href="hinos-testemunho.html">Testemunho</a><a href="hinos-batismo.html">Batismo</a><a href="hinos-santa-ceia.html">Santa Ceia</a><a href="hinos-funeral.html">Funeral</a><a href="hinos-abertura.html">Abertura</a><a href="hinos-encerramento.html">Encerramento</a><a href="hinos-meia-hora.html">Meia-Hora</a></nav><a id="gaV22TunerFooter" href="teste-multimidia.html?afinador=1" style="display:inline-block;margin-top:8px">Afinador online</a></section><section class="guia-contato" id="guiaFeedback" aria-labelledby="guia-contato-title">
  <div class="guia-contato-copy"><h2 id="guia-contato-title">Fale com o Guia</h2><p id="guiaFeedbackQuestion">O Guia está ajudando você?</p></div>
  <div class="guia-feedback-ratings" role="group" aria-labelledby="guiaFeedbackQuestion">
   <button type="button" data-feedback-rating="muito_util" aria-pressed="false"><span aria-hidden="true">😊</span>Muito útil</button>
@@ -1834,7 +1834,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.4.3 TESTE'
+      versao_build: 'V2.4.4 TESTE'
     }, parametros));
   }
 }
@@ -26803,6 +26803,7 @@ function openTunerDeepLink(){
  if(dialog.open){u.searchParams.delete('afinador');u.searchParams.delete('origem_afinador');try{history.replaceState(history.state,'',u.href)}catch(_){}}
 }
 function closeTuner(){stop();if(dialog.open)dialog.close()}
+$('gaV22TunerFooter')?.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof dialog.showModal!=='function')return;e.preventDefault();openTuner('rodape',e.currentTarget)});
 $('gaV22TunerShare').addEventListener('click',shareTuner);
 $('gaV22TunerClose').addEventListener('click',closeTuner);
 $('gaV231ConhecerGuia').addEventListener('click',()=>{eventGA('conhecer_guia_afinador',{origem_acesso:tunerOrigin});closeTuner()});
@@ -26863,7 +26864,7 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.3',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.4',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
