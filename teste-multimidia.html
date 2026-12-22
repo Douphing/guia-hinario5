@@ -1775,7 +1775,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.2 TESTE'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.3 TESTE'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1834,7 +1834,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.4.2 TESTE'
+      versao_build: 'V2.4.3 TESTE'
     }, parametros));
   }
 }
@@ -26581,6 +26581,7 @@ window.GuiaInterfaceV21=Object.freeze({versaoPublica:'2.1',build:'R5 Beta 5 RC2 
 #gaV22State[data-tone="warn"]{color:#925429}
 #gaV22Mic{width:100%;min-height:42px!important;background:#a87d32!important;color:#fff!important;border-color:#a87d32!important;margin-top:7px;font-size:14px!important}
 #gaV22Mic[data-active="true"]{background:#263746!important;border-color:#263746!important}
+#gaV22Mic:disabled{opacity:.55;cursor:not-allowed}
 #gaV22Tuner .ga-v22-privacy{margin:9px 0 0;text-align:center;font:400 11px/1.4 Arial,sans-serif;color:#746d63}
 #gaV22Tuner #gaV231ConhecerGuia{display:block;margin:5px auto 0;padding:5px 10px;min-height:34px;border:0;background:transparent;color:#806024;font:700 12px/1.3 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
 #gaV22Tuner #gaV231ConhecerGuia[hidden]{display:none!important}
@@ -26690,11 +26691,11 @@ function mountIndex(){
 document.body.insertAdjacentHTML('beforeend',`<dialog id="gaV22Tuner" aria-labelledby="gaV22TunerTitle">
  <div class="ga-v22-head"><h2 id="gaV22TunerTitle">${tuningIcon} Afinador</h2><div class="ga-v22-head-actions"><button type="button" id="gaV22TunerShare" title="Compartilhar afinador" aria-label="Compartilhar afinador">${shareIcon}</button><button type="button" id="gaV22TunerClose" aria-label="Fechar afinador">Fechar</button></div></div>
  <p id="gaV22ShareStatus" role="status" aria-live="polite" hidden></p>
- <div class="ga-v22-settings"><label>Instrumento<select id="gaV22Transpose"><option value="0">Dó (C)</option><option value="2">Si♭ (B♭)</option><option value="9">Mi♭ (E♭)</option><option value="7">Fá (F)</option><option value="violao">Violão (6 cordas)</option></select></label><label>Lá de referência (Hz)<input id="gaV22Ref" type="number" min="430" max="450" step="1" value="440" inputmode="numeric"></label></div>
+ <div class="ga-v22-settings"><label>Instrumento<select id="gaV22Transpose"><option value="" disabled selected>Selecione o instrumento</option><option value="0">Cromático / Dó (C)</option><option value="violao">Violão (6 cordas)</option><option value="2">Si♭ (clarinete / trompete)</option><option value="9">Mi♭ (sax alto / barítono)</option><option value="7">Fá (trompa)</option></select></label><label>Lá de referência (Hz)<input id="gaV22Ref" type="number" min="430" max="450" step="1" value="440" inputmode="numeric"></label></div>
  <div class="ga-v22-reading"><div id="gaV22Note">—</div><div id="gaV22Hz">Aguardando som</div>
  <div class="ga-v22-gauge" aria-hidden="true"><i id="gaV22Needle" hidden></i></div><div class="ga-v22-ticks"><span>−50</span><span>0</span><span>+50</span></div>
- <div id="gaV22State" role="status" aria-live="polite">Microfone desligado</div></div>
- <button type="button" id="gaV22Mic" data-active="false">Ativar microfone</button><p class="ga-v22-privacy">O som é analisado no seu aparelho. Nenhuma gravação é enviada.</p>
+ <div id="gaV22State" role="status" aria-live="polite">Selecione o instrumento</div></div>
+ <button type="button" id="gaV22Mic" data-active="false" disabled>Ativar microfone</button><p class="ga-v22-privacy">O som é analisado no seu aparelho. Nenhuma gravação é enviada.</p>
  <button type="button" id="gaV231ConhecerGuia" hidden>Conhecer o Guia</button>
  </dialog>`);
 const dialog=$('gaV22Tuner'),mic=$('gaV22Mic'),hz=$('gaV22Hz'),note=$('gaV22Note'),needle=$('gaV22Needle'),state=$('gaV22State');
@@ -26716,7 +26717,43 @@ function identifyGuitar(frequency,ref=440){
  if(Math.abs(error)>100.000001)return null;
  return {...target,cents:Math.round(error)};
 }
-function tuningPrompt(){return $('gaV22Transpose').value==='violao'?'Toque uma corda solta do violão':'Toque uma nota sustentada'}
+// Estabiliza a leitura em escala logarítmica (cents), sem modificar o detector YIN.
+// Uma nota nova exige três quadros consecutivos; a mediana rejeita picos transitórios.
+function createPitchStabilizer(){
+ let key=null,candidate=null,pending=[],samples=[],smooth=null,shown=null,lastValid=-Infinity,lastOutput=-Infinity,lastFrame=-Infinity;
+ const median=a=>{const b=a.slice().sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+ const reset=()=>{key=candidate=null;pending=[];samples=[];smooth=shown=null;lastValid=lastOutput=lastFrame=-Infinity};
+ function update(time,result,identify){
+  const frequency=result?.frequency,p=Number.isFinite(frequency)&&frequency>0&&result.confidence>=.80?identify(frequency):null;
+  if(time-lastFrame>320||(key!==null&&time-lastValid>320))reset();
+  lastFrame=time;
+  if(!p){
+   candidate=null;pending=[];
+   return key!==null?{kind:'hold'}:{kind:'empty'};
+  }
+  const log=1200*Math.log2(frequency);
+  if(p.midi!==key){
+   if(candidate!==p.midi){candidate=p.midi;pending=[]}
+   pending.push(log);
+   if(pending.length<3)return key!==null?{kind:'hold'}:{kind:'empty'};
+   key=p.midi;samples=pending.slice();pending=[];candidate=null;
+   smooth=shown=median(samples);lastValid=lastOutput=time;
+   return {kind:'reading',frequency:2**(shown/1200)};
+  }
+  candidate=null;pending=[];lastValid=time;
+  samples.push(log);if(samples.length>5)samples.shift();
+  const center=median(samples),delta=center-smooth;
+  // Correção maior recebe resposta mais rápida; flutuações pequenas são amortecidas.
+  smooth+=delta*(Math.abs(delta)>15?.62:.28);
+  if(time-lastOutput<125)return {kind:'hold'};
+  lastOutput=time;
+  if(Math.abs(smooth-shown)>=1.15)shown=smooth;
+  return {kind:'reading',frequency:2**(shown/1200)};
+ }
+ return {reset,update};
+}
+function tuningPrompt(){const mode=$('gaV22Transpose').value;return mode===''?'Selecione o instrumento':mode==='violao'?'Toque uma corda solta do violão':'Toque uma nota sustentada'}
+function idlePrompt(){return $('gaV22Transpose').value===''?'Selecione o instrumento':'Microfone desligado'}
 function status(message,tone=''){if(message!==lastStatus){state.textContent=message;lastStatus=message}state.dataset.tone=tone}
 function clearReading(message){note.textContent='—';hz.textContent='Aguardando som';needle.hidden=true;status(message)}
 function stop(message='Microfone desligado'){
@@ -26724,7 +26761,7 @@ function stop(message='Microfone desligado'){
  if(source){try{source.disconnect()}catch(_){}source=null}
  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
  if(context){const old=context;context=null;try{old.close().catch(()=>{})}catch(_){}}
- mic.dataset.active='false';mic.disabled=false;mic.textContent='Ativar microfone';clearReading(message);
+ mic.dataset.active='false';mic.disabled=$('gaV22Transpose').value==='';mic.textContent='Ativar microfone';clearReading(mic.disabled?'Selecione o instrumento':message);
 }
 function pauseGuide(){
  const generic=window.GuiaMetroGenericTransport,legacy=window.GuiaMetroLegacyTransport;
@@ -26774,9 +26811,10 @@ dialog.addEventListener('close',()=>{if(dialog.open)return;stop();if(lastTrigger
 dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeTuner()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open)stop()});window.addEventListener('pagehide',()=>stop());
 $('gaV22Ref').addEventListener('change',e=>{const n=Number(e.target.value);reference=Number.isFinite(n)&&n>=430&&n<=450?Math.round(n):440;e.target.value=String(reference);if(active)clearReading(tuningPrompt())});
-$('gaV22Transpose').addEventListener('change',()=>{if(active)clearReading(tuningPrompt())});
+$('gaV22Transpose').addEventListener('change',()=>{mic.disabled=$('gaV22Transpose').value==='';if(active)clearReading(tuningPrompt());else if(!requesting)clearReading(idlePrompt())});
 mic.addEventListener('click',async()=>{
  if(active||requesting){stop();return}
+ if($('gaV22Transpose').value===''){clearReading(tuningPrompt());return}
  if(!navigator.mediaDevices?.getUserMedia){clearReading('Microfone indisponível. Use HTTPS e um navegador compatível.');return}
  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio){clearReading('Áudio não suportado neste navegador.');return}
  pauseGuide();const current=++token;requesting=true;mic.textContent='Cancelar';status('Aguardando permissão…');
@@ -26790,7 +26828,8 @@ mic.addEventListener('click',async()=>{
   const analyser=context.createAnalyser();analyser.fftSize=8192;
   source=context.createMediaStreamSource(stream);source.connect(analyser);
   const input=new Float32Array(analyser.fftSize),detect=window.GuiaAfinadorV22DSP.createDetector(context.sampleRate,input.length);
-  let last=0,lastGood=0,values=[],previousMidi=null,previousMode=null,previousReference=null;
+  let last=0,previousMode=null,previousReference=null,inTune=false;
+  const stabilizer=createPitchStabilizer();
   active=true;requesting=false;mic.dataset.active='true';mic.textContent='Desativar microfone';clearReading(tuningPrompt());
   stream.getAudioTracks().forEach(track=>track.addEventListener('ended',()=>{if(current===token)stop('Microfone desconectado')}));
   const tick=time=>{
@@ -26798,21 +26837,20 @@ mic.addEventListener('click',async()=>{
    frame=requestAnimationFrame(tick);if(time-last<65)return;last=time;
    analyser.getFloatTimeDomainData(input);const result=detect(input);
    const mode=$('gaV22Transpose').value,guitar=mode==='violao',transpose=guitar?0:Number(mode);
-   if(previousMode!==mode||previousReference!==reference){values=[];previousMidi=null;previousMode=mode;previousReference=reference}
-   if(!result){if(time-lastGood>300){values=[];previousMidi=null;clearReading(tuningPrompt())}return}
-   lastGood=time;
+   if(previousMode!==mode||previousReference!==reference){stabilizer.reset();inTune=false;previousMode=mode;previousReference=reference;clearReading(tuningPrompt())}
+   if(mode==='')return;
    const identify=f=>guitar?identifyGuitar(f,reference):window.GuiaAfinadorV22DSP.identify(f,reference,transpose);
-   const p=identify(result.frequency);
-   if(!p){values=[];previousMidi=null;clearReading(tuningPrompt());return}
-   if(previousMidi!==p.midi){previousMidi=p.midi;values=[]}
-   values.push(result.frequency);if(values.length>3)values.shift();
-   const sorted=values.slice().sort((a,b)=>a-b),frequency=sorted[Math.floor(sorted.length/2)],pitch=identify(frequency);
-   if(!pitch){clearReading(tuningPrompt());return}
+   const reading=stabilizer.update(time,result,identify);
+   if(reading.kind==='hold')return;
+   if(reading.kind==='empty'){inTune=false;clearReading(tuningPrompt());return}
+   const frequency=reading.frequency,pitch=identify(frequency);
+   if(!pitch){inTune=false;clearReading(tuningPrompt());return}
    note.textContent=guitar?pitch.label:transpose?pitch.written:pitch.concert;
    const cent=(pitch.cents>0?'+':'')+pitch.cents+' cents';
    hz.textContent=frequency.toFixed(1)+' Hz · '+cent+(guitar?' · '+pitch.corda+'ª corda':transpose?' · som '+pitch.concert:'');
    needle.hidden=false;needle.style.left=(50+Math.max(-50,Math.min(50,pitch.cents)))+'%';
-   status(Math.abs(pitch.cents)<=5?'Afinado':pitch.cents<0?'Baixo — suba a afinação':'Alto — baixe a afinação',Math.abs(pitch.cents)<=5?'ok':'warn');
+   inTune=Math.abs(pitch.cents)<=(inTune?5:4);
+   status(inTune?'Afinado':pitch.cents<0?'Baixo — suba a afinação':'Alto — baixe a afinação',inTune?'ok':'warn');
   };frame=requestAnimationFrame(tick);
  }catch(error){
   if(current!==token)return;
@@ -26825,7 +26863,7 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.2',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.3',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
