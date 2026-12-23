@@ -1,4 +1,4 @@
-<!-- V2.4 (produção, build 2.4.7) · 22/12/2026 · afinador aprovado, modo violão e seletor simplificado; feedback e SEO preservados. -->
+<!-- V2.4 (produção, build 2.4.8) · 23/12/2026 · Hinos por Ocasião, eventos GA4 de navegação e texto Abrir no afinador; funcionalidades musicais preservadas. -->
 <!-- V2.1 (experimental) · 19/12/2026 · Base R5 Beta 5 RC2 · associação opt-in e controle de volume; dados musicais preservados. -->
 <!-- R5 Beta 3: calibração espectral H12 condicionada ao hash; pilotos 12,14,16,21. -->
 <!-- R5 BETA 2 PILOTO 12/14/16/21; base R5 INTEGRACAO BETA 1: núcleo modular, relógio mestre experimental; produção intacta. -->
@@ -1776,7 +1776,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.7'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.8'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1835,7 +1835,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.4.7'
+      versao_build: 'V2.4.8'
     }, parametros));
   }
 }
@@ -1855,7 +1855,7 @@ const slug=s=>"cat-"+s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
 const idx=document.querySelector("#indice"), content=document.querySelector("#content");
 ORDER.forEach(cat=>{
- const a=document.createElement("a");a.href="#"+slug(cat);a.innerHTML=`<span>${esc(cat)}</span><small>${DATA[cat].length}</small>`;a.addEventListener("click",(e)=>{e.preventDefault();openCategory(cat);});idx.appendChild(a);
+ const a=document.createElement("a");a.href="#"+slug(cat);a.innerHTML=`<span>${esc(cat)}</span><small>${DATA[cat].length}</small>`;a.addEventListener("click",(e)=>{e.preventDefault();try{registrarEventoGA("abrir_ocasiao",{ocasiao_selecionada:cat,origem_acesso:"indice"})}catch(_){}openCategory(cat);});idx.appendChild(a);
  const sec=document.createElement("section");sec.id=slug(cat);sec.dataset.cat=cat;
  const countLabel=cat==="Coros" ? `${DATA[cat].length} coros` : `${DATA[cat].length} hinos`; sec.innerHTML=`<div class="section-head" data-category="${esc(cat)}"><h2>${esc(cat)}</h2><span class="count">${countLabel}</span></div><div class="grid"></div><a class="back" href="#indice">↑ Voltar ao índice</a>`;
  const grid=sec.querySelector(".grid");
@@ -1878,7 +1878,7 @@ ORDER.forEach(cat=>{
 const q=document.querySelector("#search");
 const modal=document.querySelector("#searchModal"), results=document.querySelector("#searchResults");
 const openBtn=document.querySelector("#openSearch"), closeBtn=document.querySelector("#closeSearch");
-function openModal(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");setTimeout(()=>q.focus(),120);renderResults();}
+function openModal(){if(!modal.classList.contains("open")){try{registrarEventoGA("abrir_pesquisa",{origem_acesso:"menu"})}catch(_){}}modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");setTimeout(()=>q.focus(),120);renderResults();}
 function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");q.value="";results.innerHTML="";q.blur();}
 function normalizeSearchValue(v){
   let s=String(v??'').toLowerCase();
@@ -14299,6 +14299,7 @@ function downloadCallsCsv(){
       btn.dataset.boundOccasionsV621='1';
       btn.addEventListener('click',()=>{
         expanded=!expanded;
+        if(expanded){try{registrarEventoGA("expandir_ocasioes",{origem_acesso:"indice"})}catch(_){}}
         applyState();
 
         if(expanded){
@@ -14397,7 +14398,7 @@ function downloadCallsCsv(){
       title=document.createElement('div');
       title.id='occasionsDivider';
       title.className='indexSectionTitle';
-      title.textContent='OCASIÕES';
+      title.textContent='HINOS POR OCASIÃO';
     }
     const firstOccasion=[...idx.children].find(el=>el.tagName==='A' && el.id!=='mhIndex' && el.id!=='studyIndex');
     if(firstOccasion && title.parentElement!==idx){
@@ -26525,6 +26526,7 @@ window.GuiaInterfaceV21=Object.freeze({versaoPublica:'2.1',build:'R5 Beta 5 RC2 
 #indice #gaV22Tools .indexSectionTitle{margin:0 2px}
 #gaV22TunerHome{width:100%;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #c7ad79;border-radius:12px;background:linear-gradient(120deg,#fffaf0,#f4f6f4);color:#263746;text-align:left;font:700 .86rem/1.25 Arial,sans-serif;cursor:pointer}
 #gaV22TunerHome>span:nth-child(2){flex:1;min-width:0}
+#gaV22TunerHome .ga-v22-open-label{flex:0 0 auto;color:#9c742b;font:bold .82rem Arial,sans-serif;white-space:nowrap}
 #gaV22TunerHome small{display:block;color:#746d63;font:600 .68rem/1.3 Arial,sans-serif;margin-top:2px}
 .ga-v22-icon{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #gaV22TunerHome .ga-v22-icon{width:26px;height:26px;color:#977027}
@@ -26687,7 +26689,7 @@ function mountHymn(){
 function mountIndex(){
  const index=$('indice');if(!index)return;const existing=$('gaV22Tools'),study=$('studyIndex');if(existing){if(study&&study.nextElementSibling!==existing)study.after(existing);return}
  const section=document.createElement('div');section.id='gaV22Tools';
- section.innerHTML='<div class="indexSectionTitle">FERRAMENTAS MUSICAIS</div><button type="button" id="gaV22TunerHome">'+tuningIcon+'<span>Afinador de instrumentos<small>Afinador cromático</small></span><span aria-hidden="true">›</span></button>';
+ section.innerHTML='<div class="indexSectionTitle">FERRAMENTAS MUSICAIS</div><button type="button" id="gaV22TunerHome">'+tuningIcon+'<span>Afinador de instrumentos<small>Afinador cromático</small></span><span class="ga-v22-open-label" aria-hidden="true">Abrir ›</span></button>';
  if(study)study.after(section);else index.appendChild(section);
  $('gaV22TunerHome').addEventListener('click',()=>openTuner('inicio',$('gaV22TunerHome')));
 }
@@ -26874,7 +26876,7 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.7',ambiente:'producao',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.8',ambiente:'producao',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
