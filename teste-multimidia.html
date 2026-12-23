@@ -1775,7 +1775,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.4 TESTE'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.5 TESTE'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1834,7 +1834,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.4.4 TESTE'
+      versao_build: 'V2.4.5 TESTE'
     }, parametros));
   }
 }
@@ -26691,7 +26691,7 @@ function mountIndex(){
 document.body.insertAdjacentHTML('beforeend',`<dialog id="gaV22Tuner" aria-labelledby="gaV22TunerTitle">
  <div class="ga-v22-head"><h2 id="gaV22TunerTitle">${tuningIcon} Afinador</h2><div class="ga-v22-head-actions"><button type="button" id="gaV22TunerShare" title="Compartilhar afinador" aria-label="Compartilhar afinador">${shareIcon}</button><button type="button" id="gaV22TunerClose" aria-label="Fechar afinador">Fechar</button></div></div>
  <p id="gaV22ShareStatus" role="status" aria-live="polite" hidden></p>
- <div class="ga-v22-settings"><label>Instrumento<select id="gaV22Transpose"><option value="" disabled selected>Selecione o instrumento</option><option value="0">Cromático / Dó (C)</option><option value="violao">Violão (6 cordas)</option><option value="2">Si♭ (clarinete / trompete)</option><option value="9">Mi♭ (sax alto / barítono)</option><option value="7">Fá (trompa)</option></select></label><label>Lá de referência (Hz)<input id="gaV22Ref" type="number" min="430" max="450" step="1" value="440" inputmode="numeric"></label></div>
+ <div class="ga-v22-settings"><label>Instrumento<select id="gaV22Transpose" aria-label="Instrumento"><option value="" disabled selected>Selecione o instrumento</option><option value="0">Cromático / geral</option><optgroup label="Cordas"><option value="violao">Violão</option><option value="violino">Violino</option><option value="viola">Viola</option><option value="violoncelo">Violoncelo</option><option value="contrabaixo">Contrabaixo</option></optgroup><optgroup label="Sopros"><option value="flauta">Flauta transversal</option><option value="clarinete">Clarinete (Si♭)</option><option value="trompete">Trompete (Si♭)</option><option value="saxalto">Sax alto (Mi♭)</option><option value="saxtenor">Sax tenor (Si♭)</option><option value="saxbaritono">Sax barítono (Mi♭)</option><option value="trompa">Trompa (Fá)</option></optgroup><optgroup label="Outras transposições"><option value="2">Outros em Si♭ (B♭)</option><option value="9">Outros em Mi♭ (E♭)</option><option value="7">Outros em Fá (F)</option></optgroup></select></label><label>Lá de referência (Hz)<input id="gaV22Ref" type="number" min="430" max="450" step="1" value="440" inputmode="numeric"></label></div>
  <div class="ga-v22-reading"><div id="gaV22Note">—</div><div id="gaV22Hz">Aguardando som</div>
  <div class="ga-v22-gauge" aria-hidden="true"><i id="gaV22Needle" hidden></i></div><div class="ga-v22-ticks"><span>−50</span><span>0</span><span>+50</span></div>
  <div id="gaV22State" role="status" aria-live="polite">Selecione o instrumento</div></div>
@@ -26700,8 +26700,10 @@ document.body.insertAdjacentHTML('beforeend',`<dialog id="gaV22Tuner" aria-label
  </dialog>`);
 const dialog=$('gaV22Tuner'),mic=$('gaV22Mic'),hz=$('gaV22Hz'),note=$('gaV22Note'),needle=$('gaV22Needle'),state=$('gaV22State');
 let stream=null,context=null,source=null,frame=0,token=0,active=false,requesting=false,lastTrigger=null,lastStatus='',reference=440,tunerOrigin='inicio';
+// Modos de instrumento: os sopros transpositores exibem a nota escrita (classe de nota).
+const instrumentTranspose=Object.freeze({'0':0,violao:0,violino:0,viola:0,violoncelo:0,contrabaixo:0,flauta:0,clarinete:2,trompete:2,saxalto:9,saxtenor:2,saxbaritono:9,trompa:7,'2':2,'9':9,'7':7});
 // Afinação padrão do violão; usa frequência sonora real, sem transposição.
-// Identifica somente cordas soltas próximas do alvo, evitando indicar ajuste para notas distantes.
+// Perto de uma corda solta, mostra seu alvo; fora da região, mantém a leitura cromática.
 const guitarStrings=Object.freeze([
  {midi:40,corda:6,label:'Mi (E2)'},{midi:45,corda:5,label:'Lá (A2)'},
  {midi:50,corda:4,label:'Ré (D3)'},{midi:55,corda:3,label:'Sol (G3)'},
@@ -26713,19 +26715,19 @@ function identifyGuitar(frequency,ref=440){
  let target=guitarStrings[0];
  for(const string of guitarStrings)if(Math.abs(position-string.midi)<Math.abs(position-target.midi))target=string;
  const error=(position-target.midi)*100;
- // Sem alvo seguro quando a nota se distancia mais de 1 semitom da corda.
- if(Math.abs(error)>100.000001)return null;
+ // Fora da região de uma corda solta, exibe a nota detectada sem atribuir uma corda.
+ if(Math.abs(error)>100.000001)return window.GuiaAfinadorV22DSP.identify(frequency,ref,0);
  return {...target,cents:Math.round(error)};
 }
-// Estabiliza a leitura em escala logarítmica (cents), sem modificar o detector YIN.
-// Uma nota nova exige três quadros consecutivos; a mediana rejeita picos transitórios.
+// Mostra a primeira nota válida imediatamente, estabilizando apenas as leituras seguintes.
+// Uma mudança isolada de nota não substitui uma leitura recente; nova nota confirmada em dois quadros.
 function createPitchStabilizer(){
  let key=null,candidate=null,pending=[],samples=[],smooth=null,shown=null,lastValid=-Infinity,lastOutput=-Infinity,lastFrame=-Infinity;
  const median=a=>{const b=a.slice().sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
  const reset=()=>{key=candidate=null;pending=[];samples=[];smooth=shown=null;lastValid=lastOutput=lastFrame=-Infinity};
  function update(time,result,identify){
   const frequency=result?.frequency,p=Number.isFinite(frequency)&&frequency>0&&result.confidence>=.80?identify(frequency):null;
-  if(time-lastFrame>320||(key!==null&&time-lastValid>320))reset();
+  if(time-lastFrame>270||(key!==null&&time-lastValid>270))reset();
   lastFrame=time;
   if(!p){
    candidate=null;pending=[];
@@ -26735,24 +26737,25 @@ function createPitchStabilizer(){
   if(p.midi!==key){
    if(candidate!==p.midi){candidate=p.midi;pending=[]}
    pending.push(log);
-   if(pending.length<3)return key!==null?{kind:'hold'}:{kind:'empty'};
+   // Aquisição imediata; se a nota anterior já não se confirma, não bloqueia o novo som.
+   if(key!==null&&pending.length<2&&time-lastValid<120)return {kind:'hold'};
    key=p.midi;samples=pending.slice();pending=[];candidate=null;
    smooth=shown=median(samples);lastValid=lastOutput=time;
-   return {kind:'reading',frequency:2**(shown/1200)};
+   return {kind:'reading',frequency:2**(shown/1200),changed:true};
   }
   candidate=null;pending=[];lastValid=time;
-  samples.push(log);if(samples.length>5)samples.shift();
+  samples.push(log);if(samples.length>3)samples.shift();
   const center=median(samples),delta=center-smooth;
-  // Correção maior recebe resposta mais rápida; flutuações pequenas são amortecidas.
-  smooth+=delta*(Math.abs(delta)>15?.62:.28);
-  if(time-lastOutput<125)return {kind:'hold'};
+  // Amortece pequenos desvios e responde rapidamente a correções sustentadas.
+  smooth+=delta*(Math.abs(delta)>7?.68:.35);
+  if(time-lastOutput<80)return {kind:'hold'};
   lastOutput=time;
-  if(Math.abs(smooth-shown)>=1.15)shown=smooth;
-  return {kind:'reading',frequency:2**(shown/1200)};
+  if(Math.abs(smooth-shown)>=1.05)shown=smooth;
+  return {kind:'reading',frequency:2**(shown/1200),changed:false};
  }
  return {reset,update};
 }
-function tuningPrompt(){const mode=$('gaV22Transpose').value;return mode===''?'Selecione o instrumento':mode==='violao'?'Toque uma corda solta do violão':'Toque uma nota sustentada'}
+function tuningPrompt(){const mode=$('gaV22Transpose').value;return mode===''?'Selecione o instrumento':mode==='violao'?'Toque uma corda de cada vez':'Toque uma nota sustentada'}
 function idlePrompt(){return $('gaV22Transpose').value===''?'Selecione o instrumento':'Microfone desligado'}
 function status(message,tone=''){if(message!==lastStatus){state.textContent=message;lastStatus=message}state.dataset.tone=tone}
 function clearReading(message){note.textContent='—';hz.textContent='Aguardando som';needle.hidden=true;status(message)}
@@ -26828,16 +26831,19 @@ mic.addEventListener('click',async()=>{
   if(context.state!=='running'){stop('Áudio suspenso. Toque em ativar microfone novamente.');return}
   const analyser=context.createAnalyser();analyser.fftSize=8192;
   source=context.createMediaStreamSource(stream);source.connect(analyser);
-  const input=new Float32Array(analyser.fftSize),detect=window.GuiaAfinadorV22DSP.createDetector(context.sampleRate,input.length);
+  const input=new Float32Array(analyser.fftSize),dsp=window.GuiaAfinadorV22DSP,detect=dsp.createDetector(context.sampleRate,input.length),recent=input.subarray(input.length/2),detectRecent=dsp.createDetector(context.sampleRate,recent.length);
   let last=0,previousMode=null,previousReference=null,inTune=false;
   const stabilizer=createPitchStabilizer();
   active=true;requesting=false;mic.dataset.active='true';mic.textContent='Desativar microfone';clearReading(tuningPrompt());
   stream.getAudioTracks().forEach(track=>track.addEventListener('ended',()=>{if(current===token)stop('Microfone desconectado')}));
   const tick=time=>{
    if(!active||current!==token||!dialog.open)return;
-   frame=requestAnimationFrame(tick);if(time-last<65)return;last=time;
-   analyser.getFloatTimeDomainData(input);const result=detect(input);
-   const mode=$('gaV22Transpose').value,guitar=mode==='violao',transpose=guitar?0:Number(mode);
+   frame=requestAnimationFrame(tick);
+   const mode=$('gaV22Transpose').value,guitar=mode==='violao',transpose=instrumentTranspose[mode]??0;
+   if(time-last<(guitar?45:65))return;last=time;
+   analyser.getFloatTimeDomainData(input);
+   // Janela curta para o ataque e decaimento das cordas; janela original como reserva.
+   const result=guitar?(detectRecent(recent)||detect(input)):detect(input);
    if(previousMode!==mode||previousReference!==reference){stabilizer.reset();inTune=false;previousMode=mode;previousReference=reference;clearReading(tuningPrompt())}
    if(mode==='')return;
    const identify=f=>guitar?identifyGuitar(f,reference):window.GuiaAfinadorV22DSP.identify(f,reference,transpose);
@@ -26846,9 +26852,10 @@ mic.addEventListener('click',async()=>{
    if(reading.kind==='empty'){inTune=false;clearReading(tuningPrompt());return}
    const frequency=reading.frequency,pitch=identify(frequency);
    if(!pitch){inTune=false;clearReading(tuningPrompt());return}
-   note.textContent=guitar?pitch.label:transpose?pitch.written:pitch.concert;
+   if(reading.changed)inTune=false;
+   note.textContent=guitar&&pitch.corda?pitch.label:transpose?pitch.written:pitch.concert;
    const cent=(pitch.cents>0?'+':'')+pitch.cents+' cents';
-   hz.textContent=frequency.toFixed(1)+' Hz · '+cent+(guitar?' · '+pitch.corda+'ª corda':transpose?' · som '+pitch.concert:'');
+   hz.textContent=frequency.toFixed(1)+' Hz · '+cent+(guitar?(pitch.corda?' · '+pitch.corda+'ª corda':' · nota cromática'):transpose?' · som '+pitch.concert:'');
    needle.hidden=false;needle.style.left=(50+Math.max(-50,Math.min(50,pitch.cents)))+'%';
    inTune=Math.abs(pitch.cents)<=(inTune?5:4);
    status(inTune?'Afinado':pitch.cents<0?'Baixo — suba a afinação':'Alto — baixe a afinação',inTune?'ok':'warn');
@@ -26864,7 +26871,7 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.4',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.5',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
