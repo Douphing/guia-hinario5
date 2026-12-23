@@ -1775,7 +1775,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.6 TESTE'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.7 TESTE'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1834,7 +1834,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.4.6 TESTE'
+      versao_build: 'V2.4.7 TESTE'
     }, parametros));
   }
 }
@@ -26565,7 +26565,9 @@ window.GuiaInterfaceV21=Object.freeze({versaoPublica:'2.1',build:'R5 Beta 5 RC2 
 #gaV22Tuner button{cursor:pointer}
 #gaV22Tuner button:focus-visible,#gaV22Tuner select:focus-visible,#gaV22Tuner input:focus-visible,#gaV22TunerHome:focus-visible,#gaV22TunerMetro:focus-visible,#gaV22Score:focus-visible{outline:2px solid #a67d31;outline-offset:2px}
 #gaV22Tuner button:disabled{opacity:.65;cursor:default}
-#gaV22Tuner .ga-v22-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:15px}
+#gaV22Tuner .ga-v22-settings{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end;gap:8px;margin-top:15px}
+#gaV22Tuner #gaV22Transpose:invalid{border-color:#a67d31;outline:2px solid #a67d31;outline-offset:2px}
+@media(max-width:319px){#gaV22Tuner .ga-v22-settings{grid-template-columns:minmax(0,1fr)}}
 #gaV22Tuner label{display:grid;gap:4px;font-size:11px;color:#625e54}
 #gaV22Tuner select,#gaV22Tuner input{width:100%;min-width:0}
 #gaV22Tuner .ga-v22-reading{padding:13px 4px 11px;text-align:center}
@@ -26691,7 +26693,7 @@ function mountIndex(){
 document.body.insertAdjacentHTML('beforeend',`<dialog id="gaV22Tuner" aria-labelledby="gaV22TunerTitle">
  <div class="ga-v22-head"><h2 id="gaV22TunerTitle">${tuningIcon} Afinador</h2><div class="ga-v22-head-actions"><button type="button" id="gaV22TunerShare" title="Compartilhar afinador" aria-label="Compartilhar afinador">${shareIcon}</button><button type="button" id="gaV22TunerClose" aria-label="Fechar afinador">Fechar</button></div></div>
  <p id="gaV22ShareStatus" role="status" aria-live="polite" hidden></p>
- <div class="ga-v22-settings"><label>Instrumento<select id="gaV22Transpose" aria-label="Instrumento"><option value="" disabled selected>Selecione o instrumento</option><option value="0">Dó (C)</option><option value="2">Si♭ (B♭)</option><option value="9">Mi♭ (E♭)</option><option value="7">Fá (F)</option><option value="violao">Violão (6 cordas)</option></select></label><label>Lá de referência (Hz)<input id="gaV22Ref" type="number" min="430" max="450" step="1" value="440" inputmode="numeric"></label></div>
+ <div class="ga-v22-settings"><label>Instrumento<select id="gaV22Transpose" aria-label="Instrumento" required><option value="" disabled selected>Selecione…</option><option value="0">Dó (C)</option><option value="2">Si♭ (B♭)</option><option value="9">Mi♭ (E♭)</option><option value="7">Fá (F)</option><option value="violao">Violão (6 cordas)</option></select></label><label>Lá de referência (Hz)<input id="gaV22Ref" type="number" min="430" max="450" step="1" value="440" inputmode="numeric"></label></div>
  <div class="ga-v22-reading"><div id="gaV22Note">—</div><div id="gaV22Hz">Aguardando som</div>
  <div class="ga-v22-gauge" aria-hidden="true"><i id="gaV22Needle" hidden></i></div><div class="ga-v22-ticks"><span>−50</span><span>0</span><span>+50</span></div>
  <div id="gaV22State" role="status" aria-live="polite">Selecione o instrumento</div></div>
@@ -26871,7 +26873,7 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.6',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.7',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
