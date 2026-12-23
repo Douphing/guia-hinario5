@@ -26526,6 +26526,7 @@ window.GuiaInterfaceV21=Object.freeze({versaoPublica:'2.1',build:'R5 Beta 5 RC2 
 #indice #gaV22Tools .indexSectionTitle{margin:0 2px}
 #gaV22TunerHome{width:100%;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #c7ad79;border-radius:12px;background:linear-gradient(120deg,#fffaf0,#f4f6f4);color:#263746;text-align:left;font:700 .86rem/1.25 Arial,sans-serif;cursor:pointer}
 #gaV22TunerHome>span:nth-child(2){flex:1;min-width:0}
+#gaV22TunerHome .ga-v22-open-label{flex:0 0 auto;color:#9c742b;font:bold .82rem Arial,sans-serif;white-space:nowrap}
 #gaV22TunerHome small{display:block;color:#746d63;font:600 .68rem/1.3 Arial,sans-serif;margin-top:2px}
 .ga-v22-icon{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #gaV22TunerHome .ga-v22-icon{width:26px;height:26px;color:#977027}
@@ -26688,7 +26689,7 @@ function mountHymn(){
 function mountIndex(){
  const index=$('indice');if(!index)return;const existing=$('gaV22Tools'),study=$('studyIndex');if(existing){if(study&&study.nextElementSibling!==existing)study.after(existing);return}
  const section=document.createElement('div');section.id='gaV22Tools';
- section.innerHTML='<div class="indexSectionTitle">FERRAMENTAS MUSICAIS</div><button type="button" id="gaV22TunerHome">'+tuningIcon+'<span>Afinador de instrumentos<small>Afinador cromático</small></span><span aria-hidden="true">›</span></button>';
+ section.innerHTML='<div class="indexSectionTitle">FERRAMENTAS MUSICAIS</div><button type="button" id="gaV22TunerHome">'+tuningIcon+'<span>Afinador de instrumentos<small>Afinador cromático</small></span><span class="ga-v22-open-label" aria-hidden="true">Abrir ›</span></button>';
  if(study)study.after(section);else index.appendChild(section);
  $('gaV22TunerHome').addEventListener('click',()=>openTuner('inicio',$('gaV22TunerHome')));
 }
