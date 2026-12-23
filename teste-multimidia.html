@@ -1775,7 +1775,7 @@ body.ga-v78155-score-over-letter #scoreFullscreen.open{z-index:100100!important}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.5 TESTE'});
+ window.gtag('config',id,{ambiente:/teste-multimidia/i.test(location.pathname)?'teste':'producao',versao_guia:'2.4',versao_build:'V2.4.6 TESTE'});
  const tag=document.createElement('script');tag.async=true;
  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
  tag.id='guia-google-tag';document.head.appendChild(tag);
@@ -1834,7 +1834,7 @@ function registrarEventoGA(nome, parametros = {}) {
     window.gtag('event', nome, Object.assign({
       ambiente: gaAmbiente(),
       versao_guia: GA_GUIA_VERSAO,
-      versao_build: 'V2.4.5 TESTE'
+      versao_build: 'V2.4.6 TESTE'
     }, parametros));
   }
 }
@@ -26691,7 +26691,7 @@ function mountIndex(){
 document.body.insertAdjacentHTML('beforeend',`<dialog id="gaV22Tuner" aria-labelledby="gaV22TunerTitle">
  <div class="ga-v22-head"><h2 id="gaV22TunerTitle">${tuningIcon} Afinador</h2><div class="ga-v22-head-actions"><button type="button" id="gaV22TunerShare" title="Compartilhar afinador" aria-label="Compartilhar afinador">${shareIcon}</button><button type="button" id="gaV22TunerClose" aria-label="Fechar afinador">Fechar</button></div></div>
  <p id="gaV22ShareStatus" role="status" aria-live="polite" hidden></p>
- <div class="ga-v22-settings"><label>Instrumento<select id="gaV22Transpose" aria-label="Instrumento"><option value="" disabled selected>Selecione o instrumento</option><option value="0">Cromático / geral</option><optgroup label="Cordas"><option value="violao">Violão</option><option value="violino">Violino</option><option value="viola">Viola</option><option value="violoncelo">Violoncelo</option><option value="contrabaixo">Contrabaixo</option></optgroup><optgroup label="Sopros"><option value="flauta">Flauta transversal</option><option value="clarinete">Clarinete (Si♭)</option><option value="trompete">Trompete (Si♭)</option><option value="saxalto">Sax alto (Mi♭)</option><option value="saxtenor">Sax tenor (Si♭)</option><option value="saxbaritono">Sax barítono (Mi♭)</option><option value="trompa">Trompa (Fá)</option></optgroup><optgroup label="Outras transposições"><option value="2">Outros em Si♭ (B♭)</option><option value="9">Outros em Mi♭ (E♭)</option><option value="7">Outros em Fá (F)</option></optgroup></select></label><label>Lá de referência (Hz)<input id="gaV22Ref" type="number" min="430" max="450" step="1" value="440" inputmode="numeric"></label></div>
+ <div class="ga-v22-settings"><label>Instrumento<select id="gaV22Transpose" aria-label="Instrumento"><option value="" disabled selected>Selecione o instrumento</option><option value="0">Dó (C)</option><option value="2">Si♭ (B♭)</option><option value="9">Mi♭ (E♭)</option><option value="7">Fá (F)</option><option value="violao">Violão (6 cordas)</option></select></label><label>Lá de referência (Hz)<input id="gaV22Ref" type="number" min="430" max="450" step="1" value="440" inputmode="numeric"></label></div>
  <div class="ga-v22-reading"><div id="gaV22Note">—</div><div id="gaV22Hz">Aguardando som</div>
  <div class="ga-v22-gauge" aria-hidden="true"><i id="gaV22Needle" hidden></i></div><div class="ga-v22-ticks"><span>−50</span><span>0</span><span>+50</span></div>
  <div id="gaV22State" role="status" aria-live="polite">Selecione o instrumento</div></div>
@@ -26700,8 +26700,8 @@ document.body.insertAdjacentHTML('beforeend',`<dialog id="gaV22Tuner" aria-label
  </dialog>`);
 const dialog=$('gaV22Tuner'),mic=$('gaV22Mic'),hz=$('gaV22Hz'),note=$('gaV22Note'),needle=$('gaV22Needle'),state=$('gaV22State');
 let stream=null,context=null,source=null,frame=0,token=0,active=false,requesting=false,lastTrigger=null,lastStatus='',reference=440,tunerOrigin='inicio';
-// Modos de instrumento: os sopros transpositores exibem a nota escrita (classe de nota).
-const instrumentTranspose=Object.freeze({'0':0,violao:0,violino:0,viola:0,violoncelo:0,contrabaixo:0,flauta:0,clarinete:2,trompete:2,saxalto:9,saxtenor:2,saxbaritono:9,trompa:7,'2':2,'9':9,'7':7});
+// Transposições da produção; o modo violão conserva a frequência sonora real.
+const instrumentTranspose=Object.freeze({'0':0,'2':2,'9':9,'7':7,violao:0});
 // Afinação padrão do violão; usa frequência sonora real, sem transposição.
 // Perto de uma corda solta, mostra seu alvo; fora da região, mantém a leitura cromática.
 const guitarStrings=Object.freeze([
@@ -26871,7 +26871,7 @@ if(area)new MutationObserver(mountHymn).observe(area,{childList:true});
 if($('indice'))new MutationObserver(mountIndex).observe($('indice'),{childList:true});
 const previous=window.initHymnMetronomeUI;
 window.initHymnMetronomeUI=function(){const result=previous?.apply(this,arguments);mountHymn();return result};
-window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.5',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
+window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.6',ambiente:'teste',afinador:{abrir:()=>openTuner('inicio',$('gaV22TunerHome'))}});
 })();
 </script>
 
