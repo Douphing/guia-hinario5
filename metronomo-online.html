@@ -84,7 +84,7 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
       <button id="play" class="primary" type="button" aria-pressed="false">▶ Iniciar</button>
       <button id="tap" type="button" aria-describedby="tapHelp" title="Toque várias vezes no ritmo desejado">TAP Tempo</button>
     </div>
-    <p id="tapHelp" class="tap-help">TAP: toque várias vezes no ritmo da música para descobrir o BPM.</p>
+    <p id="tapHelp" class="tap-help" aria-live="polite" aria-atomic="true">Não precisa iniciar: toque em TAP no ritmo da música.</p>
     <p id="status" role="status">Pronto para iniciar.</p>
     <div class="settings">
       <label for="beats">Pulsações por compasso<select id="beats"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="12">12</option></select></label>
@@ -116,7 +116,7 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
   'use strict';
   const $=id=>document.getElementById(id);
   const bpm=$('bpm'),beats=$('beats'),volume=$('volume'),accent=$('accent'),play=$('play'),status=$('status'),dots=$('dots'),tap=$('tap');
-  let ctx=null,master=null,running=false,pending=false,timer=null,frame=null,next=0,beat=0,queue=[],voices=new Set(),taps=[],generation=0;
+  let ctx=null,master=null,running=false,pending=false,timer=null,frame=null,next=0,beat=0,queue=[],voices=new Set(),taps=[],tapTimer=null,generation=0;
   const interval=()=>60/Number(bpm.value);
   const ga=(name,extra={})=>{if(typeof gtag==='function')gtag('event',name,{origem_metronomo:'pagina_metronomo',bpm_atual:+bpm.value,pulsacoes_compasso:+beats.value,...extra});};
   function buildDots(){dots.replaceChildren();for(let i=0;i<+beats.value;i++){const d=document.createElement('span');d.className='dot'+(i===0?' first':'');dots.appendChild(d);}}
@@ -173,20 +173,38 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
     }catch(e){if(token===generation)stop('Não foi possível ativar o som. Tente novamente em um navegador compatível.');}
   }
   play.addEventListener('click',()=>{if(running){stop();ga('parar_metronomo');}else start();});
-  bpm.addEventListener('input',()=>setBpm(+bpm.value));
-  $('minus').addEventListener('click',()=>setBpm(+bpm.value-1));
-  $('plus').addEventListener('click',()=>setBpm(+bpm.value+1));
+  bpm.addEventListener('input',()=>{resetTap();setBpm(+bpm.value);});
+  $('minus').addEventListener('click',()=>{resetTap();setBpm(+bpm.value-1);});
+  $('plus').addEventListener('click',()=>{resetTap();setBpm(+bpm.value+1);});
   beats.addEventListener('change',()=>{buildDots();restartPulse();});
   volume.addEventListener('input',updateVolume);
   accent.addEventListener('change',restartPulse);
+  const tapHelp=$('tapHelp'),tapIntro='Não precisa iniciar: toque em TAP no ritmo da música.';
+  function resetTap(message=tapIntro){clearTimeout(tapTimer);tapTimer=null;taps=[];tapHelp.textContent=message;}
+  function finishTap(){
+    const measured=taps.length>=2;
+    resetTap(measured
+      ? 'Pulsação estimada: '+bpm.value+' BPM. '+(running?'Metrônomo ajustado.':'Pressione Iniciar para ouvir.')
+      : 'Toque novamente em TAP no ritmo da música para calcular o BPM.');
+  }
   tap.addEventListener('click',()=>{
-    const now=performance.now();if(taps.length&&now-taps[taps.length-1]>3000)taps=[];
-    taps.push(now);if(taps.length>6)taps.shift();
-    if(taps.length>=2){const mean=(taps[taps.length-1]-taps[0])/(taps.length-1);if(mean>=250&&mean<=2000)setBpm(60000/mean);else taps=[now];}
-    if(!running)status.textContent=taps.length===1?'Continue tocando no ritmo desejado.':'Andamento estimado: '+bpm.value+' BPM.';
+    const now=performance.now(),gap=taps.length?now-taps[taps.length-1]:Infinity;
+    clearTimeout(tapTimer);tapTimer=null;
+    if(gap>2000||gap<250){
+      const tooFast=gap<250;taps=[now];
+      tapHelp.textContent=tooFast?'Toque uma vez por pulsação. Continue no ritmo desejado.':'Primeiro toque registrado. Continue marcando a pulsação.';
+    }else{
+      taps.push(now);if(taps.length>6)taps.shift();
+      const mean=(taps[taps.length-1]-taps[0])/(taps.length-1),estimate=Math.min(240,Math.max(30,Math.round(60000/mean)));
+      if(estimate!==+bpm.value)setBpm(estimate);
+      if(taps.length<4)tapHelp.textContent='BPM estimado: '+estimate+'. Continue marcando ('+taps.length+'/6 toques).';
+      else if(taps.length<6)tapHelp.textContent='Refinando a pulsação: '+estimate+' BPM ('+taps.length+'/6 toques).';
+      else tapHelp.textContent='Pulsação estimada: '+estimate+' BPM. Média dos últimos 6 toques.';
+    }
+    tapTimer=setTimeout(finishTap,3000);
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||pending))stop('Metrônomo pausado ao sair da página.');});
-  window.addEventListener('pagehide',()=>stop());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(taps.length)finishTap();if(running||pending)stop('Metrônomo pausado ao sair da página.');}});
+  window.addEventListener('pagehide',()=>{clearTimeout(tapTimer);stop();});
   buildDots();updateVolume();ga('abrir_metronomo');
 })();
 </script>
