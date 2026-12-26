@@ -53,6 +53,14 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
 .meter{max-width:640px;margin:0 auto 18px;padding:20px 24px;text-align:center;font-family:Arial,sans-serif}.speed{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:12px;margin:0 auto 6px;max-width:350px}.speed output{font:700 clamp(3rem,10vw,5rem)/1 Georgia,serif;color:var(--navy);font-variant-numeric:tabular-nums}.speed small{display:block;font:700 .85rem Arial,sans-serif;letter-spacing:.08em;color:var(--muted);margin-top:6px}.range{width:100%;accent-color:#8a6426;min-height:36px}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:12px 0 8px}.settings label{font-weight:bold;font-size:.9rem;color:var(--navy)}.settings select{display:block;min-height:44px;width:100%;margin-top:7px;padding:8px;border:1px solid #bdb29d;border-radius:9px;background:white;font:inherit;color:var(--navy)}.settings input{display:block;width:100%}.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:30px;margin:8px 0 12px}.dot{width:26px;height:26px;border-radius:50%;border:2px solid #b8ad98;background:#e9e2d2}.dot.active{background:#aa813b;border-color:#876020}.dot.first.active{background:var(--navy);border-color:var(--navy)}.meter-controls{display:flex;flex-wrap:wrap;gap:10px}.meter-controls button{flex:1 1 0;min-width:0}.meter-controls .primary{flex:1.2 1 0;background:var(--navy);color:white;border-color:var(--navy)}button{min-height:48px;cursor:pointer;background:white;border:1px solid #ac823a;border-radius:12px;font:700 1rem Arial,sans-serif;color:var(--navy);padding:11px 16px}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #876020;outline-offset:3px}.speed button{font-size:1.5rem;padding:8px}.accent{display:flex;align-items:center;gap:8px;justify-content:center;font-size:.88rem;color:var(--navy);margin-top:8px}.accent input{width:20px;height:20px;accent-color:var(--navy)}.tap-help{margin:7px 0 0;color:var(--muted);font:.82rem/1.35 Arial,sans-serif}#status{font-size:.82rem;color:var(--muted);margin-top:8px;min-height:1.4em}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.more{margin-top:16px}.cards .more{margin:0}.more h2{font-size:1.4rem}ol{padding-left:22px;margin:0;line-height:1.6}li+li{margin-top:5px}
 .actions,nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn,nav a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border-radius:12px;background:white;color:var(--navy);border:1px solid var(--gold);text-decoration:none;font:bold .9rem Arial,sans-serif}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.note{margin-top:18px;border-left:4px solid var(--gold);padding:10px 14px;color:var(--muted);font:.9rem/1.5 Arial,sans-serif;background:rgba(255,255,255,.5)}footer{text-align:center;background:var(--navy);color:#dfe1df;border-top:4px solid var(--gold);padding:24px 14px;font:.86rem Arial,sans-serif}
 @media(max-width:760px){header{padding:13px 12px 15px}header .brand{font-size:.68rem}main{width:94%;margin-top:10px}.intro,.more{padding:20px}.meter{padding:14px 16px}.speed{gap:8px;grid-template-columns:48px minmax(0,1fr) 48px}.speed output{font-size:3.1rem}.speed small{margin-top:3px}.meter-controls button{padding:10px 8px;font-size:.9rem}.settings label{font-size:.82rem}.cards{grid-template-columns:1fr}.actions .btn{width:100%}}@media(max-width:360px){.dots{gap:5px}.dot{width:22px;height:22px}.meter{padding:12px}.settings{gap:8px}.meter-controls{gap:7px}}
+/* Resposta visual discreta ao toque, sem o realce azul padrão do Android. */
+.meter button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#tap{transition:background-color .14s,border-color .14s,box-shadow .14s}
+#tap:active,#tap.tap-flash{background:#fbf5e5;border-color:#a67d31;box-shadow:0 0 0 2px rgba(172,130,58,.3)}
+#tap:focus-visible{outline:2px solid #a67d31;outline-offset:3px}
+.dot.active{background:#f0e2be;border-color:#a67d31;box-shadow:0 0 0 2px rgba(172,130,58,.23)}
+.dot.first.active{background:#b68d45;border-color:#916b29;box-shadow:0 0 0 2px rgba(172,130,58,.3)}
+@media(prefers-reduced-motion:reduce){#tap{transition:none}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZQBRNW3HL"></script>
@@ -84,7 +92,7 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
       <button id="play" class="primary" type="button" aria-pressed="false">▶ Iniciar</button>
       <button id="tap" type="button" aria-describedby="tapHelp" title="Toque várias vezes no ritmo desejado">TAP Tempo</button>
     </div>
-    <p id="tapHelp" class="tap-help" aria-live="polite" aria-atomic="true">Não precisa iniciar: toque em TAP no ritmo da música.</p>
+    <p id="tapHelp" class="tap-help" aria-live="polite" aria-atomic="true">Pressione Iniciar para usar o BPM selecionado. Para descobrir o andamento, toque em TAP no ritmo da música.</p>
     <p id="status" role="status">Pronto para iniciar.</p>
     <div class="settings">
       <label for="beats">Pulsações por compasso<select id="beats"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="12">12</option></select></label>
@@ -116,7 +124,7 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
   'use strict';
   const $=id=>document.getElementById(id);
   const bpm=$('bpm'),beats=$('beats'),volume=$('volume'),accent=$('accent'),play=$('play'),status=$('status'),dots=$('dots'),tap=$('tap');
-  let ctx=null,master=null,running=false,pending=false,timer=null,frame=null,next=0,beat=0,queue=[],voices=new Set(),taps=[],tapTimer=null,generation=0;
+  let ctx=null,master=null,running=false,pending=false,timer=null,frame=null,next=0,beat=0,queue=[],voices=new Set(),taps=[],tapTimer=null,tapFlashTimer=null,generation=0;
   const interval=()=>60/Number(bpm.value);
   const ga=(name,extra={})=>{if(typeof gtag==='function')gtag('event',name,{origem_metronomo:'pagina_metronomo',bpm_atual:+bpm.value,pulsacoes_compasso:+beats.value,...extra});};
   function buildDots(){dots.replaceChildren();for(let i=0;i<+beats.value;i++){const d=document.createElement('span');d.className='dot'+(i===0?' first':'');dots.appendChild(d);}}
@@ -179,7 +187,7 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
   beats.addEventListener('change',()=>{buildDots();restartPulse();});
   volume.addEventListener('input',updateVolume);
   accent.addEventListener('change',restartPulse);
-  const tapHelp=$('tapHelp'),tapIntro='Não precisa iniciar: toque em TAP no ritmo da música.';
+  const tapHelp=$('tapHelp'),tapIntro='Pressione Iniciar para usar o BPM selecionado. Para descobrir o andamento, toque em TAP no ritmo da música.';
   function resetTap(message=tapIntro){clearTimeout(tapTimer);tapTimer=null;taps=[];tapHelp.textContent=message;}
   function finishTap(){
     const measured=taps.length>=2;
@@ -187,7 +195,9 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
       ? 'Pulsação estimada: '+bpm.value+' BPM. '+(running?'Metrônomo ajustado.':'Pressione Iniciar para ouvir.')
       : 'Toque novamente em TAP no ritmo da música para calcular o BPM.');
   }
+  function flashTap(){clearTimeout(tapFlashTimer);tap.classList.add('tap-flash');tapFlashTimer=setTimeout(()=>tap.classList.remove('tap-flash'),160);}
   tap.addEventListener('click',()=>{
+    flashTap();
     const now=performance.now(),gap=taps.length?now-taps[taps.length-1]:Infinity;
     clearTimeout(tapTimer);tapTimer=null;
     if(gap>2000||gap<250){
@@ -204,7 +214,7 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
     tapTimer=setTimeout(finishTap,3000);
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(taps.length)finishTap();if(running||pending)stop('Metrônomo pausado ao sair da página.');}});
-  window.addEventListener('pagehide',()=>{clearTimeout(tapTimer);stop();});
+  window.addEventListener('pagehide',()=>{clearTimeout(tapTimer);clearTimeout(tapFlashTimer);tap.classList.remove('tap-flash');stop();});
   buildDots();updateVolume();ga('abrir_metronomo');
 })();
 </script>
