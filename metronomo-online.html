@@ -120,13 +120,27 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
   const ga=(name,extra={})=>{if(typeof gtag==='function')gtag('event',name,{origem_metronomo:'pagina_metronomo',bpm_atual:+bpm.value,pulsacoes_compasso:+beats.value,...extra});};
   function buildDots(){dots.replaceChildren();for(let i=0;i<+beats.value;i++){const d=document.createElement('span');d.className='dot'+(i===0?' first':'');dots.appendChild(d);}}
   function highlight(i){Array.from(dots.children).forEach((d,j)=>d.classList.toggle('active',j===i));}
-  function updateVolume(){$('volumeValue').textContent=volume.value+'%';if(master&&ctx)master.gain.setTargetAtTime(+volume.value/100,ctx.currentTime,.012);}
+  function updateVolume(){$('volumeValue').textContent=volume.value+'%';if(+volume.value===0)clearVoices();}
   function clearVoices(){for(const o of voices){try{o.stop()}catch(_){} }voices.clear();queue=[];}
+  // Mesmo timbre reforçado do Guia (GuiaCliqueReforcadoV78140).
+  // Ataque quadrado, corpo senoidal e curva de volume originais.
   function clickAt(t,i){
-    const o=ctx.createOscillator(),g=ctx.createGain();
-    o.type='sine';o.frequency.value=accent.checked&&i===0?1300:900;
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.045);
-    o.connect(g);g.connect(master);voices.add(o);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect();};o.start(t);o.stop(t+.05);
+    const ui=Number(volume.value);
+    if(!ctx||!Number.isFinite(t)||!Number.isFinite(ui)||ui<=0)return;
+    const level=Math.pow(Math.max(0,Math.min(100,ui))/100,0.63);
+    const strong=accent.checked&&i===0,weight=strong?1:.84;
+    const at=Math.max(ctx.currentTime+.002,t);
+    function voice(type,freq,strength,decay,duration){
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=type;o.frequency.setValueAtTime(freq,at);
+      g.gain.setValueAtTime(Math.max(.0001,level*strength*weight),at);
+      g.gain.exponentialRampToValueAtTime(.0001,at+decay);
+      o.connect(g);g.connect(master);voices.add(o);
+      o.onended=()=>{voices.delete(o);try{o.disconnect();g.disconnect();}catch(_){}};
+      o.start(at);o.stop(at+duration);
+    }
+    voice('square',strong?1680:990,.94,.115,.118);
+    voice('sine',strong?740:490,.43,.14,.143);
   }
   function schedule(){
     if(!running)return;
@@ -144,7 +158,12 @@ h2{color:var(--navy);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px}p{font-siz
     if(running||pending)return;const token=++generation;pending=true;play.disabled=true;status.textContent='Ativando o som…';
     try{
       const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('AudioContext indisponível');
-      if(!ctx){ctx=new Audio();master=ctx.createGain();master.connect(ctx.destination);updateVolume();}
+      if(!ctx){
+        ctx=new Audio();master=ctx.createDynamicsCompressor();
+        master.threshold.value=-3;master.knee.value=1;master.ratio.value=16;
+        master.attack.value=.002;master.release.value=.11;
+        master.connect(ctx.destination);updateVolume();
+      }
       if(ctx.state!=='running')await ctx.resume();
       if(token!==generation)return;
       if(ctx.state!=='running')throw Error('Áudio indisponível');
