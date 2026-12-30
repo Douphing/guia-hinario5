@@ -27283,4 +27283,83 @@ window.GuiaInterfaceV22=Object.freeze({versaoPublica:'2.4',build:'2.4.10',ambien
  refresh();
 })();
 </script>
+
+<style id="guia-compartilhar-ocasiao-v1-style">
+#content .section-head[data-category]{gap:6px}
+#content .section-head[data-category] h2{flex:1 1 auto;min-width:0}
+#content .section-head[data-category] .occasion-title-text{overflow-wrap:break-word}
+#content .occasion-share-actions{display:flex;align-items:center;gap:2px;flex:0 0 auto;white-space:nowrap}
+#content .occasion-share-actions .count{font-size:clamp(.72rem,3vw,.95rem)}
+#content .occasion-share-btn{display:inline-grid;place-items:center;box-sizing:border-box;flex:0 0 44px;width:44px;height:44px;min-width:44px;padding:0;border:0;border-radius:10px;background:transparent;color:#917136;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#content .occasion-share-btn svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#content .occasion-share-btn:active{background:rgba(183,138,52,.12)}
+#content .occasion-share-btn:focus-visible{outline:2px solid #b78a34;outline-offset:-3px}
+#content .occasion-share-btn.is-copied{color:#397453}
+#content .occasion-share-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:360px){#content .section-head[data-category]{gap:4px}#content .section-head[data-category] h2{font-size:clamp(1.12rem,5vw,1.65rem)}#content .occasion-share-actions{gap:0}}
+</style>
+<script id="guia-compartilhar-ocasiao-v1">
+(function(){
+ 'use strict';
+ const shareIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>';
+ const checkIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>';
+ function occasionUrl(cat){
+   const isTest=/\/teste-multimidia\.html$/i.test(location.pathname);
+   const u=new URL(isTest?'teste-multimidia.html':'./',new URL('./',location.href));
+   u.hash=slug(cat);
+   return u.href;
+ }
+ function eventGA(name,cat,extra){
+   try{if(typeof registrarEventoGA==='function')registrarEventoGA(name,Object.assign({ocasiao_selecionada:cat},extra||{}));}catch(_){}
+ }
+ async function shareOccasion(cat,btn,status){
+   const title=cat==='Coros'?'Coros — Guia do Hinário nº 5':'Hinos por ocasião: '+cat+' — Guia do Hinário nº 5';
+   const url=occasionUrl(cat);
+   const data={title,text:'Consulte '+(cat==='Coros'?'os coros':'os hinos da ocasião '+cat)+' no Guia do Hinário nº 5.',url};
+   if(navigator.share){
+     try{await navigator.share(data);eventGA('compartilhar_ocasiao',cat,{metodo:'nativo',origem_acesso:'cabecalho_ocasiao'});return;}
+     catch(e){if(e&&e.name==='AbortError')return;}
+   }
+   try{
+     await navigator.clipboard.writeText(url);
+     eventGA('compartilhar_ocasiao',cat,{metodo:'copiar_link',origem_acesso:'cabecalho_ocasiao'});
+     btn.classList.add('is-copied');btn.innerHTML=checkIcon;status.textContent='Link da ocasião copiado.';
+     clearTimeout(btn._occasionCopyTimer);
+     btn._occasionCopyTimer=setTimeout(()=>{btn.classList.remove('is-copied');btn.innerHTML=shareIcon;status.textContent='';},1800);
+   }catch(_){window.prompt('Copie o link da ocasião:',url);}
+ }
+ function mount(){
+   document.querySelectorAll('#content .section-head[data-category]').forEach(head=>{
+     if(head.querySelector('.occasion-share-btn'))return;
+     const cat=head.dataset.category,count=head.querySelector('.count');
+     if(!cat||!count)return;
+     const actions=document.createElement('span');
+     actions.className='occasion-share-actions';
+     const btn=document.createElement('button');
+     btn.type='button';btn.className='occasion-share-btn';
+     btn.title='Compartilhar '+cat;btn.setAttribute('aria-label','Compartilhar ocasião: '+cat);
+     btn.innerHTML=shareIcon;
+     const status=document.createElement('span');
+     status.className='occasion-share-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+     head.appendChild(actions);actions.append(count,btn,status);
+     btn.addEventListener('click',e=>{e.stopPropagation();shareOccasion(cat,btn,status);});
+     btn.addEventListener('keydown',e=>e.stopPropagation());
+   });
+ }
+ function openSharedOccasion(){
+   const hash=location.hash.slice(1);
+   if(!hash.startsWith('cat-')||typeof ORDER==='undefined'||typeof slug!=='function'||typeof openCategory!=='function')return;
+   const params=new URLSearchParams(location.search);
+   if(params.has('hino')||params.has('registro')||params.has('estudos')||params.has('meia-hora')||params.has('afinador'))return;
+   const cat=ORDER.find(c=>slug(c)===hash);
+   if(!cat)return;
+   document.body.classList.remove('welcome-mode');
+   openCategory(cat);
+   eventGA('abrir_ocasiao',cat,{origem_acesso:'link_compartilhado'});
+ }
+ mount();
+ if(document.readyState==='complete')openSharedOccasion();
+ else window.addEventListener('load',openSharedOccasion,{once:true});
+})();
+</script>
 </body></html>
